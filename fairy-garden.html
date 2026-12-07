@@ -681,7 +681,25 @@ body{
 @media(max-width:480px){#oracleGrid{grid-template-columns:repeat(2,1fr)}#oraclePanel{padding:14px}#oracleGrid img{height:100px}.oracleTreasure{width:28px;height:38px}}
 @media(prefers-reduced-motion:reduce){.oracleTreasure,#oracleArt{animation:none}}
 </style>
-</head>
+<style>
+@media(max-width:900px),(pointer:coarse){
+#navButtons{top:4px;gap:4px}.navBtn{font-size:11px;padding:6px 8px;box-shadow:0 2px 8px #21132f88}
+#ui{top:64px;left:6px;max-width:145px;max-height:35dvh;overflow:auto;font-size:11px;padding:7px;line-height:1.3}
+#ui button{font-size:11px;padding:5px 7px}
+#levelHint{display:none}
+#message{bottom:8px;left:6px;width:calc(100% - 115px);font-size:12px;padding:7px;transform:none}
+#singBtn,#cleanBtn{right:7px;padding:9px 12px;font-size:13px}
+#singBtn{bottom:8px}#cleanBtn{bottom:53px}
+#fairy{width:100px;height:120px}
+#startScreen{gap:8px;overflow:auto;box-sizing:border-box;padding:10px}
+#gardenTitle h1{font-size:clamp(25px,5vw,42px)}
+.startChoiceBtn{width:125px;min-height:0;padding:8px;font-size:14px}.startImg{width:78px;height:78px}
+#levelCompleteCard{max-width:85vw;max-height:85dvh;overflow:auto;padding:15px}
+#heldItemIcon{top:75px;left:auto;right:6px;transform:none;font-size:11px;padding:6px}
+.plantSpot{box-shadow:0 0 12px #e5bfff}
+}
+@media(max-height:450px) and (pointer:coarse){#ui{top:37px;max-height:40dvh}#gardenTitle p{margin:2px}#gardenTitle{padding:0}#startScreen{gap:4px}.startImg{height:65px}}
+</style></head>
 
 <body>
 
