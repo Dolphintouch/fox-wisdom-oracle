@@ -871,7 +871,29 @@ body.platformEditorOn{
 <style>
 @media (max-width: 700px) { html { -webkit-text-size-adjust: 100%; } button { touch-action: manipulation; } }
 </style>
-</head>
+<style>
+/* Mobile adventure polish */
+@media(max-width:900px),(pointer:coarse){
+.title,.subtitle{display:none!important}
+.top-ui{top:4px;left:5px;right:5px;max-width:none;gap:3px;justify-content:center}
+.top-ui .pill,.top-ui button{font-size:11px;padding:5px 7px;line-height:1.2}
+#mobileControls{bottom:max(8px,env(safe-area-inset-bottom));padding:0 12px}
+.mobilePad{gap:8px}
+#mobileControls button,#jumpBtn{width:52px!important;height:52px!important;font-size:23px!important;touch-action:none!important}
+#mobileHint{bottom:8px;font-size:10px;max-width:45vw;white-space:normal;text-align:center;padding:4px 6px}
+.choiceBox,.endingBox{max-height:90vh;overflow:auto;padding:12px!important;touch-action:pan-y}
+.choiceBox h1,.endingBox h1{font-size:24px!important}
+.choiceCards{gap:10px;margin-top:6px}
+.foxCard{min-height:0!important;height:auto!important;padding:7px!important;font-size:13px}
+.foxPreview{width:72px!important;height:72px!important}
+#mobileQuest{display:block!important;position:absolute;top:64px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;z-index:121;background:#071b13e8;border:1px solid #b8a66b;border-radius:12px;padding:4px 10px;text-align:center;font-size:11px;pointer-events:none}
+#mistLayer{opacity:.22!important;z-index:25!important}.mistCloud{opacity:.20!important;z-index:25!important}
+#sparkleLayer{opacity:.4!important;z-index:26!important}.bigTwinkle{z-index:26!important}
+#world::after{opacity:.22}
+.hitbox{background:linear-gradient(180deg,rgba(255,225,140,.55),rgba(70,110,65,.12));height:8px!important;box-shadow:0 0 8px #e6ce7766}
+}
+@media(max-height:450px) and (pointer:coarse){#mobileQuest{top:40px}.top-ui .pill,.top-ui button{padding:4px 6px}.choiceBox p{margin:4px}}
+</style></head>
 
 <body>
 
@@ -897,7 +919,7 @@ body.platformEditorOn{
 <button onclick="toggleHitboxes()" id="ledgeBtn">Ledges: Hidden</button>
 <button onclick="resetLevel()">Restart</button>
 <button type="button" onclick="window.location.href='https://dolphintouch.github.io/fox-wisdom-oracle/'">🏡 Home</button>
-</div>  <div id="sidePanel">
+</div>  <div id="mobileQuest" style="display:none">Rescue the sheep and find the glowing portal.</div><div id="sidePanel">
 <div class="card">
 <h2>❧ Collect & Explore ❧</h2>
 <p>Collect, explore, dodge boulders, and find the hidden treasure room.</p>
@@ -1086,12 +1108,10 @@ function setupMobileControls(){
     if(!btn)return;
     const down=e=>{e.preventDefault();onDown();startAmbientFromGesture();};
     const up=e=>{e.preventDefault();onUp();};
-    btn.addEventListener("touchstart",down,{passive:false});
-    btn.addEventListener("touchend",up,{passive:false});
-    btn.addEventListener("touchcancel",up,{passive:false});
-    btn.addEventListener("mousedown",down);
-    btn.addEventListener("mouseup",up);
-    btn.addEventListener("mouseleave",up);
+    btn.addEventListener("pointerdown",e=>{try{btn.setPointerCapture(e.pointerId)}catch(_){}down(e)});
+    btn.addEventListener("pointerup",up);
+    btn.addEventListener("pointercancel",up);
+    btn.addEventListener("lostpointercapture",up);
   };
   bind("leftBtn",()=>mobileLeft=true,()=>mobileLeft=false);
   bind("rightBtn",()=>mobileRight=true,()=>mobileRight=false);
@@ -1421,7 +1441,7 @@ function forceAtmosphereTest(){
   setMessage("Visible level effects refreshed.");
 }
 
-function resetLevel(){buildLevel(currentLevel);gameStarted=true;choiceScreen.style.display="none"}function setVolume(){ambientAudio.volume=.26;ambientBackupAudio.volume=.26;collectAudio.volume=.42;sheepAudio.volume=.42;jumpAudio.volume=.35;hitAudio.volume=.35;shimmerAudio.volume=.42}function startAmbientFromGesture(){if(soundOn)return;ambientAudio.play().then(()=>{soundOn=true;soundBtn.textContent="Music: On"}).catch(()=>{ambientBackupAudio.play().then(()=>{soundOn=true;soundBtn.textContent="Music: On"}).catch(()=>{})})}function toggleSound(){if(soundOn){ambientAudio.pause();ambientBackupAudio.pause();soundOn=false;soundBtn.textContent="Music: Off"}else startAmbientFromGesture()}function playSound(name){const map={collect:collectAudio,sheep:sheepAudio,jump:jumpAudio,hit:hitAudio,shimmer:shimmerAudio},s=map[name];if(!s)return;try{s.currentTime=0;s.play().catch(()=>{})}catch(err){}}function makeSparkle(px,py){const s=document.createElement("div");s.className="sparkle-pop";s.style.left=px+"px";s.style.top=py+"px";game.appendChild(s);setTimeout(()=>s.remove(),820)}function landingDust(){for(let i=0;i<7;i++){const d=document.createElement("div");d.className="dust";d.style.left=(x-cameraX+54)+"px";d.style.top=(window.innerHeight-y+92)+"px";d.style.setProperty("--dx",((Math.random()*70)-35)+"px");game.appendChild(d);setTimeout(()=>d.remove(),720)}}function floatText(px,py,text){const t=document.createElement("div");t.className="floatText";t.textContent=text;t.style.left=px+"px";t.style.top=py+"px";game.appendChild(t);setTimeout(()=>t.remove(),900)}function setMessage(text){messageEl.textContent=text}function randomOracle(){const messages=["Slow steps still count as magic.","The safest ledge is the one beneath your paws.","Follow the glow, but trust your timing.","A little courage can cross a big gap.","The forest rewards gentle patience.","Pause, breathe, then leap."];if(Math.random()<.45)setMessage(messages[Math.floor(Math.random()*messages.length)])}function toggleHitboxes(){showHitboxes=!showHitboxes;world.classList.toggle("showHitboxes",showHitboxes);ledgeBtn.textContent=showHitboxes?"Ledges: Shown":"Ledges: Hidden"}
+function resetLevel(){buildLevel(currentLevel);gameStarted=true;choiceScreen.style.display="none"}function setVolume(){ambientAudio.volume=.26;ambientBackupAudio.volume=.26;collectAudio.volume=.42;sheepAudio.volume=.42;jumpAudio.volume=.35;hitAudio.volume=.35;shimmerAudio.volume=.42}function startAmbientFromGesture(){if(soundOn)return;ambientAudio.play().then(()=>{soundOn=true;soundBtn.textContent="Music: On"}).catch(()=>{ambientBackupAudio.play().then(()=>{soundOn=true;soundBtn.textContent="Music: On"}).catch(()=>{})})}function toggleSound(){if(soundOn){ambientAudio.pause();ambientBackupAudio.pause();soundOn=false;soundBtn.textContent="Music: Off"}else startAmbientFromGesture()}function playSound(name){const map={collect:collectAudio,sheep:sheepAudio,jump:jumpAudio,hit:hitAudio,shimmer:shimmerAudio},s=map[name];if(!s)return;try{s.currentTime=0;s.play().catch(()=>{})}catch(err){}}function makeSparkle(px,py){const s=document.createElement("div");s.className="sparkle-pop";s.style.left=px+"px";s.style.top=py+"px";game.appendChild(s);setTimeout(()=>s.remove(),820)}function landingDust(){for(let i=0;i<7;i++){const d=document.createElement("div");d.className="dust";d.style.left=(x-cameraX+54)+"px";d.style.top=(window.innerHeight-y+92)+"px";d.style.setProperty("--dx",((Math.random()*70)-35)+"px");game.appendChild(d);setTimeout(()=>d.remove(),720)}}function floatText(px,py,text){const t=document.createElement("div");t.className="floatText";t.textContent=text;t.style.left=px+"px";t.style.top=py+"px";game.appendChild(t);setTimeout(()=>t.remove(),900)}function setMessage(text){messageEl.textContent=text;const q=document.getElementById("mobileQuest");if(q)q.textContent=text}function randomOracle(){const messages=["Slow steps still count as magic.","The safest ledge is the one beneath your paws.","Follow the glow, but trust your timing.","A little courage can cross a big gap.","The forest rewards gentle patience.","Pause, breathe, then leap."];if(Math.random()<.45)setMessage(messages[Math.floor(Math.random()*messages.length)])}function toggleHitboxes(){showHitboxes=!showHitboxes;world.classList.toggle("showHitboxes",showHitboxes);ledgeBtn.textContent=showHitboxes?"Ledges: Shown":"Ledges: Hidden"}
 
 let editorMode=false;
 let selectedEditorBox=null;
