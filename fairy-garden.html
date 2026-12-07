@@ -661,6 +661,25 @@ body{
 #resumeGarden{z-index:2;padding:12px 22px;font:inherit}
 @media(max-width:700px){#ui{top:92px;font-size:11px;padding:8px;max-width:137px}#levelHint{display:none}#navButtons{gap:4px}#message{width:64%;left:8px;transform:none;font-size:13px;padding:8px}#singBtn,#cleanBtn{right:8px;font-size:13px;padding:12px}#singBtn{bottom:12px}#cleanBtn{bottom:60px}.startChoiceBtn{width:140px;min-height:150px;font-size:15px}.startImg{width:100px;height:100px}#characterChoice{gap:9px}#gardenTitle{padding:6px}#fairy{width:110px;height:135px}.recycleStation{width:130px;height:130px}.rubbishItem{width:65px;height:65px}.treeImage{width:140px;height:170px}.plantImage,.fernImage{width:85px;height:85px}}
 @media(prefers-reduced-motion:reduce){.firefly,.plantSpot,.celebratePetal{animation:none}.celebratePetal{display:none}}
+/* Oracle treasure hunt */
+#oracleBookBtn{margin-top:8px;padding:8px 12px;background:linear-gradient(135deg,#76518d,#35254b);color:#ffe9bc;border:1px solid #e9c996;border-radius:12px;cursor:pointer;font:inherit}
+.oracleTreasure{position:absolute;z-index:22;width:38px;height:48px;border:1px solid #ffe4ae;border-radius:7px;background:#39274d url("card back.jpg") center/cover;box-shadow:0 0 15px #fce7a9;cursor:pointer;transform:rotate(-12deg);animation:oracleGlow 2s ease-in-out infinite alternate}
+@keyframes oracleGlow{to{box-shadow:0 0 24px #f2bdff;transform:rotate(8deg) translateY(-5px)}}
+#oracleModal{position:absolute;inset:0;z-index:6000;background:#150c25cf;display:grid;place-items:center;padding:16px;box-sizing:border-box;backdrop-filter:blur(7px)}
+#oracleModal[hidden]{display:none}
+#oraclePanel{max-width:680px;width:100%;max-height:85dvh;overflow:auto;box-sizing:border-box;padding:22px;background:radial-gradient(ellipse at top,#624779,#251b38);color:#fff2dc;text-align:center;border:1px solid #ffd896;border-radius:24px;box-shadow:0 0 45px #d5a5ff55}
+#oraclePanel h2{margin:8px 0;color:#ffe5ad;font-size:clamp(24px,4vw,36px)}
+#oraclePanel p{line-height:1.5}
+#oraclePanel button{cursor:pointer;border:1px solid #f0d3a8;border-radius:14px;padding:10px 15px;background:#513963;color:#fff5de;font:inherit}
+#oracleArt{max-height:43dvh;max-width:70%;border-radius:14px;box-shadow:0 0 28px #fed5ff77;animation:oracleReveal .6s ease-out}
+@keyframes oracleReveal{from{transform:scale(.5) rotateY(90deg);opacity:0}to{transform:scale(1) rotateY(0);opacity:1}}
+#oracleGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}
+#oracleGrid button{min-width:0;padding:7px;font-size:13px}
+#oracleGrid img{width:100%;height:135px;object-fit:contain;border-radius:7px;margin-bottom:4px}
+#oracleGrid .locked{opacity:.65}
+#oracleClose{margin-top:12px}
+@media(max-width:480px){#oracleGrid{grid-template-columns:repeat(2,1fr)}#oraclePanel{padding:14px}#oracleGrid img{height:100px}.oracleTreasure{width:28px;height:38px}}
+@media(prefers-reduced-motion:reduce){.oracleTreasure,#oracleArt{animation:none}}
 </style>
 </head>
 
@@ -674,7 +693,7 @@ body{
     <button id="levelTwoBtn" class="navBtn" type="button" tabindex="-1">♻️ Level 2</button>
     <button id="levelThreeBtn" class="navBtn" type="button" tabindex="-1">🦊 Level 3</button>
   </div>
-  <div id="fairy"></div><div id="magicToast" role="status"></div><button id="cleanBtn" hidden>♻ Clean / recycle</button>
+  <div id="fairy"></div><div id="magicToast" role="status"></div><div id="oracleModal" hidden role="dialog" aria-modal="true" aria-labelledby="oracleHeading"><section id="oraclePanel"><div>✧ FOX WISDOM ORACLE ✧</div><h2 id="oracleHeading">Woodland treasures</h2><div id="oracleContent"></div><button id="oracleClose">Return to the forest</button></section></div><button id="cleanBtn" hidden>♻ Clean / recycle</button>
 
   <div id="ui">
     Level: <span id="currentLevelLabel">1</span><br>
@@ -684,7 +703,7 @@ body{
     Rubbish: <span id="rubbishCount">0</span><br>
     Recycled: <span id="recycledCount">0</span>/<span id="recycleGoalLabel">9</span><br>
     Magic Strength: <span id="magicStrength">Strong</span><br>
-    <div id="gardenRank">✦ Apprentice guardian</div><div id="progressTrack"><div id="progressFill"></div></div>Move: arrows or tap<br>
+    <button id="oracleBookBtn" type="button">🦊 Oracle cards · 0/6</button><div id="gardenRank">✦ Apprentice guardian</div><div id="progressTrack"><div id="progressFill"></div></div>Move: arrows or tap<br>
     Clean/Recycle: C<br>
     Sing: S or button<br>
     <button id="soundBtn" tabindex="-1">Sound: Off</button><br>
@@ -1265,7 +1284,7 @@ async function setCleanImage(imgElement, src){
 }
 
 function findPlantedAtSpot(spot){
-  return plantedGrowth.find(g=>g.spot === spot);
+  return spot && plantedGrowth.find(g=>g.spot === spot || (Math.abs(g.spot.x-spot.x)<2 && Math.abs(g.spot.y-spot.y)<2));
 }
 
 
@@ -2193,7 +2212,7 @@ async function moveFairy(dx,dy,moveSprite){
 
 document.addEventListener("keydown",e=>{
   keepGameControlsActive();
-  if(startScreen && startScreen.style.display !== "none") return;
+  if(document.getElementById("oracleModal")?.hidden===false || (startScreen && startScreen.style.display !== "none")) return;
 
   if(e.key === "ArrowRight"){
     e.preventDefault();
@@ -2638,10 +2657,32 @@ function gardenToast(msg){const t=document.getElementById("magicToast");t.textCo
 function gardenCelebration(){for(let i=0;i<45;i++){const p=document.createElement("span");p.className="celebratePetal";p.textContent=["✦","❀","✧","✿"][i%4];p.style.left=Math.random()*100+"%";p.style.top="-35px";p.style.color=["#ffe6a8","#eac1ff","#9fe7dc","#ffc9d4"][i%4];p.style.setProperty("--drift",Math.random()*180-90+"px");p.style.animationDelay=Math.random()*1.3+"s";game.appendChild(p);setTimeout(()=>p.remove(),4000)}}
 const cleanBtn=document.getElementById("cleanBtn");
 cleanBtn.onclick=()=>{pickUpNearbyRubbish();checkLevelTwoComplete()};
-game.addEventListener("click",e=>{if(startScreen.style.display!=="none"||ledgeEditMode||e.target.closest("button,#ui,#levelHint,#message,#navButtons,#levelCompleteOverlay,#levelTwoCompleteOverlay"))return;const p=e.target.closest(".plantSpot");const target=p?plantingSpots[Number(p.dataset.index)]:{x:e.clientX,y:e.clientY};x=target.x-fairy.offsetWidth*.5;y=target.y-fairy.offsetHeight*.75;update();if(p&&currentLevel===1)sing()});
+game.addEventListener("click",e=>{if(startScreen.style.display!=="none"||ledgeEditMode||e.target.closest("button,#ui,#levelHint,#message,#navButtons,#levelCompleteOverlay,#levelTwoCompleteOverlay,#oracleModal"))return;const p=e.target.closest(".plantSpot");const target=p?plantingSpots[Number(p.dataset.index)]:{x:e.clientX,y:e.clientY};x=target.x-fairy.offsetWidth*.5;y=target.y-fairy.offsetHeight*.75;update();if(p&&currentLevel===1)sing()});
 const resume=document.getElementById("resumeGarden");resume.hidden=!localStorage.getItem("fairyGardenSave");resume.onclick=()=>{startGame(localStorage.getItem("fairyGardenCharacter")||"fairy");loadGame()};
 for(let i=0;i<18;i++){const f=document.createElement("div");f.className="firefly";f.style.left=Math.random()*100+"%";f.style.top="100%";f.style.animationDuration=8+Math.random()*9+"s";f.style.animationDelay=-Math.random()*15+"s";game.appendChild(f)}
 setInterval(()=>{cleanBtn.hidden=currentLevel!==2;const progress=currentLevel===1?(Math.min(plantedGrowth.length,12)+Math.min(nestCount,5))/17:Math.min(levelTwoRecycled,9)/9;document.getElementById("progressFill").style.width=progress*100+"%";document.getElementById("gardenRank").textContent=progress>=1?"✦ Forest protector":progress>=.65?"✦ Woodland guardian":progress>=.3?"✦ Blossom keeper":"✦ Apprentice guardian";if(currentLevel===1&&!ledgeEditMode)document.querySelectorAll(".plantSpot").forEach(p=>p.classList.toggle("hidden",!!findPlantedAtSpot(plantingSpots[Number(p.dataset.index)])));},500);
+const oracleCards=[
+{title:"Moonlight Trail",file:"moonlight trail.jpg",message:"A quiet path is opening before you. Trust the gentle pull toward what feels true, even if the way ahead is not fully lit.",power:"Moonlight blessing · +25 magic points",level:1,goal:1,x:.83,y:.39},
+{title:"Forest Instinct",file:"forest insitinct.jpg",message:"Trust what your deeper nature already knows.",power:"Forest blessing · +35 magic points",level:1,goal:4,x:.43,y:.35},
+{title:"Fox Fire",file:"fox fire.jpg",message:"A spark is alive within you. Let your inner light guide you through uncertainty and shadow.",power:"Foxfire blessing · +50 magic points",level:1,goal:8,x:.91,y:.60},
+{title:"The Guiding Paw",file:"the guiding paw.jpg",message:"Help is present, even if subtle. Follow the gentle sign.",power:"Guiding blessing · +25 magic points",level:2,goal:1,x:.28,y:.39},
+{title:"The Hidden Den",file:"the hidden den.jpg",message:"There is strength in privacy, safety, and sacred inner space.",power:"Shelter blessing · +35 magic points",level:2,goal:4,x:.73,y:.35},
+{title:"The Wandering Fox",file:"the wandering fox.jpg",message:"Exploration has purpose. Not all wandering is being lost.",power:"Wanderer's blessing · +50 magic points",level:2,goal:7,x:.89,y:.53}
+];
+let collectedOracle=[];try{const saved=JSON.parse(localStorage.getItem("fairyOracleCollection")||"[]");if(Array.isArray(saved))collectedOracle=saved.filter(i=>Number.isInteger(i)&&i>=0&&i<oracleCards.length)}catch(e){}
+const oracleModal=document.getElementById("oracleModal"),oracleContent=document.getElementById("oracleContent"),oracleHeading=document.getElementById("oracleHeading"),oracleBook=document.getElementById("oracleBookBtn");
+let oracleFocus=null;
+function openOracle(){oracleFocus=document.activeElement;oracleModal.hidden=false;document.getElementById("oracleClose").focus()}
+function closeOracle(){oracleModal.hidden=true;oracleFocus?.focus()}
+document.getElementById("oracleClose").onclick=closeOracle;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!oracleModal.hidden)closeOracle()});
+function updateOracleBook(){oracleBook.textContent="🦊 Oracle cards · "+new Set(collectedOracle).size+"/6"}
+function showOracleCard(i,fresh=false){const c=oracleCards[i];oracleHeading.textContent=fresh?"✨ A woodland treasure discovered!":c.title;oracleContent.replaceChildren();const img=document.createElement("img");img.id="oracleArt";img.src=c.file;img.alt=c.title+" oracle card";const h=document.createElement("h3");h.textContent=c.title;const p=document.createElement("p");p.textContent=c.message;const reward=document.createElement("p");reward.textContent=fresh?c.power:"Collected · "+c.power;oracleContent.append(img,h,p,reward);if(collectedOracle.length===6){const all=document.createElement("p");all.textContent="🏆 Oracle Master — all six woodland treasures found!";oracleContent.append(all)}const b=document.createElement("button");b.textContent="View my collection";b.onclick=showOracleBook;oracleContent.append(b);openOracle()}
+function showOracleBook(){oracleHeading.textContent="Your woodland oracle collection";oracleContent.replaceChildren();const p=document.createElement("p");p.textContent="Restore the forest to reveal hidden cards. Level 1 hides three; recycling in Level 2 reveals three more.";const grid=document.createElement("div");grid.id="oracleGrid";oracleCards.forEach((c,i)=>{const b=document.createElement("button"),found=collectedOracle.includes(i);const img=document.createElement("img");img.src=found?c.file:"card back.jpg";img.alt=found?c.title:"Undiscovered oracle card";b.append(img,document.createTextNode(found?c.title:"🔒 Level "+c.level+" · "+c.goal+(c.level===1?" plants":" recycled")));if(found)b.onclick=()=>showOracleCard(i);else{b.disabled=true;b.className="locked"}grid.append(b)});oracleContent.append(p,grid);openOracle()}
+oracleBook.onclick=showOracleBook;
+function collectOracle(i){if(collectedOracle.includes(i))return;collectedOracle.push(i);try{localStorage.setItem("fairyOracleCollection",JSON.stringify(collectedOracle))}catch(e){}score+=[25,35,50,25,35,50][i];scoreBox.innerText=score;updateOracleBook();document.querySelector('.oracleTreasure[data-card="'+i+'"]')?.remove();playSound(sounds.bloom);gardenCelebration();showOracleCard(i,true)}
+function renderOracleTreasures(){oracleCards.forEach((c,i)=>{const existing=document.querySelector('.oracleTreasure[data-card="'+i+'"]');const eligible=startScreen.style.display==="none"&&currentLevel===c.level&&!collectedOracle.includes(i)&&(c.level===1?plantedGrowth.length:levelTwoRecycled)>=c.goal;if(!eligible){existing?.remove();return}if(existing)return;const b=document.createElement("button");b.className="oracleTreasure";b.dataset.card=i;b.style.left=(c.x*100)+"%";b.style.top=(c.y*100)+"%";b.title="Discover a hidden Fox Wisdom card";b.setAttribute("aria-label",b.title);b.onclick=()=>collectOracle(i);game.append(b);gardenToast("✨ A hidden oracle card is glowing somewhere in the forest!")})}
+updateOracleBook();setInterval(renderOracleTreasures,500);
 loadPlantingSpots();
 renderPlantingSpots();
 update();
@@ -2649,4 +2690,5 @@ update();
 
 </body>
 </html>
+
 
