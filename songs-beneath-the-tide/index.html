@@ -138,6 +138,12 @@ button:hover,button:focus-visible{background:linear-gradient(180deg,#518ea7,#226
 .ocean-shop-links a:hover,.ocean-shop-links a:focus-visible{background:linear-gradient(180deg,#67a8be,#246682);outline:2px solid #b5e9f5;outline-offset:3px}
 .ocean-shop .shop-note{margin:14px auto 0;font-size:.86rem;color:#c8dae8}
 @media(max-width:520px){.ocean-shop-links{flex-direction:column;align-items:center}.ocean-shop-links a{width:min(100%,355px)}}
+.migration-feature{max-width:790px;margin:4px auto 24px;padding:16px 18px;border:1px solid rgba(193,231,240,.48);border-radius:17px;background:linear-gradient(140deg,rgba(4,42,65,.8),rgba(24,89,109,.62));box-shadow:0 8px 24px rgba(0,14,31,.2);display:flex;gap:15px;align-items:center;text-align:left;justify-content:space-between}
+.migration-feature h2{margin:0 0 4px;color:#f3e6bf;font-weight:normal;font-size:1.4rem}
+.migration-feature p{margin:0;color:#dcecf4;font-size:.98rem;line-height:1.5}
+.migration-feature a{flex-shrink:0;display:inline-block;padding:11px 18px;border:1px solid #d5e4db;border-radius:28px;background:#25748a;color:#fff9e8;text-decoration:none;text-align:center}
+.migration-feature a:hover,.migration-feature a:focus-visible{background:#438fa2;outline:2px solid #b5e9f5;outline-offset:3px}
+@media(max-width:630px){.migration-feature{flex-direction:column;text-align:center}.migration-feature a{width:100%}}
 </style>
 </head>
 <body>
@@ -152,6 +158,10 @@ button:hover,button:focus-visible{background:linear-gradient(180deg,#518ea7,#226
 <span id="whale-sound-status" role="status" aria-live="polite">Whale song is off</span>
 <audio id="whale-sound" src="whale-song.ogg" preload="none" loop></audio>
 </div>
+<section class="migration-feature" aria-label="Explore humpback whale migration">
+  <div class="migration-copy"><h2>Follow the whales' journey</h2><p>Watch a year of migration between Australian waters and Antarctica, and listen to an authentic humpback whale song.</p></div>
+  <a href="migration/index.html">Explore the Whale Migration Map</a>
+</section>
 <p class="prompt">Close your eyes, take a slow breath, and choose the reading that calls to you.</p>
 <div class="actions" aria-label="Choose a whale oracle spread">
 <button type="button" data-spread="one">🐋 One Whale Message</button>
