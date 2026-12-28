@@ -22,4 +22,5 @@ function discover(i){let n=state.realm,r=realms[n],f=state.found[n],item=r.items
 function next(){let n=state.realm,f=state.found[n],r=realms[n];return r.items.findIndex((x,i)=>!f.includes(i)&&(n!==2||[0,2,4].includes(i)||[0,2,4].every(k=>f.includes(k)))&&(n!==2||i!==6||[1,3,5].every(k=>f.includes(k)))&&(n!==3||i!==6||f.length===6))}
 el('hint').onclick=()=>{let i=next();if(i<0){say('Your fox is proud of you! This realm is complete.');return}let p=positions[i];say('Your fox senses magic near '+(p[1]<40?'the upper':p[1]>65?'the lower':'the middle of the')+' '+(p[0]<35?'left':p[0]>65?'right':'centre')+' of the woodland.');el('fox').style.left=p[0]+'%';el('fox').style.top=Math.min(94,p[1]+12)+'%'};
 el('power').onclick=()=>{let i=next();if(i<0)return;state.used[state.realm]=true;discover(i);say('✨ The Guiding Paw helped you uncover a woodland treasure! '+(complete(state.realm)?'Realm restored!':''));};el('night').onclick=()=>{state.night=!state.night;save();render()};el('sound').onclick=()=>{sound=!sound;el('sound').textContent=sound?'🔊 Sound on':'🔇 Sound off';if(sound){el('ambience').volume=.35;el('ambience').play().catch(()=>{say('Forest sound is unavailable on this device.');})}else el('ambience').pause()};render();
-</script></html>
+</script><script src="/fox-wisdom-oracle/visitor-count.js" defer></script>
+</html>
