@@ -83,3 +83,71 @@ main{padding-top:42px}
 .mystery-result a{text-wrap:pretty}
 @keyframes mystery-arrival{from{opacity:.5;box-shadow:0 0 24px #edca82a0}to{opacity:1;box-shadow:0 0 0 #edca8200}}
 @media(prefers-reduced-motion:reduce){.mystery-result:not([hidden]){animation:none}}
+/* A swipeable, keyboard-operable, layered card display. No automatic selection. */
+.carousel-arch{display:block;perspective:1000px;overflow:visible;isolation:isolate;position:relative;margin-bottom:30px}
+.carousel-arch::before{content:"";position:absolute;inset:-4px;z-index:0;border-radius:48% 48% 10px 10px;box-shadow:inset 0 1px 3px #fff3bd,inset 0 -4px 8px #3a2819,0 4px 10px #06171290;pointer-events:none;border:3px ridge #d4b378}
+.carousel-arch .arch-stars{z-index:6;top:12px}
+.carousel-arch .deck-stage{top:0;position:absolute;width:100%;height:calc(100% - 70px);touch-action:pan-y;cursor:grab;transform-style:preserve-3d;-webkit-tap-highlight-color:transparent;user-select:none}
+.carousel-arch .deck-stage.dragging{cursor:grabbing}
+.carousel-card{position:absolute;left:50%;top:50%;width:53%;height:74%;display:block;transform-style:preserve-3d;border-radius:9px;transition:transform .55s cubic-bezier(.22,.7,.2,1),opacity .4s,filter .4s;outline-offset:5px;cursor:pointer;transform:translate(-50%,-50%) scale(.72);opacity:0;visibility:hidden;pointer-events:none}
+.carousel-card img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;max-width:none!important;object-fit:contain;box-shadow:none!important;border-radius:8px!important;filter:drop-shadow(0 9px 10px #061612a8);animation:none!important;user-select:none;pointer-events:none}
+.carousel-card::before{content:"";position:absolute;inset:12% 5%;box-shadow:0 10px 24px #061510cc;transform:translateZ(-4px);border-radius:7px}
+.carousel-card[data-pos=current]{transform:translate(calc(-50% + var(--drag-x,0px)),-48%) translateZ(45px) scale(1);opacity:1;visibility:visible;pointer-events:auto;z-index:4;filter:drop-shadow(0 0 13px #efd08b4a)}
+.carousel-card[data-pos=prev]{transform:translate(calc(-98% + var(--drag-x,0px)),-40%) rotateY(25deg) rotate(-11deg) translateZ(-8px) scale(.83);opacity:.88;visibility:visible;pointer-events:auto;z-index:2;filter:brightness(.87)}
+.carousel-card[data-pos=next]{transform:translate(calc(-2% + var(--drag-x,0px)),-40%) rotateY(-25deg) rotate(11deg) translateZ(-8px) scale(.83);opacity:.88;visibility:visible;pointer-events:auto;z-index:2;filter:brightness(.87)}
+.carousel-card[data-pos=off]{transform:translate(-50%,-50%) translateZ(-50px) scale(.65)}
+.carousel-card:focus-visible{outline:3px solid #ffdc91}
+.carousel-card:hover[data-pos=current]{filter:drop-shadow(0 0 22px #efd08ba8)}
+.deck-stage.dragging .carousel-card{transition:none}
+.carousel-controls{position:absolute;bottom:13px;left:9px;right:9px;display:grid;grid-template-columns:47px minmax(0,1fr) 47px;align-items:center;gap:7px;z-index:7}
+.carousel-arrow{height:47px;width:47px;border:1px solid #efda9b;border-radius:50%;font:34px/1 Georgia,serif;color:#fff1c2;background:radial-gradient(ellipse at 40% 20%,#48654a,#162c20 80%);box-shadow:inset 0 1px 1px #f2d5a1,inset 0 -3px 5px #0d1b14,0 3px 7px #061512a6;cursor:pointer;display:grid;place-items:center;padding:0 0 4px}
+.carousel-arrow:hover{background:#385739;box-shadow:0 0 13px #ecc17199,inset 0 1px 1px #f2d5a1}
+.carousel-arrow:focus-visible{outline:3px solid #ffe0a0;outline-offset:3px}
+.carousel-caption{text-align:center;color:#fff2ce;display:flex;flex-direction:column;align-items:center;gap:3px;line-height:1.12}
+.carousel-caption span{font-weight:normal;font-size:clamp(1rem,1.8vw,1.3rem);text-wrap:balance;min-height:1.2em}
+.carousel-caption small{font:700 .68rem/1.2 system-ui,sans-serif;color:#ebcd91;letter-spacing:.12em}
+.carousel-help{position:absolute;bottom:-38px;width:100%;text-align:center;color:#f2dbae;font: .75rem/1.25 system-ui,sans-serif;margin:0;left:0;text-shadow:0 2px 3px #0c1e19}
+.carousel-arch .arch-floor{bottom:15%;z-index:-1}
+/* Carved and layered antique metal: raised frame, polished filigree, living light. */
+.realm{border:5px solid #60441d;box-shadow:0 16px 32px #061912a0,inset 0 0 0 1px #e9c87a,inset 0 0 0 4px #392a16,inset 0 0 19px #1a160eaf,0 0 0 1px #f1c98060;padding:3px 3px 4px;transform:perspective(800px)}
+.realm::before{inset:3px;border:2px solid #d6af6090;box-shadow:inset 0 0 0 1px #fff1bd38,0 0 2px #412b13;border-radius:inherit;pointer-events:none;z-index:1}
+.realm::after{content:"";position:absolute;inset:0;background:url("realm-door-frame.svg?v=1") center/100% 100% no-repeat;pointer-events:none;z-index:5;filter:drop-shadow(0 2px 2px #150e06);opacity:1;transition:filter .24s}
+.realm:hover,.realm:focus-visible{transform:perspective(800px) translateY(-5px) rotateX(1deg);border-color:#caa16b;box-shadow:0 0 28px color-mix(in srgb,var(--realm-accent) 24%,transparent),0 22px 32px #071b1590,inset 0 0 0 1px #ffe2a0}
+.realm:hover::after{filter:drop-shadow(0 2px 2px #150e06) drop-shadow(0 0 5px #efc670)}
+.realm-halo{animation:realm-glimmer 9s ease-in-out infinite}
+.realm:nth-child(3n+2) .realm-halo{animation-delay:-3s}.realm:nth-child(3n) .realm-halo{animation-delay:-6s}
+@keyframes realm-glimmer{0%,100%{opacity:.48;transform:scale(.94)}50%{opacity:.9;transform:scale(1.06)}}
+.realm-picture{padding-top:28px}
+.realm-picture img{max-width:89%;height:calc(var(--portal-height) - 43px);max-height:calc(var(--portal-height) - 43px)}
+.realm-copy{position:relative;z-index:3;padding-left:19px;padding-right:19px}
+.realm-entry{padding-left:3px;padding-right:3px}
+@media(max-width:850px){.carousel-arch{margin-bottom:32px}.carousel-controls{grid-template-columns:44px minmax(0,1fr) 44px}.carousel-arrow{width:44px;height:44px}}
+@media(max-width:600px){.carousel-arch{height:300px;width:min(82vw,300px);margin:22px auto 32px}.carousel-arch .deck-stage{height:calc(100% - 70px)}.carousel-card{width:52%;height:76%}.carousel-controls{left:5px;right:5px;bottom:10px;gap:5px}.carousel-caption span{font-size:1rem}.carousel-help{bottom:-25px;font-size:.69rem}.realm{border-width:4px;padding:3px 2px 3px}.realm-copy{padding-left:10px;padding-right:10px}.realm-picture{padding-top:24px}.realm-picture img{max-width:93%;height:calc(var(--portal-height) - 40px);max-height:calc(var(--portal-height) - 40px)}.realm-entry{padding-left:0;padding-right:0}.wonder-down{padding-top:7px}}
+@media(max-width:355px){.carousel-arch{height:280px}.carousel-caption span{font-size:.88rem}}
+@media(prefers-reduced-motion:reduce){.carousel-card,.carousel-card img,.realm-halo,.realm::after{animation:none!important;transition:none!important}}
+/* Quiet living details are deliberately slow, with an option to reduce motion. */
+.carousel-arch::after{content:"";position:absolute;inset:-3px;background:url("realm-door-frame.svg?v=1") center/100% 100% no-repeat;pointer-events:none;z-index:1;filter:drop-shadow(0 3px 3px #1b1409)}
+.carousel-arch .deck-stage{z-index:3}
+.carousel-card[data-pos=current]{transform:translate(calc(-50% + var(--drag-x,0px)),-48%) translateZ(0)}
+.carousel-card:hover[data-pos=current]{filter:drop-shadow(0 0 18px #efd08b80)}
+.realm-picture::after{content:"";position:absolute;top:33%;left:14%;width:4px;height:4px;border-radius:50%;background:#fff0bf;box-shadow:0 0 8px 2px #edc77580;pointer-events:none;animation:realm-firefly 14s ease-in-out infinite;opacity:0}
+.realm:nth-child(2n) .realm-picture::after{animation-delay:-6s}.realm:nth-child(3n) .realm-picture::after{animation-delay:-10s}
+@keyframes realm-firefly{0%,100%{opacity:0;transform:translate(0,20px)}30%{opacity:.75}60%{opacity:.5;transform:translate(18px,-20px)}80%{opacity:.1;transform:translate(35px,-36px)}}
+.forest-butterfly{position:absolute;width:25px;height:20px;left:57%;top:55%;opacity:0;animation:butterfly-drift 24s ease-in-out infinite;filter:drop-shadow(0 0 6px #ebc46866);pointer-events:none}
+.forest-butterfly svg{width:100%;height:100%;overflow:visible}
+.forest-butterfly .wing-left,.forest-butterfly .wing-right{transform-origin:20px 17px;animation:tiny-wing 1.3s ease-in-out infinite}
+@keyframes tiny-wing{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.55)}}
+@keyframes butterfly-drift{0%,100%{opacity:0;transform:translate(0,14px) rotate(-15deg)}15%{opacity:.75}40%{opacity:.65;transform:translate(37px,-36px) rotate(18deg)}70%{opacity:.2;transform:translate(86px,-75px) rotate(-8deg)}}
+@media(max-width:600px){.forest-butterfly{left:7%;top:71%;width:21px;height:16px}}
+@media(prefers-reduced-motion:reduce){.realm-picture::after,.forest-butterfly,.forest-butterfly *{animation:none!important;opacity:0!important}}
+.entrance-music{font:600 .76rem/1.2 system-ui,sans-serif;min-height:44px;min-width:100px;padding:7px 12px;border:1px solid #c8ad737c;border-radius:24px;background:#203c31;color:#ffe7b2;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+.entrance-music[aria-pressed=true]{background:#315442;box-shadow:0 0 12px #d4b76f33}
+.entrance-music:hover{border-color:#ffe0a0}
+.entrance-music:focus-visible{outline:3px solid #ffe09b;outline-offset:3px}
+@media(max-width:600px){.top-inner .top nav,.top-inner nav{width:100%}.entrance-music{margin-left:auto;min-height:40px;min-width:96px}}
+/* Preserve the fan's depth while keeping the selected card visually on top. */
+.carousel-arch .deck-stage,.carousel-card{transform-style:flat}
+.carousel-card[data-pos=prev]{transform:translate(calc(-98% + var(--drag-x,0px)),-40%) perspective(750px) rotateY(25deg) rotate(-11deg) scale(.83)}
+.carousel-card[data-pos=next]{transform:translate(calc(-2% + var(--drag-x,0px)),-40%) perspective(750px) rotateY(-25deg) rotate(11deg) scale(.83)}
+.carousel-card[data-pos=current]{transform:translate(calc(-50% + var(--drag-x,0px)),-48%);z-index:4}
+@media(max-width:600px){.entrance-music{min-height:44px}}
