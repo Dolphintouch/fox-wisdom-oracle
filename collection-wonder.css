@@ -151,3 +151,68 @@ main{padding-top:42px}
 .carousel-card[data-pos=next]{transform:translate(calc(-2% + var(--drag-x,0px)),-40%) perspective(750px) rotateY(-25deg) rotate(11deg) scale(.83)}
 .carousel-card[data-pos=current]{transform:translate(calc(-50% + var(--drag-x,0px)),-48%);z-index:4}
 @media(max-width:600px){.entrance-music{min-height:44px}}
+
+/* One ancient woodland behind the entire collection. Content is set on translucent
+   forest-glass panels so the same grove remains visible through every clearing. */
+html{background:#10251f}
+body{isolation:isolate;position:relative;background:transparent;color:#fff4da}
+.ancient-woodland{position:fixed;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(180deg,#10271b20,#142c23a0),url('forest-bg.jpg') center 48%/cover no-repeat}
+.ancient-woodland::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,transparent 25%,#0a1b14aa 100%);pointer-events:none}
+.top{background:linear-gradient(115deg,#10291ee0,#142e25bc);backdrop-filter:blur(5px)}
+.wonder-hero{background:linear-gradient(90deg,#10251fda,#142b245e 50%,#0e201e12 83%);border-bottom:1px solid #cea9744a}
+.wonder-hero::before{background:radial-gradient(ellipse at 72% 42%,#d7cf8e38,transparent 46%),linear-gradient(0deg,#122d2370 0%,transparent 28%)}
+.realm-section{background:linear-gradient(180deg,#10251f70,#0e241b36 35%,#11291f50);border-bottom:1px solid #d9bd824a}
+.realm-heading h2,.wonder-after h3,.section-intro h2,.about h2{text-shadow:0 2px 12px #0a1910}
+.realm-heading p:last-child,.wonder-after p{color:#fff0d5;text-shadow:0 1px 5px #071910}
+main{position:relative;background:linear-gradient(90deg,transparent,#122b22a0 10%,#122b22a0 90%,transparent);padding-bottom:46px}
+main .section-intro{padding:18px 19px;margin:14px 0 23px;border-left:2px solid #d7bc83a0;background:linear-gradient(90deg,#0b251ce0,#102b2080 75%,transparent);border-radius:0 12px 12px 0}
+main .section-intro h2{color:#fff0ca}
+main .section-intro p{color:#f2e7cf}
+main .section-intro .kind{color:#eacb8a!important}
+main .card,main .printable-card,main .shop{background:linear-gradient(145deg,#19382fe8,#11291fe8);border:1px solid #c0a46e8f;box-shadow:0 7px 25px #0718109c,inset 0 0 0 1px #f1d79f13;color:#fff0ce}
+main .card-content p,main .printable-card p:not(.kind),main .shop p{color:#e9e6d5}
+main .kind{color:#e5c68b!important}
+main .art{background:radial-gradient(ellipse at 50% 40%,#f7e6c449 0,var(--accent) 100%);border-right:1px solid #c0a46e44}
+main .printable-card>img{background:#dfd8c7;border-bottom:1px solid #dbc59970}
+main .btn{background:#f4e1b8;color:#213829;border-color:#dfc58e;box-shadow:inset 0 0 0 1px #ffefcf55}
+main .btn:hover,main .printable-card a:hover{background:#ffe8b6;color:#132d22}
+main .btn.free,main .btn.secondary{background:#29483a;color:#ffedc7;border-color:#d4b778a0}
+main .btn.free:hover,main .btn.secondary:hover{background:#3b614b;color:#fff6df}
+main .about{background:linear-gradient(135deg,#163a2ee8,#14291be8);border-color:#b6a16d9f;color:#ffefc8}
+main .about p{color:#efe6d2}
+.foot{background:linear-gradient(#0d241be0,#0b2018e8);border-top:1px solid #b99e6570;color:#f1e7cf}
+.wonder-down,.carousel-help{text-shadow:0 2px 5px #091b11}
+.woodland-life{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:8}
+.woodland-flight{position:absolute;display:block;width:36px;height:29px;filter:drop-shadow(0 2px 3px #071b14a0);opacity:0;will-change:transform,opacity}
+.woodland-flight svg{width:100%;height:100%;overflow:visible}
+.flight-wing{transform-origin:24px 19px;animation:woodland-wing .67s ease-in-out infinite}
+.flight-wing.right{animation-delay:-.06s}
+@keyframes woodland-wing{0%,100%{transform:scaleX(1) rotate(-2deg)}27%{transform:scaleX(.24) rotate(3deg)}52%{transform:scaleX(.92)}75%{transform:scaleX(.45)}}
+.flight-amber{top:27%;left:1%;animation:woodland-amber 22s ease-in-out infinite -8s}
+.flight-blue{top:68%;right:2%;width:31px;height:25px;animation:woodland-blue 26s ease-in-out infinite -13s}
+.flight-ivory{top:83%;left:10%;width:27px;height:22px;animation:woodland-ivory 31s ease-in-out infinite -22s}
+.flight-copper{top:13%;right:11%;width:32px;height:26px;animation:woodland-copper 29s ease-in-out infinite -7s}
+@keyframes woodland-amber{0%,100%{opacity:0;transform:translate(-20px,24px) rotate(-21deg)}12%{opacity:.86}30%{opacity:.96;transform:translate(6vw,-25px) rotate(15deg)}48%{transform:translate(3vw,9vh) rotate(-14deg)}68%{opacity:.8;transform:translate(13vw,5vh) rotate(9deg)}88%{opacity:.5;transform:translate(8vw,-8vh) rotate(-8deg)}}
+@keyframes woodland-blue{0%,100%{opacity:0;transform:translate(26px,55px) rotate(18deg)}15%{opacity:.92}35%{transform:translate(-8vw,4vh) rotate(-16deg);opacity:.94}54%{transform:translate(-4vw,-8vh) rotate(20deg)}74%{opacity:.85;transform:translate(-11vw,-3vh) rotate(-8deg)}92%{opacity:.4;transform:translate(-5vw,-15vh) rotate(15deg)}}
+@keyframes woodland-ivory{0%,100%{opacity:0;transform:translate(-10vw,10vh) rotate(-12deg)}18%{opacity:.8}40%{opacity:.88;transform:translate(4vw,-15vh) rotate(14deg)}57%{transform:translate(-4vw,-12vh) rotate(-18deg)}78%{opacity:.75;transform:translate(1vw,-32vh) rotate(8deg)}}
+@keyframes woodland-copper{0%,100%{opacity:0;transform:translate(7vw,-4vh) rotate(18deg)}13%{opacity:.8}32%{opacity:.9;transform:translate(1vw,8vh) rotate(-21deg)}48%{transform:translate(9vw,16vh) rotate(15deg)}72%{opacity:.75;transform:translate(2vw,24vh) rotate(-14deg)}88%{opacity:.35;transform:translate(8vw,14vh) rotate(8deg)}}
+@media(max-width:600px){
+  .ancient-woodland{background-position:50% 50%}
+  .wonder-hero{background:linear-gradient(180deg,#10251f96 3%,#10251f2d 55%,#11272126 88%)}
+  main{background:#10291f44}
+  main .section-intro{padding:13px 11px}
+  main .art{border-right:0}
+  .woodland-flight{width:26px;height:21px}
+  .flight-amber{left:-2%}
+  .flight-blue{right:-1%}
+  .flight-ivory{left:4%;width:21px;height:17px}
+  .flight-copper{right:3%;width:23px;height:19px}
+}
+@media(prefers-reduced-motion:reduce){.woodland-life{display:none}.woodland-flight,.flight-wing{animation:none!important}}
+
+/* Smaller clearings let the forest breathe even on a narrow phone. */
+.realm-grid{gap:22px}
+main .printable-grid,main .grid,main .finder{gap:23px}
+main{background:linear-gradient(90deg,transparent,#122b2240 10%,#122b2240 90%,transparent)}
+main .card,main .printable-card,main .shop{background:linear-gradient(145deg,#18382fd9,#10271ed9)}
+@media(max-width:600px){.realm-grid{gap:16px}.realm-section{padding-left:15px;padding-right:15px}main{padding-left:20px;padding-right:20px;background:transparent}main .section-intro{background:linear-gradient(90deg,#0b251ccf,#102b2030)}main .printable-grid,main .grid,main .finder{gap:25px}main .card,main .printable-card,main .shop{background:linear-gradient(145deg,#18382fdd,#10271edc)}}
