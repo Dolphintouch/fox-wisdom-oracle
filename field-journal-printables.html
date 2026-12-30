@@ -12,7 +12,7 @@ const types=[
 {id:"crystal",name:"Crystal & mineral field book",desc:"Illustrated specimens, geological facts and historical symbolism, kept apart from health claims.",count:()=>10,gallery:"crystal-journal-printables.html",asset:"crystal-printables"}
 ];
 types.sort((a,b)=>["wildlife","herb","crystal","other"].indexOf(a.id)-["wildlife","herb","crystal","other"].indexOf(b.id));
-const ready={wildlife:["au","uk","us","de","nl","sc"],other:[],herb:["au","uk","us","de","nl","sc"],crystal:["au","uk","us","de","nl","sc"]};
+const ready={wildlife:["au","uk","us","de","nl","sc"],other:["au","uk","us","de","nl","sc"],herb:["au","uk","us","de","nl","sc"],crystal:["au","uk","us","de","nl","sc"]};
 const q=id=>document.getElementById(id),make=(tag,cls,text)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(text!=null)x.textContent=text;return x};
 function render(region,update=true){if(!Object.hasOwn(countries,region))region="au";for(const b of q("countries").children)b.setAttribute("aria-pressed",String(b.dataset.country===region));q("country-title").textContent=countries[region]+" · Field journals";q("journals").replaceChildren();
 for(const type of types){const card=make("article","journal");card.append(make("p","meta",type.count(region)+" illustrated finds"),make("h3",null,type.name),make("p",null,type.desc));
