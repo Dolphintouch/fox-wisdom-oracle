@@ -39,7 +39,7 @@
  }
  const relative=parts.slice(1).join("/")||"index.html";
  const readingPages=new Set(["index.html","between-you-and-them.html","cottage-garden","cottage-garden/index.html","fungal-realms.html","in-between-moments.html","whispers-of-nature.html","songs-beneath-the-tide","songs-beneath-the-tide/index.html"]);
- const directCategory=relative==="music.html"?"music":relative==="mythical-creatures.html"?"printables":readingPages.has(relative)?"readings":null;
+ const directCategory=relative==="music.html"?"music":["mythical-creatures.html","wildlife-journals.html"].includes(relative)?"printables":readingPages.has(relative)?"readings":null;
  let printablesVisible=false;
  function countCategory(category){
   if(site!=="cards"||!["printables","music","readings"].includes(category))return;
