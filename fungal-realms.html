@@ -558,9 +558,10 @@
       }
     }
   </style>
+<link rel="stylesheet" href="oracle-reading-layout.css?v=1">
 <script src="/fox-wisdom-oracle/visitor-count.js?v=categories-1" defer></script>
 </head>
-<body>
+<body class="oracle-reading-page oracle-fungal">
 
   <div class="soft-lights">
     <div class="light"></div>
@@ -574,7 +575,7 @@
   </div>
 
   <div class="page-wrap">
-    <div class="top-credit">@Dolphintouch (Michelle Billiau-Morseu)</div>
+    <div class="top-credit">@Dolphintouch</div>
     <h1>Whispers of the Fungal Realms</h1>
 
     <div class="blessing">
@@ -587,7 +588,7 @@
       <div id="welcomeMist" class="welcome-mist"></div>
       <div class="welcome-halo"></div>
       <img
-        id="mainDeckCard"
+        id="mainDeckCard" role="button" tabindex="0"
         class="welcome-card"
         src="fungal-cover.jpg"
         alt="Tap to draw your daily fungal message"
@@ -596,18 +597,35 @@
     </div>
 
     <div class="scroll-whisper">
-      The path continues below… scroll to reveal your reading.
+      Tap the card for a daily message, or choose a spread below.
     </div>
 
-    <div class="button-row">
-      <button onclick="startReading('daily')">Daily Fungal Message</button>
-      <button onclick="startReading('hidden')">Three Card Spread</button>
-      <button onclick="startReading('cross')">Sacred Mycelium Cross</button>
-      <button onclick="window.location.href='index.html'">Fox Home</button>
-      <button onclick="toggleSound()" id="soundButton">Forest Sounds: Off</button>
+    <section class="oracle-controls" aria-label="Choose your oracle reading">
+      <h2>Choose your reading</h2>
+      <div class="button-row">
+        <button onclick="startReading('daily')">Daily Fungal Message</button>
+        <button onclick="startReading('hidden')">Three Card Spread</button>
+        <button onclick="startReading('cross')">Sacred Mycelium Cross</button>
+      </div>
+      <div class="oracle-sound"><button onclick="toggleSound()" id="soundButton">Forest Sounds: Off</button></div>
+    </section>
+
+    <div class="reading-stage">
+      <div id="spreadArea" class="spread-area"></div>
+
+      <div id="messageBox" class="message-box">
+        <h3 id="messageTitle">Your Fungal Message</h3>
+        <p id="messageText">Tap the card above to begin.</p>
+      </div>
     </div>
 
-    <div class="shop-invite">Bring the journey home</div>
+    <section class="oracle-extras" aria-label="Explore more Dolphintouch creations">
+      <a class="oracle-collection-link" href="collection.html">Explore all Dolphintouch oracle decks</a>
+      <h2>Explore more</h2>
+      <div class="oracle-navigation">
+        <button onclick="window.location.href='index.html'">Fox Home</button>
+      </div>
+<div class="shop-invite">Bring the journey home</div>
 
     <div class="shop-links">
       <a class="link-button" href="https://www.amazon.com/dp/B0DXP8T9DQ" target="_blank">
@@ -622,16 +640,7 @@
         Open the Fungal Book
       </a>
     </div>
-
-    <div class="reading-stage">
-      <div id="spreadArea" class="spread-area"></div>
-
-      <div id="messageBox" class="message-box">
-        <h3 id="messageTitle">Your Fungal Message</h3>
-        <p id="messageText">Tap the card above to begin.</p>
-      </div>
-    </div>
-
+    </section>
     <div class="footer-note">
       Whispers of the Fungal Realms © Dolphintouch
     </div>
@@ -961,5 +970,6 @@
     }
   </script>
 
+<script src="oracle-reading-layout.js?v=1" defer></script>
 </body>
 </html>

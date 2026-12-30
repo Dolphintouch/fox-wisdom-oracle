@@ -605,9 +605,10 @@
       }
     }
   </style>
+<link rel="stylesheet" href="oracle-reading-layout.css?v=1">
 <script src="/fox-wisdom-oracle/visitor-count.js?v=categories-1" defer></script>
 </head>
-<body>
+<body class="oracle-reading-page oracle-fox">
 
   <div class="soft-lights">
     <div class="light"></div>
@@ -621,7 +622,7 @@
   </div>
 
   <div class="page-wrap">
-    <div class="top-credit">@Dolphintouch (Michelle Billiau-Morseu)</div>
+    <div class="top-credit">@Dolphintouch</div>
     <h1>Fox Wisdom Oracle</h1>
 
     <div class="blessing">
@@ -634,7 +635,7 @@
       <div id="welcomeMist" class="welcome-mist"></div>
       <div class="welcome-halo"></div>
       <img
-        id="mainDeckCard"
+        id="mainDeckCard" role="button" tabindex="0"
         class="welcome-card"
         src="card back.jpg"
         alt="Tap to draw your daily fox message"
@@ -643,31 +644,48 @@
     </div>
 
     <div class="scroll-whisper">
-      The path continues below… scroll to reveal your reading.
+      Tap the card for a daily message, or choose a spread below.
     </div>
 
-    <div class="button-row">
-      <button class="sparkle-btn" onclick="window.location.href='collection.html'">📚 Dolphintouch Books &amp; Oracle Cards</button>
-      <button class="sparkle-btn" onclick="window.location.href='collection.html#printables'">🌿 Free Printables &amp; Colouring Pages</button>
-      <button class="sparkle-btn" onclick="window.location.href='music.html'">♫ Free Music Library</button>
-      <button onclick="startReading('daily')">Daily Fox Message</button>
-      <button class="sparkle-btn" onclick="window.location.href='fox-game.html'">🦊 Play Foxfire Forest Game</button>
-      <button class="sparkle-btn" onclick="window.location.href='fairy-garden.html'">🧚 Fairy Garden Keeper</button>
-      <button onclick="startReading('hidden')">Three Card Spread</button>
-      <button onclick="startReading('cross')">Ancient Forest Woodland Cross</button>
-      <button onclick="window.location.href='guidebook.html'">Fox Guidebook</button>
-      <button class="sparkle-btn" onclick="window.location.href='in-between-moments.html'">✨ In-Between Moments Oracle</button>
-      <button onclick="window.location.href='fungal-realms.html'">🍄 Fungal Realms</button>
-      <button onclick="window.location.href='between-you-and-them.html'">Between You and Them</button>
-      <button onclick="window.location.href='cottage-garden/'">🌿 Cottage Garden Oracle</button>
-      <button onclick="window.location.href='whispers-of-nature.html'">🌿 Whispers of Nature</button>
-      <button onclick="window.location.href='https://the-earth-needs-hippies.gleamingknoll128.chatgpt.site'">🌼 The Earth Needs Hippies</button>
-      <button onclick="window.location.href='https://dolphintouch.github.io/kevin-bacon-challenge/'">🌍 Six Degrees of Kevin Bacon Challenge</button>
-      <button class="sparkle-btn" onclick="window.location.href='songs-beneath-the-tide/'">🐋 Songs Beneath the Tide – Whale Oracle</button>
-      <button onclick="toggleSound()" id="soundButton">Forest Sounds: Off</button>
+    <section class="oracle-controls" aria-label="Choose your oracle reading">
+      <h2>Choose your reading</h2>
+      <div class="button-row">
+        <button onclick="startReading('daily')">Daily Fox Message</button>
+        <button onclick="startReading('hidden')">Three Card Spread</button>
+        <button onclick="startReading('cross')">Ancient Forest Woodland Cross</button>
+      </div>
+      <div class="oracle-sound"><button onclick="toggleSound()" id="soundButton">Forest Sounds: Off</button></div>
+    </section>
+
+    <div class="reading-stage">
+      <div id="spreadArea" class="spread-area"></div>
+
+      <div id="messageBox" class="message-box">
+        <h3 id="messageTitle">Your Fox Message</h3>
+        <p id="messageText">Tap the card above to begin.</p>
+      </div>
     </div>
 
-    <div class="shop-invite">Bring the journey home</div>
+    <section class="oracle-extras" aria-label="Explore more Dolphintouch creations">
+      <a class="oracle-collection-link" href="collection.html">Explore all Dolphintouch oracle decks</a>
+      <h2>Explore more</h2>
+      <div class="oracle-navigation">
+        <button class="sparkle-btn" onclick="window.location.href='collection.html'">📚 Dolphintouch Books &amp; Oracle Cards</button>
+        <button class="sparkle-btn" onclick="window.location.href='collection.html#printables'">🌿 Free Printables &amp; Colouring Pages</button>
+        <button class="sparkle-btn" onclick="window.location.href='music.html'">♫ Free Music Library</button>
+        <button class="sparkle-btn" onclick="window.location.href='fox-game.html'">🦊 Play Foxfire Forest Game</button>
+        <button class="sparkle-btn" onclick="window.location.href='fairy-garden.html'">🧚 Fairy Garden Keeper</button>
+        <button onclick="window.location.href='guidebook.html'">Fox Guidebook</button>
+        <button class="sparkle-btn" onclick="window.location.href='in-between-moments.html'">✨ In-Between Moments Oracle</button>
+        <button onclick="window.location.href='fungal-realms.html'">🍄 Fungal Realms</button>
+        <button onclick="window.location.href='between-you-and-them.html'">Between You and Them</button>
+        <button onclick="window.location.href='cottage-garden/'">🌿 Cottage Garden Oracle</button>
+        <button onclick="window.location.href='whispers-of-nature.html'">🌿 Whispers of Nature</button>
+        <button onclick="window.location.href='https://the-earth-needs-hippies.gleamingknoll128.chatgpt.site'">🌼 The Earth Needs Hippies</button>
+        <button onclick="window.location.href='https://dolphintouch.github.io/kevin-bacon-challenge/'">🌍 Six Degrees of Kevin Bacon Challenge</button>
+        <button class="sparkle-btn" onclick="window.location.href='songs-beneath-the-tide/'">🐋 Songs Beneath the Tide – Whale Oracle</button>
+      </div>
+<div class="shop-invite">Bring the journey home</div>
 
     <div class="shop-links">
       <a class="link-button" href="https://www.amazon.com/dp/B0GSWQJ65W" target="_blank" rel="noopener noreferrer">
@@ -681,16 +699,7 @@
         <span class="sparkle-icon">✨</span>Step Into the Fox Book
       </a>
     </div>
-
-    <div class="reading-stage">
-      <div id="spreadArea" class="spread-area"></div>
-
-      <div id="messageBox" class="message-box">
-        <h3 id="messageTitle">Your Fox Message</h3>
-        <p id="messageText">Tap the card above to begin.</p>
-      </div>
-    </div>
-
+    </section>
     <div class="footer-note">
       Fox Wisdom Oracle © Dolphintouch
     </div>
@@ -1002,5 +1011,7 @@
     }
   </script>
 
+<script src="oracle-reading-layout.js?v=1" defer></script>
 </body>
 </html>
+

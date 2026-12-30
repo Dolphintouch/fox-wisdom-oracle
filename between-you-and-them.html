@@ -626,9 +626,10 @@
       }
     }
   </style>
+<link rel="stylesheet" href="oracle-reading-layout.css?v=1">
 <script src="/fox-wisdom-oracle/visitor-count.js?v=categories-1" defer></script>
 </head>
-<body>
+<body class="oracle-reading-page oracle-between">
 
   <div class="soft-lights">
     <div class="light"></div>
@@ -642,7 +643,7 @@
   </div>
 
   <div class="page-wrap">
-    <div class="top-credit">@Dolphintouch (Michelle Billiau-Morseu)</div>
+    <div class="top-credit">@Dolphintouch</div>
     <h1>Between You and Them</h1>
 
     <div class="blessing">
@@ -655,7 +656,7 @@
       <div id="welcomeMist" class="welcome-mist"></div>
       <div class="welcome-halo"></div>
       <img
-        id="mainDeckCard"
+        id="mainDeckCard" role="button" tabindex="0"
         class="welcome-card"
         src="between-you-and-them-welcome-page.jpg"
         alt="Tap to draw your message"
@@ -663,14 +664,29 @@
       >
     </div>
 
-    <div class="button-row">
-      <button onclick="startReading('daily')">Daily Reading</button>
-      <button onclick="startReading('three')">Three Card Reading</button>
-      <button onclick="startReading('cross')">Special Cross Reading</button>
-      <button onclick="toggleSound()" id="soundButton">Forest Sounds: Off</button>
+    <div class="scroll-whisper">Tap the card for a daily message, or choose a spread below.</div>
+    <section class="oracle-controls" aria-label="Choose your oracle reading">
+      <h2>Choose your reading</h2>
+      <div class="button-row">
+        <button onclick="startReading('daily')">Daily Reading</button>
+        <button onclick="startReading('three')">Three Card Reading</button>
+        <button onclick="startReading('cross')">Special Cross Reading</button>
+      </div>
+      <div class="oracle-sound"><button onclick="toggleSound()" id="soundButton">Forest Sounds: Off</button></div>
+    </section>
+
+    <div class="reading-stage">
+      <div id="readingArea"></div>
+
+      <div id="messageBox" class="message-box">
+        <h3 id="messageTitle">Your Message</h3>
+        <p id="messageText"></p>
+      </div>
     </div>
 
-    <div class="shop-invite">Bring the journey home</div>
+    <section class="oracle-extras" aria-label="Explore more Dolphintouch creations">
+      <a class="oracle-collection-link" href="collection.html">Explore all Dolphintouch oracle decks</a>
+<div class="shop-invite">Bring the journey home</div>
 
     <div class="shop-links">
       <a class="link-button" href="https://journey-through-the-mushroom-trip-oracle.my.canva.site/between-you-and-them-the-unbreakable-bridge-of-love-book" target="_blank">
@@ -683,21 +699,7 @@
         Return Home
       </a>
     </div>
-
-    <div class="reading-stage">
-      <div id="readingArea">
-        <div class="card-area">
-          <div class="mist"></div>
-          <div id="tailSwish" class="tail-swish">✨</div>
-        </div>
-      </div>
-
-      <div id="messageBox" class="message-box">
-        <h3 id="messageTitle">Your Message</h3>
-        <p id="messageText"></p>
-      </div>
-    </div>
-
+    </section>
     <div class="footer-note">
       Between You and Them © Dolphintouch
     </div>
@@ -1050,5 +1052,7 @@
     }
   </script>
 
+<script src="oracle-reading-layout.js?v=1" defer></script>
 </body>
 </html>
+

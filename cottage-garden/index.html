@@ -329,14 +329,16 @@
       }
     }
   </style>
+<link rel="stylesheet" href="../oracle-reading-layout.css?v=1">
 <script src="/fox-wisdom-oracle/visitor-count.js?v=categories-1" defer></script>
 </head>
-<body>
+<body class="oracle-reading-page oracle-cottage">
 
   <div class="fireflies" id="fireflies"></div>
 
   <div class="page-wrap">
 
+    <div class="top-credit">@Dolphintouch</div>
     <h1>Cottage Garden Oracle</h1>
 
     <div class="blessing">
@@ -344,7 +346,7 @@
     </div>
 
     <div class="welcome-area">
-      <div class="welcome-flip" id="welcomeFlip" onclick="drawFromWelcomeCard()">
+      <div class="welcome-flip" id="welcomeFlip" role="button" tabindex="0" aria-label="Draw a daily message" onclick="drawFromWelcomeCard()">
         <div class="welcome-inner">
           <div class="welcome-front">
             <img src="../cottage-card-back.jpg" alt="Cottage card back">
@@ -354,21 +356,17 @@
           </div>
         </div>
       </div>
-      <div class="tap-note">Tap the card to reveal your message</div>
+      <div class="tap-note">Tap the card for a daily message, or choose a spread below.</div>
     </div>
 
-    <div class="button-row">
-      <button type="button" onclick="startReading('daily')">Daily Message</button>
-      <button type="button" onclick="startReading('three')">3 Card Spread</button>
-      <button type="button" onclick="startReading('cross')">Cottage Cross</button>
-      <button type="button" onclick="window.location.href='../index.html'">Fox Oracle</button>
-    </div>
-
-    <div class="shop-links">
-      <a class="link-button glow" href="https://www.printerstudio.com/sell/designs/curses-charms-and-cottage-gard.html" target="_blank" rel="noopener noreferrer">Buy Deck</a>
-      <a class="link-button glow" href="https://www.amazon.com/dp/B0DWL4MHQJ" target="_blank" rel="noopener noreferrer">Read Book</a>
-      <a class="link-button" href="https://dolphintouch.etsy.com" target="_blank" rel="noopener noreferrer">Etsy Shop</a>
-    </div>
+    <section class="oracle-controls" aria-label="Choose your oracle reading">
+      <h2>Choose your reading</h2>
+      <div class="button-row">
+        <button type="button" onclick="startReading('daily')">Daily Message</button>
+        <button type="button" onclick="startReading('three')">3 Card Spread</button>
+        <button type="button" onclick="startReading('cross')">Cottage Cross</button>
+      </div>
+    </section>
 
     <div id="cards" class="cards-grid"></div>
 
@@ -380,6 +378,18 @@
       <h3 id="title"></h3>
       <p id="message"></p>
     </div>
+    <section class="oracle-extras" aria-label="Explore more Dolphintouch creations">
+      <a class="oracle-collection-link" href="../collection.html">Explore all Dolphintouch oracle decks</a>
+      <h2>Explore more</h2>
+      <div class="oracle-navigation">
+        <button type="button" onclick="window.location.href='../index.html'">Fox Oracle</button>
+      </div>
+<div class="shop-links">
+      <a class="link-button glow" href="https://www.printerstudio.com/sell/designs/curses-charms-and-cottage-gard.html" target="_blank" rel="noopener noreferrer">Buy Deck</a>
+      <a class="link-button glow" href="https://www.amazon.com/dp/B0DWL4MHQJ" target="_blank" rel="noopener noreferrer">Read Book</a>
+      <a class="link-button" href="https://dolphintouch.etsy.com" target="_blank" rel="noopener noreferrer">Etsy Shop</a>
+    </div>
+    </section>
 
   </div>
 
@@ -565,5 +575,6 @@
     makeFireflies();
   </script>
 
+<script src="../oracle-reading-layout.js?v=1" defer></script>
 </body>
 </html>

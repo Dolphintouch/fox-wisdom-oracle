@@ -559,9 +559,10 @@
       }
     }
   </style>
+<link rel="stylesheet" href="oracle-reading-layout.css?v=1">
 <script src="/fox-wisdom-oracle/visitor-count.js?v=categories-1" defer></script>
 </head>
-<body>
+<body class="oracle-reading-page oracle-moments">
 
   <div class="soft-lights">
     <div class="light"></div>
@@ -575,7 +576,7 @@
   </div>
 
   <div class="page-wrap">
-    <div class="top-credit">@Dolphintouch (Michelle Billiau-Morseu)</div>
+    <div class="top-credit">@Dolphintouch</div>
     <h1>The In-Between Moments Oracle</h1>
 
     <div class="blessing">
@@ -587,7 +588,7 @@
       <div id="welcomeMist" class="welcome-mist"></div>
       <div class="welcome-halo"></div>
       <img
-        id="mainDeckCard"
+        id="mainDeckCard" role="button" tabindex="0"
         class="welcome-card"
         src="in-between-card-back.jpg"
         alt="Tap to draw your daily In-Between Moments message"
@@ -599,19 +600,15 @@
       The hush continues below… scroll to reveal your reading.
     </div>
 
-    <div class="button-row">
-      <button onclick="startReading('daily')">Daily In-Between Message</button>
-      <button onclick="startReading('three')">Three Card Spread</button>
-      <button onclick="startReading('cross')">In-Between Cross Reading</button>
-      <button onclick="window.location.href='index.html'">Back to Fox Wisdom</button>
-      <button onclick="toggleSound()" id="soundButton">Forest Sounds: Off</button>
-    </div>
-
-    <div class="shop-invite">Step gently into the stillness</div>
-
-    <div class="shop-links">
-      <a class="link-button" href="index.html">Return to the Oracle Path</a>
-    </div>
+    <section class="oracle-controls" aria-label="Choose your oracle reading">
+      <h2>Choose your reading</h2>
+      <div class="button-row">
+        <button onclick="startReading('daily')">Daily In-Between Message</button>
+        <button onclick="startReading('three')">Three Card Spread</button>
+        <button onclick="startReading('cross')">In-Between Cross Reading</button>
+      </div>
+      <div class="oracle-sound"><button onclick="toggleSound()" id="soundButton">Forest Sounds: Off</button></div>
+    </section>
 
     <div class="reading-stage">
       <div id="spreadArea" class="spread-area"></div>
@@ -622,6 +619,18 @@
       </div>
     </div>
 
+    <section class="oracle-extras" aria-label="Explore more Dolphintouch creations">
+      <a class="oracle-collection-link" href="collection.html">Explore all Dolphintouch oracle decks</a>
+      <h2>Explore more</h2>
+      <div class="oracle-navigation">
+        <button onclick="window.location.href='index.html'">Back to Fox Wisdom</button>
+      </div>
+<div class="shop-invite">Step gently into the stillness</div>
+
+    <div class="shop-links">
+      <a class="link-button" href="index.html">Return to the Oracle Path</a>
+    </div>
+    </section>
     <div class="footer-note">
       The In-Between Moments Oracle © Dolphintouch
     </div>
@@ -944,5 +953,6 @@
     }
   </script>
 
+<script src="oracle-reading-layout.js?v=1" defer></script>
 </body>
 </html>

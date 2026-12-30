@@ -1,0 +1,89 @@
+/* Shared reading rhythm; deck-specific colours, artwork, effects and meanings stay in each page. */
+.oracle-reading-page .page-wrap,.oracle-reading-page .shell{max-width:1100px;margin-inline:auto}
+.oracle-reading-page h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.12}
+.oracle-reading-page .blessing,.oracle-reading-page .intro{max-width:48rem;line-height:1.65;margin:0 auto 1.25rem}
+.oracle-reading-page .welcome-card-wrap,.oracle-reading-page .welcome-area{min-height:0;margin:1rem auto .75rem;padding:0}
+.oracle-reading-page .welcome-card,.oracle-reading-page .welcome-flip,.oracle-reading-page .cover{width:min(310px,80vw);max-width:310px;margin-inline:auto;cursor:pointer}
+.oracle-reading-page .welcome-mist,.oracle-reading-page .welcome-halo{max-width:100%;pointer-events:none}
+.oracle-reading-page .scroll-whisper,.oracle-reading-page .tap-note,.oracle-reading-page .prompt{margin:1rem auto;max-width:36rem;font-style:italic}
+.oracle-reading-page .oracle-controls{margin:1.25rem auto 1.5rem;max-width:790px;padding:18px;border-radius:20px;border:1px solid rgba(255,255,255,.26);background:rgba(15,22,25,.24);box-shadow:0 8px 26px #0002;backdrop-filter:blur(5px)}
+.oracle-reading-page .oracle-controls h2,.oracle-reading-page .oracle-extras h2{font-size:1.25rem;font-weight:normal;letter-spacing:.04em;margin:0 0 14px}
+.oracle-reading-page .oracle-controls .button-row,.oracle-reading-page .oracle-controls .actions{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:10px;margin:0 auto;max-width:100%}
+.oracle-reading-page .oracle-controls button,.oracle-reading-page .oracle-navigation button,.oracle-reading-page .reading-tools button{min-height:48px;border-radius:16px;padding:12px 18px;font:inherit;line-height:1.3;box-sizing:border-box;touch-action:manipulation}
+.oracle-reading-page .oracle-controls .button-row button,.oracle-reading-page .oracle-controls .actions button{width:auto;max-width:250px;flex:1 1 190px}
+.oracle-reading-page .oracle-sound,.oracle-reading-page .whale-sound{margin:14px auto 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center}
+.oracle-reading-page .oracle-sound button,.oracle-reading-page .whale-sound button{min-height:44px;max-width:100%;font-size:.95rem}
+.oracle-reading-page .reading-stage,.oracle-reading-page .reading,.oracle-reading-page #cards{scroll-margin-top:18px}
+.oracle-reading-page .cards-grid,.oracle-reading-page .spread:not(.cross){gap:20px;align-items:flex-start;justify-content:center}
+.oracle-reading-page .card-slot{width:min(250px,82vw);max-width:100%}
+.oracle-reading-page .card-flip,.oracle-reading-page .card-slot .card-area,.oracle-reading-page .card-slot .flip-card{max-width:250px;margin-inline:auto}
+.oracle-reading-page .card-face img,.oracle-reading-page .flip-front img,.oracle-reading-page .flip-back img{object-fit:contain}
+.oracle-reading-page .message-box{max-width:790px;margin:22px auto 0;padding:20px;line-height:1.7}
+.oracle-reading-page .oracle-extras{max-width:950px;margin:3rem auto 0;padding-top:1.6rem;border-top:1px solid #ffffff38}
+.oracle-reading-page .oracle-navigation{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 auto 22px}
+.oracle-reading-page .oracle-navigation button{max-width:100%;width:auto}
+.oracle-reading-page button:focus-visible,.oracle-reading-page [role="button"]:focus-visible,.oracle-reading-page a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+@media(max-width:600px){
+ .oracle-reading-page .oracle-controls{padding:15px 12px}
+ .oracle-reading-page .oracle-controls .button-row,.oracle-reading-page .oracle-controls .actions{display:grid;grid-template-columns:1fr}
+ .oracle-reading-page .oracle-controls .button-row button,.oracle-reading-page .oracle-controls .actions button{width:100%;max-width:none}
+ .oracle-reading-page .oracle-navigation{display:grid;grid-template-columns:1fr}
+ .oracle-reading-page .oracle-navigation button{width:100%;max-width:none}
+ .oracle-reading-page .cards-grid.three-card-grid,.oracle-reading-page .cards-grid.cross-grid{display:flex;flex-direction:column;align-items:center}
+ .oracle-reading-page .card-slot,.oracle-reading-page .result,.oracle-reading-page .spread.cross .result{width:min(310px,85vw);max-width:310px}
+ .oracle-reading-page .card-flip,.oracle-reading-page .card-slot .card-area,.oracle-reading-page .card-slot .flip-card{max-width:310px}
+ .oracle-reading-page .message-box{padding:16px}
+ .oracle-reading-page .oracle-extras{margin-top:2rem}
+}
+@media(prefers-reduced-motion:reduce){.oracle-reading-page .welcome-card,.oracle-reading-page .welcome-inner,.oracle-reading-page .card-flip-inner,.oracle-reading-page .flip-card-inner,.oracle-reading-page .flip-inner{transition:none!important}}
+/* The Cottage pages previously used fixed heights that cropped a larger portrait on a phone. */
+.oracle-reading-page .welcome-inner{height:auto;aspect-ratio:2 / 3}
+.oracle-reading-page .welcome-front img,.oracle-reading-page .welcome-back img{object-fit:contain}
+.oracle-reading-page .flip-card-inner{height:auto;aspect-ratio:2 / 3}
+.oracle-reading-page .card-area .mist{max-width:100%;pointer-events:none}
+.oracle-reading-page #readingArea:empty{display:none}
+.oracle-reading-page .card-slot .oracle-card{width:100%;max-width:100%;height:auto;object-fit:contain}
+.oracle-reading-page .card-flip[role="button"],.oracle-reading-page .flip-card[role="button"],.oracle-reading-page .oracle-card[role="button"]{cursor:pointer}
+.oracle-reading-page .oracle-card.oracle-turning{animation:oracleTurn .65s ease}
+@keyframes oracleTurn{0%{transform:rotateY(0)}50%{transform:rotateY(90deg)}100%{transform:rotateY(0)}}
+/* A small moment of wonder when a message arrives. The glow uses the deck's own spirit. */
+.oracle-fox{--oracle-glow:#f5bd79}
+.oracle-between{--oracle-glow:#f5d9a6}
+.oracle-cottage{--oracle-glow:#ffe3a8}
+.oracle-fungal{--oracle-glow:#deb2f1}
+.oracle-moments{--oracle-glow:#c4b4f5}
+.oracle-nature{--oracle-glow:#c6e7b7}
+.oracle-tide{--oracle-glow:#b4ebf5}
+.oracle-reading-page .card-flip.flipped,.oracle-reading-page .flip-card.flipped,.oracle-reading-page .flip-card.is-flipped,.oracle-reading-page .oracle-card.reveal,.oracle-reading-page .welcome-card.oracle-arrival,.oracle-reading-page .welcome-flip.flipped{animation:oracle-arrival 1.9s ease}
+@keyframes oracle-arrival{
+  0%,100%{filter:drop-shadow(0 0 0 transparent)}
+  45%{filter:drop-shadow(0 0 17px var(--oracle-glow,#ffe5b3))}
+}
+.oracle-reading-page .oracle-controls h2::before,.oracle-reading-page .oracle-controls h2::after{content:"✧";color:var(--oracle-glow,#ffe5b3);display:inline-block;margin:0 .65em;font-weight:normal}
+.oracle-reading-page .oracle-controls h2{font-family:Georgia,serif}
+@media(max-width:600px){.oracle-reading-page .cards-grid.cross-grid .bottom-center{width:min(310px,85vw);max-width:310px}}
+@media(prefers-reduced-motion:reduce){.oracle-reading-page .card-flip,.oracle-reading-page .flip-card,.oracle-reading-page .oracle-card,.oracle-reading-page .welcome-card,.oracle-reading-page .welcome-flip{animation:none!important}}
+/* Keep a dark, theme-coordinated fallback behind each original fixed photographic background. */
+.oracle-fox,.oracle-between{background-color:#253425}
+.oracle-fungal{background-color:#1d3630}
+.oracle-cottage{background-color:#343928}
+.oracle-moments{background-color:#2d283b}
+.oracle-nature{background-color:#263d2a}
+.oracle-tide{background-color:#102e46}
+.oracle-fox .oracle-controls button,.oracle-fox .oracle-navigation button,.oracle-between .oracle-controls button{color:#281b17}
+.oracle-moments .oracle-controls button,.oracle-moments .oracle-navigation button{color:#382738}
+.oracle-nature .oracle-controls button,.oracle-nature .oracle-navigation button{color:#192b1b}
+.oracle-fungal .oracle-controls button,.oracle-fungal .oracle-navigation button{background:linear-gradient(#40776b,#2f5c54);color:#fff}
+.oracle-cottage .oracle-controls button,.oracle-cottage .oracle-navigation button{background:#76533e;color:#fff}
+html:has(body.oracle-reading-page){overflow-x:clip}
+.oracle-reading-page{overflow-x:clip}
+.oracle-reading-page .tail-swish{max-width:100%;pointer-events:none}
+/* Match original portrait proportions rather than squeezing or clipping border illustrations. */
+.oracle-fox .card-flip-inner{aspect-ratio:7 / 10}
+.oracle-fungal .card-flip-inner,.oracle-cottage .cards-grid .flip-card-inner{aspect-ratio:1483 / 2000}
+.oracle-moments .card-flip-inner{aspect-ratio:1242 / 2000}
+.oracle-nature .card-flip-inner{aspect-ratio:2 / 3}
+.oracle-tide .flip-inner{aspect-ratio:1000 / 1262}
+.oracle-tide .face img{object-fit:contain}
+.oracle-reading-page .top-credit{font-size:.96rem;margin:4px 0 10px;letter-spacing:.02em}
+.oracle-reading-page .oracle-collection-link{display:inline-block;color:inherit;text-decoration:underline;text-underline-offset:4px;line-height:1.5;margin:0 auto 18px;padding:8px 10px}
