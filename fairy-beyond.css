@@ -1,0 +1,73 @@
+/* Chapter two layers use the same gold and twilight forest interface. */
+.beyond #land1{background-image:url('wonder-art/secret.webp')}
+.beyond #near img{max-width:24vw;opacity:.84}
+.beyond #world{bottom:174px}
+.beyond #story{min-height:136px}
+.beyond #storyText{max-width:640px}
+.beyond #hint{line-height:1.32}
+.beyond #stars{gap:10px}
+.beyond #puzzleStatus{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:18;color:#fff2c2;font-size:clamp(13px,3.4vw,17px);font-weight:bold;text-shadow:0 2px 6px #061b1d,0 0 8px #68a0a6;pointer-events:none;white-space:nowrap;padding:6px 11px;border:1px solid #accea070;border-radius:20px;background:#102b2b88;opacity:0;transition:opacity .4s}
+.beyond #puzzleStatus.show{opacity:1}
+.beyond #symbols{position:absolute;inset:0;pointer-events:none;z-index:9}
+.beyond #river{opacity:1;z-index:9}
+.beyond #river #flow{stroke:#c7e8fb;stroke-width:6;stroke-dasharray:17 8}
+.beyond .creature.owl{width:min(43vw,220px);transform:translate(-50%,-70%);filter:drop-shadow(0 0 17px #ffe4ab6d);z-index:10}
+.beyond .creature.owl img{animation:owlLife 3.4s ease-in-out infinite alternate}
+.beyond .creature.hare{width:min(38vw,215px);z-index:9;filter:drop-shadow(0 6px 8px #11261998)}
+.beyond .creature.hare img{animation:hareLife 2.1s ease-in-out infinite alternate}
+.beyond .creature.dragon{width:min(47vw,250px);z-index:10;filter:drop-shadow(0 0 16px #a79ee08a)}
+.beyond .creature.dragon img{animation:dragonLife 3s ease-in-out infinite alternate}
+.beyond .creature.stag{width:min(50vw,300px);z-index:9;filter:drop-shadow(0 0 13px #c2efff9c);transform:translate(-50%,-85%)}
+.beyond .creature.stag img{animation:alive 3.4s ease-in-out infinite alternate}
+.beyond .creature.react img{animation:guardianReact .65s ease-out}
+@keyframes owlLife{from{transform:translateY(-1px) rotate(-2deg) scaleX(.98)}to{transform:translateY(-8px) rotate(2deg) scaleX(1.02)}}
+@keyframes hareLife{from{transform:scale(1,.98) translateY(2px)}to{transform:scale(.985,1.025) translateY(-2px)}}
+@keyframes dragonLife{from{transform:translateY(3px) rotate(-2.5deg)}to{transform:translateY(-10px) rotate(2deg)}}
+@keyframes guardianReact{0%,100%{transform:translateY(0) scale(1)}42%{transform:translateY(-8px) scale(1.08);filter:brightness(1.25)}}
+.beyond .target.dew{font-size:32px;border:0;box-shadow:0 0 15px #a1dff366;background:radial-gradient(ellipse,#c9f9ff86,transparent 70%);color:#d5faff;animation:orbDance 4.3s ease-in-out infinite alternate}
+.beyond .target.seed{width:clamp(61px,13vw,92px);height:clamp(61px,13vw,92px);font-size:34px;border:1px solid #f3d7a68f;background:radial-gradient(ellipse,#dfc88766,#1635316e 65%);box-shadow:0 0 15px #f1d78e77}
+.beyond .target.seed.moon{color:#e1f0ff;box-shadow:0 0 18px #afe3ff8a}.beyond .target.seed.sun{color:#ffe190}.beyond .target.seed.star{color:#e5beff}
+.beyond .target.clue{background:radial-gradient(ellipse,#ffe0a555,#244f3e55 75%);color:#eaffd0;font-size:27px;border:1px dashed #cbe7ac70;box-shadow:0 0 13px #e2f2b049}
+.beyond .target.clue svg{width:30px;height:30px}
+.beyond .target.note{font-size:31px;width:clamp(62px,13vw,90px);height:clamp(62px,13vw,90px);background:radial-gradient(ellipse,#092c31a3,#0a2733de);border:2px solid #8fd3db84;box-shadow:0 0 17px #94caff66;animation:none;color:#d9f4f6}
+.beyond .target.note[data-note="0"]{border-color:#e8ce9e;color:#f5dda5}
+.beyond .target.note[data-note="1"]{border-color:#b2d99b;color:#dcfac0}
+.beyond .target.note[data-note="2"]{border-color:#a8d8ff;color:#cceaff}
+.beyond .target.note.lit{background:radial-gradient(ellipse,#f8eba0,#79bbacc0);color:#213f32;box-shadow:0 0 26px #fff4bb;transform:translate(-50%,-50%) scale(1.12)}
+.beyond .target.note:disabled:not(.lit){opacity:.58;cursor:default}
+.beyond .target.crystal{border:0;background:radial-gradient(ellipse,#bc9ffe3b,transparent 75%);box-shadow:none;border-radius:45%;width:clamp(61px,13vw,99px);height:clamp(65px,14vw,105px);animation:none;overflow:visible;padding:3px}
+.beyond .target.crystal img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 11px #9f8def)}
+.beyond .target.crystal .crystalRay{position:absolute;left:50%;top:50%;width:65%;height:3px;background:linear-gradient(90deg,#f2caff,#c6edffad,transparent);transform-origin:0 50%;transform:rotate(calc(var(--angle)*90deg));border-radius:5px;box-shadow:0 0 6px #f3caff;pointer-events:none}
+.beyond .crystal.aligned img{filter:drop-shadow(0 0 18px #eaf6ff) brightness(1.2)}
+.beyond .crystalHeart,.beyond .beamSource{position:absolute;transform:translate(-50%,-50%);width:clamp(53px,11vw,85px);height:clamp(53px,11vw,85px);object-fit:contain;pointer-events:none;filter:drop-shadow(0 0 13px #a5ddff);opacity:.95}
+.beyond .beamSource{color:#f6e7a7;font-size:36px;text-align:center;width:auto;height:auto;filter:drop-shadow(0 0 10px #ffe9b0)}
+.beyond .crystalHeart.awake{filter:drop-shadow(0 0 24px #ffe9a6) brightness(1.25);animation:targetPulse 1.1s infinite alternate}
+#beamPath,#constellationGuide,#constellationDone{fill:none;stroke-linejoin:round;stroke-linecap:round}
+#beamPath{stroke:#d3bfff;stroke-width:8;filter:url(#riverGlow);stroke-dasharray:14 8;animation:stream 1.3s linear infinite}
+#constellationGuide{stroke:#daf6ea;stroke-width:2;stroke-dasharray:9 14;opacity:.27}
+#constellationDone{stroke:#fce4a6;stroke-width:5;filter:url(#riverGlow)}
+.beyond .target.starpoint{width:clamp(44px,9vw,62px);height:clamp(44px,9vw,62px);border:0;border-radius:50%;background:radial-gradient(ellipse,#d3edff42,transparent 67%);color:#d3ecff;font-size:29px;box-shadow:none;animation:none;filter:drop-shadow(0 0 8px #c7f6ff)}
+.beyond .target.starpoint.next{animation:targetPulse 1s ease-in-out infinite alternate;color:#fff3b8;filter:drop-shadow(0 0 16px #ffd684)}
+.beyond .target.starpoint.joined{color:#ffdc93;pointer-events:none;opacity:.9}
+.beyond .target.starpoint.next::after{content:"";position:absolute;inset:-3px;border:1px solid #f7dba36b;border-radius:50%;animation:ripple 1.5s ease-out infinite}
+.beyond .rootMoon{position:absolute;z-index:10;transform:translate(-50%,-90%);width:clamp(57px,14vw,110px);height:auto;filter:drop-shadow(0 0 13px #d5eaa6);transform-origin:center 95%;animation:grow .9s ease both}
+.beyond .rootMoon.seedling{width:clamp(45px,11vw,75px)}
+.beyond .rain{position:absolute;color:#aee7fa;font-size:23px;pointer-events:none;animation:rainFall 1.3s linear both}
+@keyframes rainFall{from{transform:translate(-50%,-100px);opacity:0}25%{opacity:1}to{transform:translate(-50%,0);opacity:0}}
+.beyond #doorway.open{opacity:1}
+.beyond .journalBox{width:min(760px,96vw);max-width:760px;text-align:left}
+#journalGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
+#journalGrid article{min-width:0;padding:9px 7px;border:1px solid #b8a5778a;border-radius:11px;text-align:center;background:#18382abe}
+#journalGrid article img{width:100%;height:92px;object-fit:contain;display:block;filter:drop-shadow(0 0 12px #d7d79a55)}
+#journalGrid article strong{display:block;font-size:14px;color:#f1dcac;line-height:1.15}
+#journalGrid article p{margin:4px 0 0;font-size:12px;line-height:1.25;color:#d4ebd3}
+#journalGrid article.locked img{filter:brightness(.25) saturate(.25)}
+#journalGrid article.locked strong{color:#9ebfa3}
+.beyond[data-stage="4"] .creature{cursor:pointer;pointer-events:auto}
+.beyond[data-stage="4"] .creature.owl{width:min(25vw,150px)}
+.beyond[data-stage="4"] .creature.hare{width:min(26vw,160px)}
+.beyond[data-stage="4"] .creature.dragon{width:min(30vw,185px)}
+.beyond[data-stage="4"] .creature.stag{width:min(36vw,215px)}
+@media(max-width:600px){.beyond #world{bottom:182px}.beyond #story{min-height:154px}.beyond #storyText{min-height:82px}.beyond #title{font-size:20px}.beyond #hint{font-size:13px}.beyond .journey{font-size:12.5px;letter-spacing:0}.beyond #puzzleStatus{font-size:12px;top:5px}.beyond .target.note{min-width:52px;min-height:52px;width:62px;height:62px}.beyond .target.crystal{width:65px;height:72px}.beyond #near img{max-width:30vw}#journalGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-height:560px) and (orientation:landscape){.beyond #world{bottom:110px}.beyond #story{min-height:84px}.beyond #storyText{min-height:0}.beyond #title{font-size:18px}.beyond #hint{font-size:12px}.beyond .target.crystal{width:55px;height:55px}.beyond .creature.owl,.beyond .creature.hare,.beyond .creature.dragon,.beyond .creature.stag{width:19vw}}
+@media(prefers-reduced-motion:reduce){#beamPath{animation:none}}

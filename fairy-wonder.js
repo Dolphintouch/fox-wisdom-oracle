@@ -179,7 +179,7 @@ function finalScene(announce=false){
  reveal($("fox"),.19,.70);reveal($("tree"),.52,.70);$("tree").classList.add("awake");reveal($("moth"),.32,.30);reveal($("water"),.83,.73);
  if(state.gate){
   $("doorway").className="";at($("tree"),.19,.92);at($("fox"),.79,.89);at($("water"),.76,.61);at($("moth"),.30,.29);flowerGarden();
-  story("The waking woods","The Hidden Sanctuary","The beings are alive. Wander freely and touch them to hear their messages.","🌿 Visit your garden",()=>location.href="fairy-garden.html");stars();
+  story("The waking woods","The Hidden Sanctuary","The beings are alive. Touch them to hear their messages, or journey beyond the sanctuary into four new magical realms.","✦ Continue the adventure →",()=>location.href="fairy-beyond.html");stars();
   const lines=["The fox: Trust the quiet path.","The moth: Even a little light makes a difference.","The tree: Everything that grows belongs.","The water spirit: What we protect returns to life."];
   [$("fox"),$("moth"),$("tree"),$("water")].forEach((c,i)=>{c.onclick=()=>{const left=parseFloat(c.style.left)/100||.5,top=parseFloat(c.style.top)/100||.5;wander(left,clamp(top+.1,.3,.93));burst(left,top,40,["#ffd998","#a7eafa","#ffe4ac","#b0eaff"][i],1.5);toast(lines[i]);chime(610+i*70)};c.tabIndex=0;c.setAttribute("role","button");c.setAttribute("aria-label","Speak with "+["golden fox","moon moth","ancient tree","water spirit"][i]);c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();c.click()}}})
  }else{
