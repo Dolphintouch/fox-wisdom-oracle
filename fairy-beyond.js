@@ -40,7 +40,7 @@ $("restart").onclick=()=>{if(confirm("Start Beyond the Sanctuary again? The orig
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeMenu();$("choose").hidden=true;$("journal").hidden=true}});
 function advance(n){if(busy)return;state.stage=n;save();setup(true);tone(525)}
 function setup(announce=false){
- sceneVersion++;busy=false;playing=false;ready=false;attempt=[];clear();clearPaths();clearTimeout(toastTimer);$("toast").classList.remove("show");beings.forEach(e=>{e.hidden=true;e.onclick=null;e.onkeydown=null;e.removeAttribute("tabindex");e.classList.remove("react","awake")});$("rootGarden").replaceChildren();$("doorway").className="";player.classList.remove("singing");particles=[];game.dataset.stage=state.stage;updateGuardian();stars();setSound(state.sound,false);wander(.5,.94,false);
+ $("smallHint").textContent="❔ Hint";sceneVersion++;busy=false;playing=false;ready=false;attempt=[];clear();clearPaths();clearTimeout(toastTimer);$("toast").classList.remove("show");beings.forEach(e=>{e.hidden=true;e.onclick=null;e.onkeydown=null;e.removeAttribute("tabindex");e.classList.remove("react","awake")});$("rootGarden").replaceChildren();$("doorway").className="";player.classList.remove("singing");particles=[];game.dataset.stage=state.stage;updateGuardian();stars();setSound(state.sound,false);wander(.5,.94,false);
  if(state.stage===0){changeBg("moon",!bgPath);reveal("hare",.79,.90);reveal("moth",.38,.28);if(announce)chapter("The moonseed garden");drawGarden()}
  if(state.stage===1){changeBg("chorus",!bgPath);if(announce)chapter("The whispering hollow");drawChorus()}
  if(state.stage===2){changeBg("crystal",!bgPath);reveal("dragon",.74,.26);if(announce)chapter("The crystal labyrinth");drawCave()}
@@ -172,7 +172,7 @@ function drawFinal(){
  if(!state.final){$("doorway").className="reveal";story("Realm of living starlight","An ancient light awaits you","Your four new spirits have joined together. Awaken the living stars and see what the woods remembers.","✦ Awaken the living stars",()=>{
   if(busy)return;busy=true;action.disabled=true;$("doorway").className="open";burst(.5,.46,190,"#e6f8d9",2.2);tone(850);const v=sceneVersion;setTimeout(()=>{if(v!==sceneVersion)return;state.final=true;save();busy=false;stars();drawFinal();chapter("The woods are full of life");burst(.5,.36,190,"#fff1b2",2.9)},reduced?100:1300)
  });return}
- $("doorway").className="";moonsGrow(4);stars();status("The second chapter is complete");story("Realm of living starlight","The woods remember your kindness","Touch the beings to hear them, wander freely, or open your illustrated spirit journal. Your story is saved.","✧ Open spirit journal",openJournal);
+ $("doorway").className="";moonsGrow(4);stars();status("The second chapter is complete");story("Realm of living starlight","The woods remember your kindness","Touch the beings, open your spirit journal, or follow the golden dragonfly through the living tree.","✦ Continue to Chapter Three →",()=>location.href="fairy-dream.html");$("smallHint").textContent="✧ Spirit journal";
  ["owl","hare","dragon","stag"].forEach((id,i)=>{const e=$(id),j=journalData.find(x=>x.id===id);e.tabIndex=0;e.setAttribute("role","button");e.setAttribute("aria-label","Listen to "+j.name);e.onclick=()=>{react(id);const x=parseFloat(e.style.left)/100,y=parseFloat(e.style.top)/100;wander(x,clamp(y+.12,.3,.94));burst(x,y,35,["#ffe1ad","#c5e9b2","#d7cbff","#c8f4ff"][i],1.3);toast(j.name+": "+j.message);tone(600+i*75)};e.onkeydown=ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();e.click()}}})
 }
 function point(e){const r=world.getBoundingClientRect();return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]}
@@ -183,6 +183,7 @@ window.addEventListener("pointerup",()=>dragging=false);world.addEventListener("
 world.addEventListener("click",e=>{if(!e.target.closest(".target,.creature"))wander(...point(e),false)});
 world.addEventListener("keydown",e=>{if(!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key))return;e.preventDefault();wander(px+(e.key==="ArrowRight"?.075:e.key==="ArrowLeft"?-.075:0),py+(e.key==="ArrowDown"?.075:e.key==="ArrowUp"?-.075:0),false)});
 $("smallHint").onclick=()=>{
+ if(state.stage===4&&state.final){openJournal();return}
  if(state.stage===0)toast(state.dew.length<4?"Touch the floating silver water drops.":!state.seed?"Choose the seed with the crescent moon.":state.garden===0?"Pour the dew over the planted seeds.":state.garden===1?"Sing once to awaken the flowers.":"Follow the hare deeper into the woods.");
  else if(state.stage===1)toast(state.found.length<3?"Search the glowing feather, fern and crescent for hidden spirits.":state.round<3?"Listen to the chorus. Watch the symbols light in order, then repeat them.":"Enter the crystal cavern.");
  else if(state.stage===2){if(state.caveRound>=2){toast("Follow the dragon towards the stars.");return}const p=currentCave(),need=p.path.slice(1,-1).map((a,i)=>direction(a,p.path[i+2])),i=need.findIndex((n,i)=>state.rotations[i]!==n);toast(i<0?"The light is connected. Continue deeper.":"Crystal "+(i+1)+" needs to point "+["right","down","left","up"][need[i]]+".") }
