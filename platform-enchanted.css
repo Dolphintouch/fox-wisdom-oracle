@@ -1,0 +1,58 @@
+/* Dimensional enchanted forest chrome: game art, coordinates and sprites remain intact. */
+:root{--gold:#d0ac70;--cream:#fff3ca;--pine:#092419}
+#game::after{content:"";inset:0;position:absolute;pointer-events:none;z-index:89;border:2px solid #b294584d;box-shadow:inset 0 0 14px #05180d85}
+.title{top:11px;left:15px;width:auto;font-size:clamp(1.65rem,2.5vw,2.6rem);text-align:left;letter-spacing:.025em}
+.subtitle{top:53px;left:18px;width:auto;font-size:1rem;text-align:left}
+.top-ui{top:83px;max-width:min(670px,calc(100vw - 410px));gap:5px;z-index:120!important}
+.top-ui button,.top-ui .pill,.adventure-link{border:1px solid #bfa268a6;border-radius:12px;color:var(--cream);background:linear-gradient(155deg,#35513bd9,#102d20ee 48%,#071d14f5);box-shadow:inset 0 1px #ffebbf55,inset 0 -3px 7px #020e0baa,0 3px 9px #0008}
+.adventure-link{display:inline-flex;align-items:center;text-decoration:none;line-height:1;padding:8px 13px;font-size:.95rem;white-space:nowrap}
+.top-ui button:hover,.adventure-link:hover{border-color:#ffe3a1;background:linear-gradient(155deg,#426748,#123124)}
+#sidePanel{gap:8px;overflow-y:auto;overscroll-behavior:contain;padding:8px;border:1px solid #bfa2688a;border-radius:21px;background:linear-gradient(#06190be8,#061b13ef),url('forest-bg.jpg') center/cover;box-shadow:inset 0 0 18px #0007,0 7px 25px #000a;scrollbar-color:#a6874d #0c2015}
+#sidePanel .card{padding:10px 12px;border-radius:12px;background:linear-gradient(150deg,#294933d9,#10271bee);box-shadow:inset 0 1px #e6c28038,0 5px 10px #0005}
+#sidePanel .card h2{font-size:1.08rem}
+#sidePanel .card p{font-size:.9rem}
+#sidePanel .levelCard.active{border-color:#ffdc8d;box-shadow:0 0 13px #ffdb8255,inset 0 2px #f7d68688}
+.controls-caption{font-size:.81rem!important;margin-top:8px!important;color:#f2d5a5!important}
+#choiceScreen,#endingScreen{position:fixed;z-index:20000;background:linear-gradient(145deg,#00140995,#061213db),url('forest-bg.jpg') center/cover;isolation:isolate}
+#choiceScreen::after,#endingScreen::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 11% 22%,#f5dc99 .7px,transparent 3px),radial-gradient(circle at 88% 58%,#f8e8a1 1px,transparent 3px);background-size:170px 240px,240px 220px;opacity:.46;animation:foxfire-drift 24s linear infinite;z-index:-1}
+@keyframes foxfire-drift{to{background-position:55px 100px,-70px -90px}}
+.choiceBox,.endingBox{border:2px solid #ad8c58;border-radius:36px 36px 24px 24px;box-shadow:0 0 0 4px #142b20,0 0 0 5px #8e754c,0 15px 65px #000b,inset 0 0 35px #06150b;background:radial-gradient(ellipse at 50% 2%,#486444a8 0,transparent 58%),linear-gradient(145deg,#122e20f5,#071a13f5)}
+.choice-kicker{font-size:.88rem;letter-spacing:.12em;text-transform:uppercase;color:#d7bf88;margin:.3em 0 .7em}
+.choiceBox h1{font-size:2.4rem;color:#fff2bd;text-shadow:0 0 18px #ffd98d75,0 4px 7px #0009}
+.choiceBox p{margin:.8em 0;color:#e7e6c6}
+.foxCard{border:1px solid #b59760;border-radius:80px 80px 16px 16px;background:radial-gradient(ellipse at 50% 35%,#cebd7550,transparent 53%),linear-gradient(145deg,#29422f,#0b2218);box-shadow:inset 0 1px #fff0ba65,0 6px 14px #0008}
+.foxPreview{background-color:transparent;border-radius:60px 60px 12px 12px;box-shadow:none}
+.choice-nav{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;margin:1rem 0 .25rem}
+.choice-nav a{color:#fce5b1;text-underline-offset:3px;font-size:.92rem}
+button:focus-visible,a:focus-visible,[role=button]:focus-visible{outline:3px solid #fff0ad!important;outline-offset:3px}
+#mobileControls button{border:1px solid #c4ab74;background:radial-gradient(circle at 35% 23%,#4f7353,#183c29 45%,#071b12);box-shadow:inset 0 1px #ffedc780,inset 0 -4px 8px #06190baa,0 3px 9px #000a}
+#mobileHint{pointer-events:none}
+#mobileControls{z-index:900}
+#boulderWarning{max-width:90vw;text-align:center}
+@media(max-width:1120px){.top-ui{max-width:calc(100vw - 35px)}}
+@media(max-width:900px),(pointer:coarse){
+  #sidePanel{display:none}
+  .top-ui{top:4px;max-width:none;gap:4px}
+  .top-ui .pill,.top-ui button,.adventure-link{font-size:11px;padding:5px 7px;min-height:25px}
+  #mobileQuest{top:70px;max-width:94%;box-shadow:0 3px 8px #0009}
+  #boulderWarning{font-size:14px;top:24%;width:max-content}
+  #mobileControls{bottom:max(12px,env(safe-area-inset-bottom));padding:0 8px}
+  .mobilePad{gap:5px}
+  #mobileControls button,#jumpBtn{width:49px!important;height:49px!important;font-size:22px!important}
+  #mobileHint{bottom:68px;max-width:95vw;width:max-content}
+  .choiceBox,.endingBox{width:min(90vw,500px);border-radius:28px}
+  .choice-kicker{font-size:.68rem}
+  .choiceCards{gap:7px}
+  .foxCard{width:clamp(100px,35vw,130px)!important}
+  .choice-nav{gap:.8rem;margin-top:12px}
+}
+@media(max-width:360px){.top-ui button,.top-ui .pill,.adventure-link{padding:4px 6px;min-height:24px}#mobileQuest{top:78px}.mobilePad{gap:3px}#mobileControls{padding:0 5px}#mobileControls button,#jumpBtn{width:46px!important;height:46px!important}}
+@media(max-height:450px) and (pointer:coarse){#mobileQuest{top:70px}.choiceBox{padding:9px!important}#mobileHint{display:none}#mobileControls button,#jumpBtn{width:44px!important;height:44px!important}}
+@media(prefers-reduced-motion:reduce){
+  #choiceScreen::after,#endingScreen::after,#world::after,.mistCloud,.bigTwinkle,.moonCloudObj,.moonDarkFlash{animation:none!important}
+  #game.boulderShake{animation:none!important}
+  .foxCard:hover,.foxCard.chosen{animation:none!important;transform:none}
+}
+/* A quiet painted-canopy extension gives the fox headroom above the original art. */
+#world::before{content:"";position:absolute;top:0;left:0;right:0;height:var(--canopy-extension,0px);pointer-events:none;z-index:1;background:linear-gradient(180deg,#07190b22,#06180b99),url('forest-bg.jpg') center 17%/cover no-repeat}
+@supports (height:100dvh){#game{height:100dvh}}

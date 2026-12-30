@@ -400,6 +400,100 @@ button, .link-btn {
 @keyframes ringFade {
   to { opacity: 0; transform: scale(4); }
 }
+/* Foxfire's enchanted frame, leaving the playable forest artwork intact. */
+body {
+  overflow: auto;
+  background: #12241c url("forest-bg.jpg") center top / cover fixed;
+}
+.game-wrap {
+  width: 100%; max-width: 1680px; min-height: 100vh; height: auto;
+  margin: 0 auto; padding: 12px; gap: 12px;
+  align-items: flex-start;
+}
+.game-stage { flex: 1 1 auto; min-width: 0; width: 100%; }
+#gameArea {
+  height: calc(100vh - 100px);
+  height: calc(100svh - 100px);
+  min-height: 400px;
+  isolation: isolate;
+  border: 3px double #bc9a60;
+  border-radius: 22px;
+  box-shadow: 0 2px 0 #6f512b, 0 14px 34px #030f0bb0, inset 0 0 28px #08180a;
+  touch-action: none;
+}
+#gameArea::after {
+  content: ""; position: absolute; inset: 3px; z-index: 35;
+  border: 1px solid #ffdda74d; border-radius: 17px;
+  pointer-events: none; box-shadow: inset 0 0 30px #04150f66;
+}
+.side-panel {
+  flex: 0 0 min(350px, 34vw); width: min(350px, 34vw);
+  height: calc(100vh - 24px); height: calc(100svh - 24px);
+  border: 3px double #b49a61;
+  border-radius: 22px;
+  background: linear-gradient(158deg,#13291de8,#192d21ef,#121d15f5),url("forest-bg.jpg") center / cover;
+  box-shadow: 0 4px 0 #60482a,0 10px 30px #08140bc0,inset 0 0 0 5px #dbb66e16;
+  padding: 18px;
+}
+.side-panel h2 { color: #ffe0a0; }
+.helper-card,.wood-panel,.forest-box,.save-box,.sound-box {
+  border: 1px solid #ad925c88;
+  background: linear-gradient(130deg,#314a32b8,#122118e8);
+  box-shadow: inset 0 0 0 3px #d7bd7b12,0 4px 10px #07130b66;
+}
+.overlay { background: linear-gradient(#10241735,#07140cb0); }
+.overlay-card {
+  max-height: calc(100% - 18px); overflow: auto;
+  background: radial-gradient(ellipse at top,#385342,#1e3526 48%,#15261b 100%);
+  border: 4px double #d6b776; color: #ffedc9;
+  box-shadow: 0 0 45px #d2b06545, 0 12px 38px #05130ccc, inset 0 0 0 6px #dab77417;
+  padding: 26px 24px;
+}
+.overlay-card h1 { text-shadow: 0 3px 12px #0c1609; }
+.foxfire-kicker {
+  margin: 0 0 8px; letter-spacing: .17em; text-transform: uppercase;
+  font-size: .75rem; color: #dec18d;
+}
+.foxfire-rule { color: #efcd83; font-size: .94rem; line-height: 1.45; }
+.score-box {
+  background: linear-gradient(145deg,#1c3727ed,#102018ed); border: 3px double #c4a572;
+  box-shadow: 0 5px 18px #09180b91; font-size: 16px; line-height: 1.45;
+  pointer-events: none;
+}
+.foxfire-controls {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 66px; padding: 6px 4px;
+  color:#f5dea8; text-shadow: 0 2px 6px #031208;
+  background: #12291ddc; border: 1px solid #ad925c88; border-radius: 14px; margin-top: 7px;
+}
+.foxfire-controls button { min-height:44px; min-width:44px; touch-action:none; user-select:none; }
+.foxfire-control-text { font-size:.85rem; text-align:center; max-width:15rem; }
+button,.link-btn { border: 1px solid #e1bd70; box-shadow: 0 3px 0 #765424, 0 5px 10px #03150b70; }
+button:focus-visible,.link-btn:focus-visible,input:focus-visible { outline: 3px solid #fff8c9; outline-offset: 3px; }
+button:disabled { opacity:.6; cursor: default; }
+.foxfire-nav { display:grid; gap:10px; margin:14px 0; }
+.foxfire-nav .link-btn { background: linear-gradient(#385640,#203d2e); color:#ffebbf; border:1px solid #c4a572; box-shadow:0 3px 7px #07140c; font-size:16px; }
+.foxfire-source-label { color:#dbbf8a; font-size:.82rem; text-align:center; margin:6px 0; }
+.firefly { pointer-events:none; }
+@media(max-width: 760px) {
+  body { background-attachment:scroll; }
+  .game-wrap { flex-direction:column; padding:6px; gap:8px; }
+  #gameArea { height: 73vh; height:73svh; min-height:390px; border-radius:18px; }
+  .side-panel { width:100%; height:auto; flex:0 0 auto; overflow:visible; padding:15px; }
+  .overlay-card { width: min(440px, 92%); padding:18px 15px; }
+  .overlay-card h1 { font-size:clamp(1.6rem,8vw,2rem); }
+  .overlay-card p { margin: 10px 0; font-size: .95rem; }
+  .score-box { top:8px; left:8px; font-size:13px; padding:6px 9px; }
+  .lantern-img { width:100px; }
+  .lantern-img.left { left:8px; top:90px; }
+  .lantern-img.right { right:8px; top:110px; }
+  .foxfire-controls { padding-top:8px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .firefly,#fox,.dandelion-item { animation:none; }
+  #levelTint { transition:none; }
+  .sparkle,.trail,.pop-sparkle,.magic-ring { animation:none; opacity:.28; }
+}
 </style>
 <script src="/fox-wisdom-oracle/visitor-count.js" defer></script>
 </head>
@@ -408,6 +502,7 @@ button, .link-btn {
 
 <div class="game-wrap">
 
+  <section class="game-stage" aria-label="Foxfire Forest game">
   <main id="gameArea">
     <img src="forest-back.png" class="forest-layer forest-back" alt="">
     <img src="forest-mid.png" class="forest-layer forest-mid" alt="">
@@ -438,16 +533,25 @@ button, .link-btn {
 
     <div id="startOverlay" class="overlay">
       <div class="overlay-card">
+        <p class="foxfire-kicker">An enchanted woodland adventure</p>
         <h1>Foxfire Forest</h1>
         <p>Catch the drifting dandelion wishes.</p>
         <p>Sheep bounce 2–3 times, then run away.</p>
         <p>The forest deepens as your score grows.</p>
+        <p class="foxfire-rule">Move with ← and →, drag across the forest or use your mouse. Avoid enchanted rocks.</p>
         <button onclick="startGame()">🐾 Play Game 🐾</button>
       </div>
     </div>
   </main>
+  <div class="foxfire-controls" aria-label="Movement controls">
+    <button type="button" id="foxfireLeft" aria-label="Move fox left">←</button>
+    <span class="foxfire-control-text">Drag across the forest or hold an arrow.</span>
+    <button type="button" id="foxfireRight" aria-label="Move fox right">→</button>
+  </div>
+  </section>
 
   <aside class="side-panel">
+    <p class="foxfire-kicker foxfire-source-label">Dolphintouch • Woodland games</p>
     <h2>Foxfire Forest</h2>
 
     <div class="helper-card">
@@ -498,16 +602,19 @@ button, .link-btn {
     </div>
 
     <div class="save-box">
-      <a class="link-btn" href="platform-game.html">🌿 Platform Adventure</a>
-      <br><br>
+      <nav class="foxfire-nav" aria-label="More magical adventures">
+        <a class="link-btn" href="collection.html#adventures">Return to the enchanted collection</a>
+        <a class="link-btn" href="platform-game.html">🌿 Platform Adventure</a>
+        <a class="link-btn" href="fairy-garden.html">Fairy Garden</a>
+      </nav>
       <button onclick="resetSave()">Reset Saved Score</button>
     </div>
 
     <div class="sound-box">
       <strong>Sound</strong>
       <div class="sound-row">
-        <button id="muteBtn">🔊</button>
-        <input id="volumeSlider" type="range" min="0" max="1" step="0.01" value="0.6">
+        <button id="muteBtn" aria-label="Mute sound" aria-pressed="false">🔊</button>
+        <input aria-label="Sound volume" id="volumeSlider" type="range" min="0" max="1" step="0.01" value="0.6">
       </div>
     </div>
   </aside>
@@ -585,6 +692,8 @@ function playSound(sound) {
 muteBtn.addEventListener("click", () => {
   muted = !muted;
   muteBtn.textContent = muted ? "🔇" : "🔊";
+  muteBtn.setAttribute("aria-pressed", String(muted));
+  muteBtn.setAttribute("aria-label", muted ? "Unmute sound" : "Mute sound");
   updateVolumes();
 
   if (muted) sounds.bg.pause();
@@ -677,6 +786,8 @@ function startGame() {
   level = 1;
   lastLevel = 1;
   foxX = 50;
+  moveLeft = false;
+  moveRight = false;
   gameRunning = true;
 
   chooseGameOracle();
@@ -689,9 +800,10 @@ function startGame() {
   document.querySelectorAll(".falling, .sparkle, .magic-ring, .trail, .pop-sparkle").forEach(el => el.remove());
 
   startOverlay.style.display = "none";
+  document.activeElement?.blur();
 
   sounds.bg.currentTime = 0;
-  sounds.bg.play().catch(() => {});
+  if (!muted) sounds.bg.play().catch(() => {});
 
   startDropTimer();
   requestAnimationFrame(gameLoop);
@@ -819,6 +931,7 @@ function moveItems() {
   const items = document.querySelectorAll(".falling");
 
   items.forEach(item => {
+    if (!gameRunning) return;
     const type = item.dataset.type;
     let y = parseFloat(item.style.top);
 
@@ -1039,6 +1152,8 @@ function updateHearts() {
 
 function endGame() {
   gameRunning = false;
+  moveLeft = false;
+  moveRight = false;
   clearInterval(dropTimer);
   sounds.bg.pause();
 
@@ -1057,6 +1172,7 @@ function endGame() {
 }
 
 function resetSave() {
+  if (!window.confirm("Reset your saved best score? Your personal best will be removed.")) return;
   localStorage.removeItem("foxfireBestScore");
   bestScore = 0;
   bestScoreEl.textContent = "0";
@@ -1126,6 +1242,8 @@ function random(min, max) {
 
 /* CONTROLS */
 document.addEventListener("keydown", e => {
+  if (!gameRunning || /^(BUTTON|INPUT|A)$/.test(document.activeElement?.tagName || "")) return;
+  if (["ArrowLeft","ArrowRight"].includes(e.key)) e.preventDefault();
   if (e.key === "ArrowLeft" || e.key.toLowerCase() === "a") moveLeft = true;
   if (e.key === "ArrowRight" || e.key.toLowerCase() === "d") moveRight = true;
 });
@@ -1141,11 +1259,37 @@ gameArea.addEventListener("mousemove", e => {
   foxX = ((e.clientX - rect.left) / rect.width) * 100;
 });
 
-gameArea.addEventListener("touchmove", e => {
+function moveFoxByTouch(e) {
   if (!gameRunning) return;
+  e.preventDefault();
   const rect = gameArea.getBoundingClientRect();
   foxX = ((e.touches[0].clientX - rect.left) / rect.width) * 100;
-});
+}
+gameArea.addEventListener("touchstart", moveFoxByTouch, { passive: false });
+gameArea.addEventListener("touchmove", moveFoxByTouch, { passive: false });
+
+function clearMovement() { moveLeft = false; moveRight = false; }
+window.addEventListener("blur", clearMovement);
+document.addEventListener("visibilitychange", () => { if (document.hidden) clearMovement(); });
+for (const [id, direction] of [["foxfireLeft", "left"], ["foxfireRight", "right"]]) {
+  const button = document.getElementById(id);
+  button.addEventListener("pointerdown", e => {
+    if (!gameRunning) return;
+    e.preventDefault();
+    button.setPointerCapture(e.pointerId);
+    if (direction === "left") moveLeft = true;
+    else moveRight = true;
+  });
+  for (const event of ["pointerup", "pointercancel", "lostpointercapture"]) {
+    button.addEventListener(event, () => {
+      if (direction === "left") moveLeft = false;
+      else moveRight = false;
+    });
+  }
+  button.addEventListener("click", e => {
+    if (gameRunning && e.detail === 0) foxX += direction === "left" ? -6 : 6;
+  });
+}
 </script>
 
 </body>

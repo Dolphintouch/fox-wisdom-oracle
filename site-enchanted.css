@@ -1,0 +1,94 @@
+/* The forest is the foyer; individual reading decks keep their own original worlds.
+   These rules are deliberately scoped to the public navigation and adventure gallery. */
+.enchanted-wayfinder{position:relative;z-index:4;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;width:min(1100px,calc(100% - 28px));margin:12px auto 18px;padding:11px 18px;border:1px solid #e0bd7a;background:linear-gradient(110deg,#0e291fdc,#1d3c30eb),url('forest-bg.jpg') center 50%/cover;color:#ffedc6;box-shadow:0 8px 22px #07181388,inset 0 0 0 2px #0d261b,inset 0 0 0 3px #bd985750;border-radius:12px;font-family:Georgia,serif;box-sizing:border-box}
+.enchanted-wayfinder::before,.enchanted-wayfinder::after{content:"✦";position:absolute;font-size:12px;color:#edcf8b;top:50%;transform:translateY(-50%);pointer-events:none;text-shadow:0 0 9px #efc16d}
+.enchanted-wayfinder::before{left:4px}.enchanted-wayfinder::after{right:4px}
+.enchanted-wayfinder .forest-wordmark{font-size:1.08rem;letter-spacing:.08em;text-decoration:none;color:#ffe9b1;flex-shrink:0}
+.enchanted-wayfinder .forest-paths{display:flex;gap:6px 12px;flex-wrap:wrap;align-items:center;justify-content:center}
+.enchanted-wayfinder a{color:#f9e4bc!important;display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:3px 5px;text-decoration:none!important;font-size:.87rem;line-height:1.2;box-sizing:border-box}
+.enchanted-wayfinder a:hover,.enchanted-wayfinder a:focus-visible{color:#fff7df!important;text-decoration:underline!important;text-underline-offset:3px;outline-offset:3px}
+.enchanted-wayfinder .forest-wordmark span{color:#e8c179;margin-right:5px;font-size:.9rem}
+@media(max-width:650px){.enchanted-wayfinder{gap:1px;padding:6px 9px;width:calc(100% - 20px);margin:9px auto 14px;justify-content:center}.enchanted-wayfinder .forest-wordmark{width:100%;min-height:30px;font-size:1rem}.enchanted-wayfinder .forest-paths{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}.enchanted-wayfinder a{font-size:clamp(.69rem,2.45vw,.85rem);min-height:36px;padding:4px 2px;white-space:normal;text-align:center}.enchanted-wayfinder::before,.enchanted-wayfinder::after{top:17px;transform:none}}
+/* A small carved gold threshold in each reading's own colour, not a replacement for its background. */
+.oracle-reading-page .oracle-controls{border:1px solid color-mix(in srgb,var(--oracle-glow,#e5c17c) 70%,#96724e)!important;box-shadow:0 7px 26px #03191065,inset 0 0 0 2px #0a201c33,inset 0 0 0 3px color-mix(in srgb,var(--oracle-glow,#e5c17c) 36%,transparent)!important;position:relative}
+.oracle-reading-page .oracle-controls::before,.oracle-reading-page .oracle-controls::after{content:"❦";position:absolute;top:7px;font-size:1.15rem;color:var(--oracle-glow,#f1d39a);pointer-events:none;text-shadow:0 0 6px #b98647a0}
+.oracle-reading-page .oracle-controls::before{left:10px}.oracle-reading-page .oracle-controls::after{right:10px;transform:scaleX(-1)}
+.oracle-reading-page .oracle-controls h2{padding-inline:16px}
+.oracle-reading-page .oracle-extras{border-top-color:color-mix(in srgb,var(--oracle-glow,#efcc84) 60%,transparent)}
+.oracle-reading-page .top-credit{margin:0 auto 4px}
+.oracle-reading-page .oracle-collection-link{letter-spacing:.045em}
+@media(max-width:360px){.oracle-reading-page .oracle-controls::before,.oracle-reading-page .oracle-controls::after{font-size:.92rem;top:5px}.oracle-reading-page .oracle-controls::before{left:6px}.oracle-reading-page .oracle-controls::after{right:6px}}
+/* The game's gallery is a group of doors into actual illustrated worlds. */
+.adventure-section{margin:0 auto 48px;scroll-margin-top:15px}
+.adventure-heading{text-align:center;max-width:780px;margin:0 auto 26px;padding:16px 10px 0;color:#fff4d7}
+.adventure-heading .wonder-eyebrow{margin:0 0 5px}
+.adventure-heading h2{font-size:clamp(2.15rem,5.2vw,3.65rem);font-weight:normal;letter-spacing:-.035em;line-height:1.1;color:#fff0c5;text-shadow:0 3px 14px #081b12;margin:10px 0 14px}
+.adventure-heading p:not(.wonder-eyebrow){color:#f5e8d0;font-size:1.05rem;margin:0;line-height:1.62;text-shadow:0 1px 6px #071810}
+.adventure-ornament{display:block;color:#e1bf83;font-size:1.45rem;letter-spacing:.12em;margin:12px 0 0}
+.adventure-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.adventure-portal{position:relative;isolation:isolate;display:flex;flex-direction:column;min-width:0;min-height:100%;padding:5px 5px 6px;text-decoration:none;border:4px ridge #dbb778;border-radius:138px 138px 16px 16px;background:linear-gradient(155deg,#2b4937f2,#11291fed);color:#fff0ce;overflow:hidden;box-shadow:0 12px 30px #07170fb3,inset 0 0 0 1px #efce8c,inset 0 0 0 5px #3b2c18;transition:box-shadow .23s,transform .23s}
+.adventure-portal::after{content:"";position:absolute;inset:0;background:url('realm-door-frame.svg?v=1') center/100% 100% no-repeat;pointer-events:none;z-index:4;filter:drop-shadow(0 2px 2px #1e180a);opacity:.9}
+.adventure-art{display:block;position:relative;isolation:isolate;aspect-ratio:1.47;overflow:hidden;border-radius:128px 128px 8px 8px;background:#223b31;border-bottom:1px solid #dfb976;box-shadow:inset 0 -8px 20px #0c2118}
+.adventure-landscape{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transition:transform .5s;aspect-ratio:auto}
+.adventure-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#1a221b20,transparent 40%,#091f1a40);pointer-events:none}
+.adventure-companion{position:absolute;z-index:2;width:auto;height:46%;max-width:42%;object-fit:contain;bottom:4%;left:16%;filter:drop-shadow(0 4px 6px #071c15d9);animation:adventure-breathe 5s ease-in-out infinite;transform-origin:bottom center}
+.adventure-fairy .adventure-companion{height:53%;bottom:6%;left:16%}
+.adventure-spirits .adventure-companion,.adventure-realms .adventure-companion{left:auto;right:14%;bottom:7%;height:45%}
+.adventure-glimmer{position:absolute;z-index:2;right:16%;top:19%;color:#fff0b2;font-size:1.3rem;text-shadow:0 0 12px #fbeaa0;animation:adventure-glimmer 7s ease-in-out infinite}
+.adventure-platform .adventure-glimmer,.adventure-realms .adventure-glimmer{animation-delay:-3s}
+.adventure-copy{display:flex;flex-direction:column;flex:1;gap:9px;align-items:center;text-align:center;padding:17px 19px 20px;position:relative;z-index:2}
+.adventure-kind{font:700 .66rem/1.35 system-ui,sans-serif;color:#eacf96;letter-spacing:.09em;text-transform:uppercase}
+.adventure-copy strong{font:normal clamp(1.3rem,2.35vw,1.78rem)/1.14 Georgia,serif;color:#fff1c9;text-wrap:balance}
+.adventure-desc{font:.9rem/1.5 system-ui,sans-serif;color:#ede7d7;flex:1}
+.adventure-entry{font:600 .85rem/1.3 system-ui,sans-serif;letter-spacing:.02em;min-height:46px;display:flex;align-items:center;justify-content:center;gap:9px;width:100%;border-top:1px solid #bba06b80;margin-top:5px;padding:8px 3px 0;color:#f1d49a}
+.adventure-portal:hover,.adventure-portal:focus-visible{transform:translateY(-4px);box-shadow:0 14px 26px #061b14a0,0 0 22px #f2ca7550;border-color:#f4d7a0;outline-offset:4px}
+.adventure-portal:hover .adventure-landscape{transform:scale(1.045)}
+.adventure-place-note{font:.83rem/1.5 system-ui,sans-serif;text-align:center;color:#e4d7b9;margin:17px}
+@keyframes adventure-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes adventure-glimmer{0%,100%{opacity:.22;transform:scale(.75)}45%{opacity:.83;transform:scale(1.05)}}
+@media(max-width:800px){.adventure-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.adventure-portal{border-radius:100px 100px 15px 15px}.adventure-art{border-radius:90px 90px 7px 7px}}
+@media(max-width:500px){.adventure-grid{grid-template-columns:1fr;gap:23px}.adventure-portal{max-width:400px;width:100%;margin:auto;border-radius:138px 138px 16px 16px}.adventure-art{border-radius:128px 128px 7px 7px}.adventure-copy{padding:13px 22px 20px}.adventure-copy strong{font-size:1.65rem}.adventure-desc{font-size:.89rem}.adventure-kind{font-size:.67rem}}
+@media(prefers-reduced-motion:reduce){.adventure-companion,.adventure-glimmer{animation:none!important}.adventure-portal,.adventure-landscape{transition:none!important}.adventure-portal:hover,.adventure-portal:focus-visible{transform:none}}
+/* Carry the forest threshold into collection and resource galleries without recolouring their artwork. */
+.enchanted-companion>header:first-of-type{background:linear-gradient(115deg,#10291ee8,#1b382de8),url('forest-bg.jpg') center 50%/cover!important;border-bottom:1px solid #c9a574!important;box-shadow:0 5px 18px #071b1355;position:relative;z-index:3}
+.enchanted-companion>header:first-of-type a{color:#f4e0b9!important;text-underline-offset:4px}
+.enchanted-companion>header:first-of-type a:hover{color:#fff4d6!important}
+.enchanted-companion>header:first-of-type a.brand{color:#ffecc4!important;letter-spacing:.07em}
+.enchanted-companion>header:first-of-type:after{content:"";position:absolute;height:1px;left:0;right:0;bottom:-4px;background:linear-gradient(90deg,transparent,#bca165,transparent);pointer-events:none}
+.enchanted-companion .intro h1,.enchanted-companion .hero h1{color:#fff2ca;text-shadow:0 2px 15px #0b1b10}
+.enchanted-companion .hero,.enchanted-companion .intro{scroll-margin:14px}
+.enchanted-companion .library-forest-note{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin:14px auto;text-align:center;color:#f3dfbb;font:italic 1rem Georgia,serif}
+.enchanted-companion .library-forest-note a{display:inline-flex;min-height:44px;align-items:center;color:#ffeac0}
+
+/* Resource rooms carry the same forest right down to the footer. */
+body.enchanted-music,body.enchanted-mythical{background:#10291d;color:#fff2d4;isolation:isolate;position:relative}
+body.enchanted-music .forest-resource-bg,body.enchanted-mythical .forest-resource-bg{position:fixed;inset:0;background:linear-gradient(180deg,#10271f4a,#0d281ea6),url('forest-bg.jpg') center 46%/cover no-repeat;z-index:-2;pointer-events:none}
+body.enchanted-music .forest-resource-bg:after,body.enchanted-mythical .forest-resource-bg:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 28%,transparent 25%,#08190f80)}
+.enchanted-music .hero,.enchanted-mythical .hero{background:linear-gradient(110deg,#132d23df,#122a2080)!important;border-bottom:1px solid #c5a36a77}
+.enchanted-music .wrap,.enchanted-mythical .wrap{position:relative;background:transparent}
+.enchanted-music .intro,.enchanted-mythical .intro{color:#fff2d7;text-shadow:0 1px 8px #061910}
+.enchanted-music .filters button,.enchanted-mythical .jump a{background:#233f31f0;color:#ffedc6;border-color:#b99f67}
+.enchanted-music .filters button[aria-pressed=true]{background:#e8c991;color:#24372c;border-color:#fff2c5}
+.enchanted-music .filters button:hover,.enchanted-mythical .jump a:hover{background:#395b44;color:#fff5db}
+.enchanted-music .album,.enchanted-mythical .card,.enchanted-music .how,.enchanted-mythical .notice{background:linear-gradient(145deg,#213f32ed,#102920ed);border:1px solid #bfa46e;box-shadow:0 8px 22px #071b13bb,inset 0 0 0 1px #e7c7892a;color:#ffedc8}
+.enchanted-music .album-head{background:linear-gradient(135deg,#33513c,#213a31);color:#fff0cc;border-color:#bda46f66}
+.enchanted-music .album-head img{border:1px solid #d3b576;border-radius:10px;box-shadow:0 3px 10px #091b14}
+.enchanted-music .album-head p,.enchanted-music .meta,.enchanted-music .how p,.enchanted-music .how li,.enchanted-mythical .body p:not(.meta),.enchanted-mythical .notice p{color:#ede6d4}
+.enchanted-music .track{border-top-color:#baa26b45}
+.enchanted-music .download,.enchanted-mythical .btn.primary{background:#eed29b;color:#20392a;border-color:#f1daa7}
+.enchanted-music .download:hover,.enchanted-mythical .btn.primary:hover{background:#ffe5af;color:#173126}
+.enchanted-music .copy,.enchanted-mythical .btn.secondary{background:#2f4f3d;color:#ffebc3;border-color:#c8ac71}
+.enchanted-music .copy:hover,.enchanted-mythical .btn.secondary:hover{background:#3a6248;color:#fff5d8}
+.enchanted-music .how code{background:#0e2a20;color:#ffe7b5}
+.enchanted-mythical .meta{color:#e2c083}
+.enchanted-mythical .treasure{background:linear-gradient(135deg,#2f4f38,#193529);color:#fff2cd;border:2px ridge #d9b77a;box-shadow:0 0 20px #dabf6a33}
+.enchanted-mythical .treasure .btn{background:#efd4a1;color:#21392e}
+.enchanted-music .foot,.enchanted-mythical .footer{background:#0d271eeb;color:#f2dfb9;border-top:1px solid #c5a66c}
+.enchanted-motes{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+.enchanted-motes span{width:4px;height:4px;border-radius:100%;position:absolute;background:#ffe9ad;box-shadow:0 0 9px 2px #f2c36caa;opacity:0;animation:site-firefly-drift 12s ease-in-out infinite}
+.enchanted-motes span:nth-child(1){left:4%;top:31%;animation-delay:-4s}.enchanted-motes span:nth-child(2){right:5%;top:68%;animation-delay:-8s}.enchanted-motes span:nth-child(3){left:8%;top:86%;animation-delay:-2s}.enchanted-motes span:nth-child(4){right:10%;top:12%;animation-delay:-6s}
+@keyframes site-firefly-drift{0%,100%{opacity:0;transform:translate(0,9px)}32%{opacity:.85}73%{opacity:.35;transform:translate(10px,-35px)}}
+.enchanted-guidebook .page-card{box-shadow:0 9px 28px #081c13a0,0 0 0 2px #c8a36b,0 0 0 5px #402d1d,0 0 0 6px #dfbf7e}
+.enchanted-guidebook .controls button{background:linear-gradient(#ecd69a,#bd9450);color:#22361d;border:1px solid #e7c88c;min-height:44px}
+@media(prefers-reduced-motion:reduce){.enchanted-motes,.enchanted-guidebook .fireflies{display:none!important}.oracle-reading-page .soft-lights .light,.oracle-reading-page .fireflies .firefly{animation:none!important}.enchanted-guidebook .book-glow{animation:none!important}}
+

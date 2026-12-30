@@ -243,13 +243,32 @@ body{
 }
 </style>
 <script src="/fox-wisdom-oracle/visitor-count.js" defer></script>
-</head>
+<style id="enchanted-woodland-finish">
+:root{--wood-dark:#172b25;--wood-light:#304b3a;--gilt:#e7c592;--paper:#fff2d8}
+button:focus-visible,a:focus-visible{outline:3px solid #fff0c5;outline-offset:3px}
+.navBtn,#saveBtn,#loadBtn,#resetBtn,#soundBtn,#singBtn,#cleanBtn,#oracleBookBtn,#foxActionBtn,.gardenLink{background:linear-gradient(160deg,#425d43,#1a342c 65%,#12231d);color:var(--paper);border:1px solid #bba06a;box-shadow:inset 0 1px 0 #ffebbd44,inset 0 -2px 4px #0e1b16aa,0 4px 12px #07130e88;border-radius:13px;font-family:Georgia,serif}
+#ui,#levelHint,#hint,#message,#heldItemIcon,#oraclePanel,.wisdomCard{background:linear-gradient(145deg,#243e32f2,#101f1aeb);border:1px solid #c9a76e;color:var(--paper);box-shadow:inset 0 0 0 3px #d7b67e18,0 8px 24px #0c1a1399;border-radius:16px}
+#game{height:100dvh;isolation:isolate}
+#game::after{content:"";position:absolute;inset:0;border:3px solid #654b2d;box-shadow:inset 0 0 0 1px #d0b780,inset 0 0 16px 3px #15261a77;z-index:90;pointer-events:none;box-sizing:border-box;border-radius:10px}
+#navButtons{width:calc(100% - 14px);max-width:none;top:9px;z-index:65}
+.gardenLink{display:inline-block;padding:10px 16px;text-decoration:none}
+button:disabled{cursor:not-allowed}
+@media(max-width:700px){.navBtn,.gardenLink{font-size:12px;padding:7px 9px}#navButtons{top:7px;gap:5px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><style>
+#ui,#hint{top:64px}#foxDen{left:6%;top:66%}
+#foxDen,#lostFox{mask-image:radial-gradient(ellipse at center,#000 49%,#000b 67%,transparent 85%);-webkit-mask-image:radial-gradient(ellipse at center,#000 49%,#000b 67%,transparent 85%)}
+#foxActionBtn{position:absolute;bottom:18px;right:18px;z-index:70;font:bold 16px Georgia;padding:14px}
+#message{bottom:18px;left:15px;transform:none;width:calc(100% - 220px);max-width:650px;box-sizing:border-box}
+.wisdomCard{width:min(90%,440px);box-sizing:border-box}.wisdomCard button{background:#eaca8d;color:#243728}
+@media(max-width:700px){#ui{top:86px;left:8px;font-size:12px;padding:8px;max-width:160px}#hint{display:none}#fairy{width:100px;height:124px}#lostFox{width: min(25vw,110px);height: min(20vw,80px)}#foxDen{width:min(29vw,140px);height:min(23vw,100px);left:5%;top:68%}#guardian{width:min(90%,330px);height:auto;max-height:40dvh}#message{font-size:12px;bottom:8px;left:8px;width:calc(100% - 137px);padding:9px}#foxActionBtn{right:8px;bottom:8px;font-size:13px;padding:11px;max-width:122px}}
+</style></head>
 
 <body>
 
 <div id="game">
 
-  <div id="navButtons">
+  <div id="navButtons"><button class="navBtn" type="button" onclick="location.href='collection.html#adventures'">✧ All games</button>
     <button id="foxCardsBtn" class="navBtn" type="button">🦊 Fox Cards</button>
     <button id="fairyGameBtn" class="navBtn" type="button">🧚 Fairy Garden</button>
     <button id="restartBtn" class="navBtn" type="button">🔁 Restart Level 3</button>
@@ -259,7 +278,7 @@ body{
     Level: 3<br>
     Points: <span id="score">0</span><br>
     Fox Spirits Returned: <span id="foxCount">0</span>/5<br>
-    Move: Arrow Keys<br>
+    Move: arrows or tap<br>
     Befriend/Return Fox: F<br>
     <button id="soundBtn" type="button">Sound: Off</button>
   </div>
@@ -278,7 +297,7 @@ body{
   <img id="guardian" src="great-fox-guardian.png" alt="Great Fox Guardian">
 
   <div id="fairy"></div>
-  <div id="message">Level 3 — The Lost Fox Spirits. Walk near the fox and press F.</div>
+  <button id="foxActionBtn" type="button">🦊 Befriend / return</button><div id="message" role="status">Level 3 — The Lost Fox Spirits. Tap near the fox, then use Befriend / return (or F).</div>
 
 </div>
 
@@ -300,6 +319,7 @@ let score = 0;
 let rescuedCount = 0;
 let foxFollowing = false;
 let levelComplete = false;
+let foxTransition=false, nextFoxTimer=null;
 let foxFrameIndex = 0;
 let soundOn = false;
 
@@ -355,7 +375,7 @@ function update(){
   if(foxFollowing){
     const foxX = parseFloat(lostFox.style.left) || 0;
     const foxY = parseFloat(lostFox.style.top) || 0;
-    const targetX = x - 105;
+    const targetX = Math.max(0,Math.min(innerWidth-lostFox.offsetWidth,x-lostFox.offsetWidth*.7));
     const targetY = y + fairy.offsetHeight * .48;
 
     const newX = foxX + (targetX - foxX) * .12;
@@ -425,14 +445,15 @@ function placeNextFox(){
   const pos = foxPositions[rescuedCount % foxPositions.length];
   lostFox.src = "lost-fox-spirit.png";
   lostFox.style.display = "block";
-  lostFox.style.left = pos.x + "px";
-  lostFox.style.top = pos.y + "px";
+  lostFox.style.left = Math.min(innerWidth-lostFox.offsetWidth-5,pos.x/1600*innerWidth)+"px";
+  lostFox.style.top = Math.min(innerHeight-lostFox.offsetHeight-90,pos.y/800*innerHeight)+"px";
   foxFollowing = false;
 
-  message.innerText = "A lost fox spirit waits in the forest. Walk near it and press F.";
+  message.innerText = "A lost fox spirit waits in the forest. Tap near it, then use Befriend / return (or F).";
 }
 
 function handleFoxAction(){
+  if(foxTransition)return;
   if(levelComplete){
     message.innerText = "The Great Fox Guardian has blessed the forest.";
     return;
@@ -442,9 +463,9 @@ function handleFoxAction(){
   const foxY = parseFloat(lostFox.style.top) || 0;
 
   if(!foxFollowing){
-    const d = distanceToPlayer(foxX + 75, foxY + 55);
+    const d = distanceToPlayer(foxX + lostFox.offsetWidth/2, foxY + lostFox.offsetHeight/2);
     if(d > 210){
-      message.innerText = "Move closer to the lost fox spirit, then press F.";
+      message.innerText = "Move closer to the lost fox spirit, then use F or Befriend / return.";
       return;
     }
 
@@ -452,16 +473,16 @@ function handleFoxAction(){
     lostFox.src = foxWalkFrames[0];
     manySparkles(foxX + 75, foxY + 55, 12);
     playBloom();
-    message.innerText = "The fox spirit trusts you. Guide it to the glowing den and press F.";
+    message.innerText = "The fox spirit trusts you. Guide it to the glowing den and use F or Befriend / return.";
     return;
   }
 
   const denX = foxDen.offsetLeft;
   const denY = foxDen.offsetTop;
-  const dDen = distanceToPlayer(denX + 95, denY + 70);
+  const dDen = distanceToPlayer(denX + foxDen.offsetWidth/2, denY + foxDen.offsetHeight/2);
 
   if(dDen > 260){
-    message.innerText = "Lead the fox spirit to the den on the left, then press F.";
+    message.innerText = "Lead the fox spirit to the den on the left, then use F or Befriend / return.";
     return;
   }
 
@@ -469,6 +490,8 @@ function handleFoxAction(){
 }
 
 function returnFoxHome(){
+  if(foxTransition)return;
+  foxTransition=true;
   foxFollowing = false;
   rescuedCount++;
   score += 40;
@@ -486,10 +509,10 @@ function returnFoxHome(){
   showWisdomCard(rescuedCount - 1);
 
   if(rescuedCount >= foxGoal){
-    setTimeout(completeLevel,1100);
+    nextFoxTimer=setTimeout(()=>{foxTransition=false;completeLevel()},1100);
   }else{
-    setTimeout(()=>{
-      placeNextFox();
+    nextFoxTimer=setTimeout(()=>{
+      foxTransition=false;placeNextFox();
     },1800);
   }
 }
@@ -546,6 +569,7 @@ function completeLevel(){
 }
 
 function restartLevel(){
+  clearTimeout(nextFoxTimer);foxTransition=false;
   score = 0;
   rescuedCount = 0;
   foxFollowing = false;
@@ -562,6 +586,7 @@ function restartLevel(){
 }
 
 document.addEventListener("keydown",e=>{
+  if(e.target.closest?.("button,a")&&(e.key==="Enter"||e.key===" "))return;
   if(e.key === "ArrowRight"){
     e.preventDefault();
     moveFairy(16,0,fairySprites.run);
@@ -625,7 +650,9 @@ document.getElementById("restartBtn").onclick = ()=>{
   restartLevel();
 };
 
-window.addEventListener("resize",update);
+document.getElementById("foxActionBtn").onclick=handleFoxAction;
+game.addEventListener("click",e=>{if(levelComplete||e.target.closest("button,#navButtons,#ui,#hint,#message,.wisdomCard"))return;x=e.clientX-fairy.offsetWidth/2;y=e.clientY-fairy.offsetHeight*.55;update()});
+window.addEventListener("resize",()=>{update();if(!foxFollowing&&!foxTransition&&!levelComplete)placeNextFox()});
 
 setFairySprite(fairySprites.idle);
 restartLevel();
