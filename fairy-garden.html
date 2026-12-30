@@ -16,7 +16,7 @@ body{
 #game{
   width:100vw;
   height:100vh;
-  background:url("level1-whispering-meadow.png") center/cover no-repeat;
+  background:url("natural-planting-grove.webp") center/cover no-repeat;
   position:relative;
   overflow:hidden;
 }
@@ -728,30 +728,93 @@ button:disabled{cursor:not-allowed}
 @media(max-width:700px){#gardenTitle{padding:7px}#startScreen{gap:8px}#ui{top:74px;max-height:33dvh}#startLinks{gap:6px}.startChoiceBtn{min-height:114px}}
 @media(max-width:700px){.desktopHelp{display:none}.gardenControls{display:flex;flex-wrap:wrap;gap:3px}.gardenControls button{margin:2px 0!important;padding:4px 5px!important}.gardenControls #soundBtn{flex-basis:100%}#ui{max-height:35dvh}}
 @media(max-width:370px){#navButtons .navBtn{font-size:10px;padding:6px 6px}#navButtons{gap:4px}#ui{max-height:32dvh;top:77px}.startChoiceBtn{width:118px}#gardenTitle:before,#gardenTitle:after{font-size:14px;letter-spacing:.2em}}
+</style><style id="natural-healing-finish">
+#game{--restoration:0;touch-action:manipulation}
+#startScreen,button{touch-action:manipulation}
+#fairy{transition:left .13s ease-out,top .13s ease-out;animation:guardianFloat 3.5s ease-in-out infinite alternate}
+@keyframes guardianFloat{from{background-position:center 46%}to{background-position:center 54%}}
+.level2Mist{background:radial-gradient(ellipse at 52% 72%,#5e625160,transparent 78%),rgba(31,39,30,.18);animation:none;opacity:.6;transition:opacity 1.8s,background 1.8s;z-index:4}
+#game.woodland-sick .level2Mist{background:radial-gradient(ellipse at 56% 65%,#2e321ea0,transparent 85%),#24271665;opacity:1}
+#game.woodland-restoring .level2Mist{background:radial-gradient(ellipse at 55% 60%,#f5e8a744,transparent 72%);opacity:calc(.65 - var(--restoration)*.5)}
+.naturalPassage{width:clamp(115px,28vw,300px);height:clamp(125px,29vw,270px);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;filter:none;z-index:11;overflow:visible;cursor:pointer;isolation:isolate}
+.naturalPassage>img{display:block;width:100%;height:calc(100% - 44px);object-fit:contain;filter:drop-shadow(0 5px 9px #0c261bc9) drop-shadow(0 0 9px #ffe8ab88);animation:passageGlow 4s ease-in-out infinite alternate;pointer-events:none}
+.naturalPassage[data-type="crystal"]>img{animation-delay:-1.5s}
+.naturalPassage[data-type="paper"]>img{animation-delay:-2.5s}
+.naturalPassage>span,.naturalPassage>small{width:100%;text-align:center;line-height:1.1;pointer-events:none;text-shadow:0 2px 3px #172217,1px 0 #172217,-1px 0 #172217}
+.naturalPassage>span{font:700 clamp(12px,1.6vw,19px) Georgia;color:#fff3d3}
+.naturalPassage>small{font:600 clamp(11px,1.3vw,16px) Georgia;color:#ffdba0;margin-top:3px;padding-bottom:4px}
+.naturalPassage.correctGlow>img{filter:drop-shadow(0 0 15px #ffda91) drop-shadow(0 0 24px #a6f7c9);transform:scale(1.06)}
+.rubbishItem{filter:saturate(.55) drop-shadow(0 8px 9px #151710f0) drop-shadow(0 0 13px #b5a56d75)}
+.woodlandWonder{position:absolute;width:36px;height:29px;pointer-events:none;z-index:30;color:#ffc979;animation:wonderFlight 4s ease-out both;filter:drop-shadow(0 0 6px #ffe9ac)}
+.woodlandWonder.violet{color:#c1c2ff}
+.woodlandWonder svg{width:100%;height:100%;overflow:visible}
+.wonderWings{transform-origin:center;animation:wonderWing .28s ease-in-out infinite alternate}
+@keyframes passageGlow{from{filter:drop-shadow(0 5px 9px #0c261bc9) drop-shadow(0 0 7px #ffe8ab55)}to{filter:drop-shadow(0 5px 9px #0c261bc9) drop-shadow(0 0 14px #ffe8abbb)}}
+@keyframes wonderFlight{0%{opacity:0;transform:translate(0,0) rotate(-12deg)}15%{opacity:1}65%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--rise)) rotate(10deg)}}
+@keyframes wonderWing{from{transform:scaleX(1)}to{transform:scaleX(.38)}}
+@media(max-width:900px){.naturalPassage{width:29vw;height:clamp(86px,32vw,155px)}.naturalPassage>img{height:calc(100% - 30px)}.naturalPassage>span{font-size:11px}.naturalPassage>small{font-size:10px;margin-top:2px}}
+@media(prefers-reduced-motion:reduce){.woodlandWonder{display:none}}
+</style><style id="living-forest">
+html,body{width:100%;height:100%;overflow:hidden;margin:0}
+#game{position:fixed;inset:0;width:100%;height:100dvh;overflow:hidden;overflow:clip;--sickness:0;--parallax-x:0px;--parallax-y:0px}
+#sickForest{position:absolute;inset:0;background:url("natural-sick-forest.webp") center/cover no-repeat;opacity:var(--sickness);transition:opacity 2.2s ease;pointer-events:none;z-index:1}
+#sunbeams{position:absolute;inset:-9%;pointer-events:none;z-index:3;opacity:calc(.5 - var(--sickness)*.4);background:conic-gradient(from 168deg at 50% 2%,transparent 0 10deg,#ffecc03b 12deg 20deg,transparent 21deg 34deg,#fff0bd35 36deg 41deg,transparent 43deg 65deg,#fff0bd35 66deg 72deg,transparent 74deg 360deg);filter:blur(9px);animation:sunSway 15s ease-in-out infinite alternate}
+#nearForest{position:absolute;inset:0;pointer-events:none;z-index:19;transform:translate(var(--parallax-x),var(--parallax-y));transition:transform .8s ease-out;filter:saturate(calc(1 - .55*var(--sickness))) brightness(calc(1 - .25*var(--sickness)))}
+#nearForest img{position:absolute;bottom:-3%;width:min(23vw,340px);height:auto;object-fit:contain;opacity:.95;animation:fernSway 9s ease-in-out infinite alternate;transform-origin:bottom center;filter:drop-shadow(0 9px 14px #0d2519a0)}
+#nearForest img:first-child{left:-5%;transform-origin:bottom left}
+#nearForest img:last-child{right:-5%;transform-origin:bottom right;animation-delay:-4s}
+@keyframes sunSway{from{transform:rotate(-3deg)}to{transform:rotate(5deg)}}
+@keyframes fernSway{from{transform:rotate(-1deg) translateY(0)}to{transform:rotate(1.7deg) translateY(5px)}}
+#guardianShadow{position:absolute;transform:translate(-50%,-50%);height:14px;background:radial-gradient(ellipse,#1725199c,transparent 70%);pointer-events:none;z-index:16;transition:left .13s,top .13s}
+#fairy.tending{animation:tendGesture .7s ease-in-out both}
+@keyframes tendGesture{0%,100%{background-position:center 50%;background-size:contain}48%{background-position:center 85%;filter:drop-shadow(0 0 9px #ffeeb680)}}
+#fairy{filter:drop-shadow(0 2px 5px #fff0a950) drop-shadow(0 7px 5px #10261777);transition:left .13s ease-out,top .13s ease-out,transform .15s;}
+.gardenStats{display:grid;grid-template-columns:1fr 1fr;gap:2px 13px;text-align:left;line-height:1.36;font-size:13px}
+.gardenStats b{color:#ffe9ae}.magicStat{grid-column:1/-1}
+#game[data-level="1"] .cleanStat,#game[data-level="2"] .growStat{display:none}
+#magicToast{font:600 14px Georgia;padding:9px 12px;top:24%;max-width:min(80vw,370px);border-radius:12px;background:#1a352be8;box-shadow:0 2px 12px #0e1c1750}
+#ui #gardenRank{margin-top:3px;font-size:11px}
+#ui #oracleBookBtn{margin-top:5px}
+.plantSpot{width:34px;height:24px;background:url("natural-soil.webp") center bottom/100% 75% no-repeat;box-shadow:none;border:1px solid transparent;animation:soilBreath 4s ease-in-out infinite alternate}
+.plantSpot:after{content:"";display:block;position:absolute;inset:9px 14px;border-radius:50%;background:#fbe4a944;box-shadow:0 0 8px #f9dda870}
+.plantSpot.selectedSeed{border:2px solid #ffe3a4;box-shadow:0 0 11px #ffdd9d99}
+.plantSpot.seedWaiting:after{background:#ade6e8;box-shadow:0 0 12px #9fe8e8}
+@keyframes soilBreath{from{filter:brightness(.95)}to{filter:brightness(1.25)}}
+.pendingSeedArt{position:absolute;height:44px;width:48px;object-fit:contain;transform:translate(-50%,-90%);z-index:17;pointer-events:none;filter:drop-shadow(0 2px 5px #18261b)}
+.dewDrop{position:absolute;width:5px;height:9px;border-radius:70% 70% 80% 80%;background:radial-gradient(ellipse at 35% 22%,white,#91daf9 40%,#3387b8);box-shadow:0 0 4px #a6e7ff;pointer-events:none;z-index:30;animation:dewFall .8s ease-in both}
+@keyframes dewFall{from{transform:translateY(-12px);opacity:0}15%{opacity:1}to{transform:translateY(62px) scale(.4);opacity:0}}
+.plantedItem{object-fit:contain;object-position:center bottom;filter:drop-shadow(0 6px 3px #18361388);animation:botanicalSway 5s ease-in-out infinite alternate;}
+@keyframes botanicalSway{from{transform:rotate(-1.4deg)}to{transform:rotate(1.4deg)}}
+@media(max-width:900px){#ui{max-width:174px;max-height:34dvh}.gardenStats{font-size:11px;gap:1px 8px}#ui #oracleBookBtn{font-size:10px;margin-top:2px}#ui #gardenRank{font-size:10px}#ui #progressTrack{margin:4px 0}.gardenControls{gap:3px}#nearForest img{width:24vw;bottom:-1%;opacity:.86}#nearForest img:first-child{left:-10%}#nearForest img:last-child{right:-10%}.plantSpot{width:34px;height:24px}.pendingSeedArt{height:33px;width:40px}}
+@media(prefers-reduced-motion:reduce){#nearForest,.plantedItem,#sunbeams,#fairy{animation:none!important;transition:none!important}}
 </style></head>
 
 <body>
 
-<div id="game" inert>
+<div id="game" inert data-level="1">
+  <div id="sickForest" aria-hidden="true"></div><div id="sunbeams" aria-hidden="true"></div>
+  <div id="nearForest" aria-hidden="true"><img src="natural-foreground-left.webp" alt=""><img src="natural-foreground-right.webp" alt=""></div>
+  <div id="guardianShadow" aria-hidden="true"></div>
   <div id="navButtons" aria-label="Adventure navigation"><button class="navBtn" type="button" onclick="location.href='collection.html#adventures'">✧ All games</button><button class="navBtn" type="button" onclick="location.href='fairy-realms.html'">✨ New realms</button>
     <button id="foxCardsBtn" class="navBtn" type="button">🦊 Fox Cards</button>
     <button id="homeScreenBtn" class="navBtn" type="button">🏠 Home Screen</button>
     <button id="levelOneBtn" class="navBtn" type="button">🌿 Level 1</button>
-    <button id="levelTwoBtn" class="navBtn" type="button">♻️ Level 2</button>
+    <button id="levelTwoBtn" class="navBtn" type="button">🌿 Level 2</button>
     <button id="levelThreeBtn" class="navBtn" type="button">🦊 Level 3</button>
   </div>
-  <div id="fairy"></div><div id="magicToast" role="status"></div><div id="oracleModal" hidden role="dialog" aria-modal="true" aria-labelledby="oracleHeading"><section id="oraclePanel"><div>✧ FOX WISDOM ORACLE ✧</div><h2 id="oracleHeading">Woodland treasures</h2><div id="oracleContent"></div><button id="oracleClose">Return to the forest</button></section></div><button id="cleanBtn" hidden>♻ Clean / recycle</button>
+  <div id="fairy"></div><div id="magicToast" role="status"></div><div id="oracleModal" hidden role="dialog" aria-modal="true" aria-labelledby="oracleHeading"><section id="oraclePanel"><div>✧ FOX WISDOM ORACLE ✧</div><h2 id="oracleHeading">Woodland treasures</h2><div id="oracleContent"></div><button id="oracleClose">Return to the forest</button></section></div><button id="cleanBtn" hidden>✧ Cleanse</button>
 
   <div id="ui">
-    Level: <span id="currentLevelLabel">1</span><br>
-    Points: <span id="score">0</span><br>
-    Garden Spots: <span id="tendedCount">0</span>/<span id="growthGoalLabel">12</span><br>
-    Nests: <span id="nestCount">0</span>/<span id="nestGoalLabel">5</span><br>
-    Rubbish: <span id="rubbishCount">0</span><br>
-    Recycled: <span id="recycledCount">0</span>/<span id="recycleGoalLabel">9</span><br>
-    Magic Strength: <span id="magicStrength">Strong</span><br>
+    <div class="gardenStats">
+      <span>Level <b id="currentLevelLabel">1</b></span><span>Points <b id="score">0</b></span>
+      <span class="growStat">Plants <b id="tendedCount">0</b>/<span id="growthGoalLabel">12</span></span>
+      <span class="growStat">Nests <b id="nestCount">0</b>/<span id="nestGoalLabel">5</span></span>
+      <span class="cleanStat">Pollution <b id="rubbishCount">0</b></span>
+      <span class="cleanStat">Cleansed <b id="recycledCount">0</b>/<span id="recycleGoalLabel">9</span></span>
+      <span class="magicStat">Magic <b id="magicStrength">Strong</b></span>
+    </div>
     <button id="oracleBookBtn" type="button">🦊 Oracle cards · 0/6</button><div id="gardenRank">✦ Apprentice guardian</div><div id="progressTrack"><div id="progressFill"></div></div><div class="desktopHelp">Move: arrows or tap<br>
-    Clean/Recycle: C<br>
+    Plant / water / cleanse: C<br>
     Sing: S or button</div>
     <div class="gardenControls"><button id="soundBtn">Sound: Off</button>
     <button id="saveBtn">Save</button>
@@ -760,10 +823,8 @@ button:disabled{cursor:not-allowed}
   </div>
 
   <div id="levelHint">
-    Level One<br>
-    Level 1: grow life and nests.<br>Level 2: recycle and restore balance.<br>
-    Forest magic: <span id="hintTendedCount">0</span>/12<br>
-    Nests: <span id="hintNestCount">0</span>/5
+    <div class="growStat">The planting grove<br>Choose soil · Plant · Water · Sing<br>Forest magic: <span id="hintTendedCount">0</span>/12<br>Nests: <span id="hintNestCount">0</span>/5</div>
+    <div class="cleanStat">The wounded woodland<br>Gather the human litter and send it safely away through its matching magical passage. Watch the forest heal.</div>
   </div>
 
   <div id="heldItemIcon">Holding: <span id="heldItemName">Nothing</span></div>
@@ -781,15 +842,15 @@ button:disabled{cursor:not-allowed}
   <div id="levelCompleteOverlay">
     <div id="levelCompleteCard">
       <h2>✨ The Forest Awakens ✨</h2>
-      <p>You have restored life to the meadow,<br>grown the forest, and helped five nests appear.<br>The forest now breathes with magic.<br><br>Level 2 begins: cleanse the rubbish and restore balance.</p>
+      <p>You have restored life to the meadow,<br>grown the forest, and helped five nests appear.<br>The forest now breathes with magic.<br><br>But human litter has begun to poison the woodland. Follow the forest’s three magical passages to return it safely beyond the trees.</p>
       <button onclick="closeLevelComplete()">Continue</button>
     </div>
   </div>
 
 <div id="levelTwoCompleteOverlay">
   <div id="levelCompleteCard">
-    <h2>♻️ The Forest is Cleansed ♻️</h2>
-    <p>You recycled the forgotten fragments,<br>restored the fairy magic,<br>and brought balance back to the forest.</p>
+    <h2>✧ The Forest Breathes Again ✧</h2>
+    <p>The human litter is gone. The woodland can breathe again; its creatures return, and the guardian’s magic shines.<br><br>In our world, take litter to the appropriate recycling or waste collection — never leave it in nature. Ask an adult for help with broken glass.</p>
     <button onclick="closeLevelTwoComplete()">Continue</button>
   </div>
 </div>
@@ -797,7 +858,7 @@ button:disabled{cursor:not-allowed}
 </div>
 
 <div id="startScreen">
-  <div id="gardenTitle"><div>✧ DOLPHINTOUCH · FOX WISDOM ORACLE ✧</div><h1>Fairy Garden Keeper</h1><p>Awaken the forest. Nurture its creatures. Restore its magic.</p><p>Choose your guardian to begin your enchanted adventure.</p></div><div id="characterChoice">
+  <div id="gardenTitle"><div>✧ DOLPHINTOUCH · FOX WISDOM ORACLE ✧</div><h1>Fairy Garden Keeper</h1><p>Awaken the forest. Nurture its creatures. Heal the harm left by humans.</p><p>Choose your guardian to plant, water, sing and heal the woodland.</p></div><div id="characterChoice">
     <button class="startChoiceBtn" type="button" onclick="startGame('fairy')">
       <img id="fairyStartImg" class="startImg" src="fairy-idle.png" alt="Fairy">
       Play as Fairy
@@ -845,6 +906,9 @@ let facing = 1;
 let currentCharacter = "fairy";
 let ledgeEditMode = false;
 let plantingSpots = [];
+let selectedPlantSpot=null;
+let pendingSeed=null;
+let pendingSeedArt=null;
 let plantedGrowth = [];
 let eggs = [];
 let nestCount = 0;
@@ -856,6 +920,7 @@ let rubbishItems = [];
 let recycleStations = [];
 let heldRubbish = null;
 let rubbishSpawnTimer = null;
+let rubbishTypeCursor=0;
 let magicWeak = false;
 let growthTimers = [];
 
@@ -873,7 +938,8 @@ let lastMagicSound = 0;
 let lastGrowSound = 0;
 let lastBloomSound = 0;
 
-const defaultPlantingSpots = Array.from({length:12},(_,i)=>({x:window.innerWidth*(.10+(i%6)*.16),y:window.innerHeight*(i<6?.53:.79)}));
+const gardenGround=[[.18,.78],[.39,.80],[.61,.8],[.82,.78],[.18,.65],[.5,.67],[.82,.65],[.11,.53],[.305,.52],[.5,.54],[.695,.52],[.89,.53]];
+const defaultPlantingSpots = gardenGround.map(([px,py])=>({x:innerWidth*px,y:innerHeight*py}));
 
 const characterSprites = {
   fairy:{
@@ -892,25 +958,11 @@ const characterSprites = {
   }
 };
 
-const plantStages = [
-  "plant-stage-1.png",
-  "plant-stage-2.png",
-  "plant-stage-3.png",
-  "plant-stage-4.png"
-];
+const plantStages = ["botanical-daffodil-1.webp","botanical-daffodil-2.webp","botanical-daffodil-3.webp","botanical-daffodil-4.webp"];
 
-const fernStages = [
-  "fern-stage-1.png",
-  "fern-stage-2.png",
-  "fern-stage-3.png",
-  "fern-stage-4.png"
-];
+const fernStages = ["botanical-fern-1.webp","botanical-fern-2.webp","botanical-fern-3.webp","botanical-fern-4.webp"];
 
-const treeStages = [
-  "tree-stage-1.png",
-  "tree-stage-2.png",
-  "tree-stage-3.png"
-];
+const treeStages = ["botanical-oak-1.webp","botanical-oak-2.webp","botanical-oak-3.webp","botanical-oak-4.webp"];
 
 const birdFrames = [
   "fae-songbird-idle.png",
@@ -921,15 +973,15 @@ const birdFrames = [
 
 
 const rubbishTypes = [
-  {type:"glass", file:"rubbish-1.png", label:"Glass bottle"},
-  {type:"paper", file:"rubbish-2.png", label:"Torn pages"},
-  {type:"crystal", file:"rubbish-3.png", label:"Dark crystal"}
+  {type:"glass", file:"natural-litter-glass.webp", label:"Broken glass bottle"},
+  {type:"paper", file:"natural-litter-paper.webp", label:"Torn paper"},
+  {type:"crystal", file:"natural-litter-shadow.webp", label:"Dark crystal"}
 ];
 
 const recycleStationsData = [
-  {type:"glass", file:"recycle-glass.png", x:120, y:590, label:"Glass Shrine"},
-  {type:"paper", file:"recycle-paper.png", x:620, y:590, label:"Paper Shrine"},
-  {type:"crystal", file:"recycle-crystal.png", x:1120, y:590, label:"Crystal Shrine"}
+  {type:"glass", file:"natural-moonwater.webp", label:"Moonwater passage", match:"Glass"},
+  {type:"paper", file:"natural-root-hollow.webp", label:"Root hollow passage", match:"Paper"},
+  {type:"crystal", file:"natural-crystal-grove.webp", label:"Crystal grove passage", match:"Shadow shard"}
 ];
 
 const levelTwoRubbishGoal = 9;
@@ -1008,7 +1060,7 @@ function startGame(character){
     }catch(e){}
   },150);
 
-  message.innerText="Tap a glowing ledge or use the arrow keys, then sing to restore life.";
+  message.innerText="Choose a soil patch. Plant a bulb, spores or acorn, water it, then sing to awaken life.";
   startScreen.style.opacity = "0";
   startScreen.style.pointerEvents = "none";
 
@@ -1095,12 +1147,19 @@ async function sprite(img){
 }
 
 function update(){
+  game.scrollTop=0;game.scrollLeft=0;
   x = Math.max(0, Math.min(window.innerWidth - fairy.offsetWidth, x));
   y = Math.max(0, Math.min(window.innerHeight - fairy.offsetHeight, y));
 
   fairy.style.left = x + "px";
   fairy.style.top = y + "px";
-  fairy.style.transform = `scaleX(${facing})`;
+  const depth=.78+Math.max(0,Math.min(1,(y+fairy.offsetHeight/2)/innerHeight))*.25;
+  fairy.style.transform = `scaleX(${facing}) scale(${depth})`;
+  game.style.setProperty("--parallax-x",((x+fairy.offsetWidth/2)/innerWidth-.5)*-18+"px");
+  game.style.setProperty("--parallax-y",((y+fairy.offsetHeight/2)/innerHeight-.5)*-10+"px");
+  const shadow=document.getElementById("guardianShadow");
+  shadow.style.left=(x+fairy.offsetWidth*.5)+"px";shadow.style.top=(y+fairy.offsetHeight*.82)+"px";
+  shadow.style.width=(fairy.offsetWidth*.45*depth)+"px";
 }
 
 
@@ -1211,8 +1270,14 @@ function renderPlantingSpots(){
     const spot = document.createElement("div");
     spot.className = "plantSpot";
     if(currentLevel !== 1 || findPlantedAtSpot(p)) spot.classList.add("hidden");
+    spot.classList.toggle("selectedSeed",samePlantSpot(p,selectedPlantSpot));
+    spot.classList.toggle("seedWaiting",samePlantSpot(p,pendingSeed?.spot));
+    spot.setAttribute("role","button");spot.tabIndex=currentLevel===1&&!findPlantedAtSpot(p)?0:-1;
+    spot.setAttribute("aria-label","Planting soil patch "+(i+1));
+    spot.addEventListener("click",e=>{if(!ledgeEditMode){e.stopPropagation();selectSoil(p);}});
+    spot.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();e.stopPropagation();selectSoil(p);}});
     spot.style.left = (p.x - 17) + "px";
-    spot.style.top = (p.y - 17) + "px";
+    spot.style.top = (p.y - 12) + "px";
     spot.dataset.index = i;
     game.appendChild(spot);
   });
@@ -1305,8 +1370,48 @@ game.addEventListener("contextmenu",e=>{
   }
 });
 
-function chooseGrowthType(){const n=plantedGrowth.length;return n>=7?"tree":n>=4?"fern":"plant";}
+function chooseGrowthType(){
+  const desired={plant:4,fern:3,tree:5};
+  const i=plantingSpots.findIndex(p=>samePlantSpot(p,selectedPlantSpot));
+  const preferred=i>=7?"tree":i>=4?"fern":"plant";
+  const available=t=>plantedGrowth.filter(g=>g.type===t).length<desired[t];
+  return available(preferred)?preferred:["plant","fern","tree"].find(available)||"tree";
+}
 
+function samePlantSpot(a,b){return !!a&&!!b&&Math.abs(a.x-b.x)<2&&Math.abs(a.y-b.y)<2}
+function seedName(type){return type==="plant"?"daffodil bulb":type==="fern"?"fern spores":"oak acorn"}
+function selectSoil(spot){
+  if(currentLevel!==1||findPlantedAtSpot(spot))return;
+  if(pendingSeed&&!samePlantSpot(pendingSeed.spot,spot)){message.innerText="Finish tending your planted "+seedName(pendingSeed.type)+" first.";return;}
+  selectedPlantSpot=spot;
+  x=spot.x-fairy.offsetWidth*.5;y=spot.y-fairy.offsetHeight*.75;update();
+  if(!pendingSeed)message.innerText="This patch is ready. Plant a "+seedName(chooseGrowthType())+".";
+  else message.innerText=pendingSeed.watered?"The seedling is watered. Sing to awaken it.":"Water the "+seedName(pendingSeed.type)+" with fresh dew.";
+  renderPlantingSpots();updateGardenAction();
+}
+function renderPendingSeed(){
+  pendingSeedArt?.remove();pendingSeedArt=null;if(!pendingSeed)return;
+  const img=document.createElement("img");img.className="pendingSeedArt";img.src=getStagesForType(pendingSeed.type)[pendingSeed.watered?1:0];img.alt="";
+  img.style.left=pendingSeed.spot.x+"px";img.style.top=pendingSeed.spot.y+"px";
+  game.append(img);pendingSeedArt=img;
+}
+function updateGardenAction(){
+  cleanBtn.hidden=currentLevel!==2&&currentLevel!==1;
+  cleanBtn.textContent=currentLevel===2?"✧ Cleanse":pendingSeed?.watered?"♪ Sing next":pendingSeed?"💧 Water":selectedPlantSpot?"🌱 Plant "+(chooseGrowthType()==="plant"?"bulb":chooseGrowthType()==="fern"?"spores":"acorn"):"🌱 Find soil";
+  cleanBtn.setAttribute("aria-label",cleanBtn.textContent);
+}
+function plantWaterAction(){
+  if(currentLevel!==1)return;
+  if(pendingSeed?.watered){message.innerText="Sing to your watered seedling and watch the magic grow.";return;}
+  if(!selectedPlantSpot){const near=getNearestPlantingSpot();if(near)selectSoil(near);else message.innerText="Tap a soil patch to choose where to plant.";return;}
+  if(!pendingSeed){
+    pendingSeed={spot:selectedPlantSpot,type:chooseGrowthType(),watered:false};
+    renderPendingSeed();renderPlantingSpots();fairy.classList.add("tending");setTimeout(()=>fairy.classList.remove("tending"),700);message.innerText="You planted a "+seedName(pendingSeed.type)+". Now give it fresh water.";sparkleAt(selectedPlantSpot.x,selectedPlantSpot.y);updateGardenAction();return;
+  }
+  pendingSeed.watered=true;renderPendingSeed();fairy.classList.add("tending");setTimeout(()=>fairy.classList.remove("tending"),850);
+  for(let i=0;i<6;i++){const d=document.createElement("i");d.className="dewDrop";d.style.left=(pendingSeed.spot.x+(i-2.5)*7)+"px";d.style.top=(pendingSeed.spot.y-66-i%3*8)+"px";d.style.animationDelay=(i*.11)+"s";game.append(d);setTimeout(()=>d.remove(),1400);}
+  message.innerText="The earth drinks the dew. Now sing to awaken your seedling.";updateGardenAction();
+}
 function getStagesForType(type){
   if(type === "fern") return fernStages;
   if(type === "tree") return treeStages;
@@ -1398,56 +1503,19 @@ async function updatePlantedImage(growth){
   const depthClass = growth.type === "tree" ? getDepthClassForSpot(growth.spot) : "";
   growth.img.className = ("plantedItem " + getClassForType(growth.type) + " " + depthClass).trim();
 
-  await setCleanImage(growth.img, src);
+  growth.img.src=src;
 
   requestAnimationFrame(()=>{
-    let imgWidth = growth.img.offsetWidth || 115;
-    let imgHeight = growth.img.offsetHeight || 115;
-
-    if(growth.type === "tree"){
-      const treeSize = getTreeSizeForSpot(growth.spot);
-
-      growth.img.style.width = treeSize.width + "px";
-      growth.img.style.height = treeSize.height + "px";
-
-      imgWidth = treeSize.width;
-      imgHeight = treeSize.height;
-    }
-
-    if(growth.type === "fern"){
-      imgWidth = growth.img.offsetWidth || 135;
-      imgHeight = growth.img.offsetHeight || 135;
-    }
-
-    if(growth.type === "plant"){
-      imgWidth = growth.img.offsetWidth || 115;
-      imgHeight = growth.img.offsetHeight || 115;
-    }
-
-    const left = growth.spot.x - imgWidth / 2;
-    let top;
-
-    if(growth.type === "tree"){
-      const treeSize = getTreeSizeForSpot(growth.spot);
-
-      // Tree base/root line is anchored to the actual planting ledge.
-      // The bigger the tree, the more it sinks into the soil so it looks planted.
-      top = growth.spot.y - imgHeight + treeSize.rootLift;
-
-      // If a very high ledge would push it too high, shrink-and-ground it instead of clamping.
-      if(top < 5){
-        top = growth.spot.y - imgHeight * .72;
-      }
-
-      // Never let the root point float far above the ledge.
-      top = Math.max(-10, top);
-    }else{
-      top = growth.spot.y - imgHeight + 30;
-      top = Math.max(20, top);
-    }
-
-    growth.img.style.left = left + "px";
-    growth.img.style.top = top + "px";
+    const mobile=innerWidth<=900;
+    const depth=.7+growth.spot.y/innerHeight*.45;
+    const stageFactor=[.34,.52,.78,1][Math.min(3,growth.stage)];
+    const base=growth.type==="tree"?(mobile?133:260):growth.type==="fern"?(mobile?86:150):(mobile?86:130);
+    const size=base*depth*stageFactor;
+    growth.img.style.width=size+"px";growth.img.style.height=size+"px";
+    growth.img.style.left=(growth.spot.x-size/2)+"px";
+    growth.img.style.top=(growth.spot.y-size+size*.06)+"px";
+    growth.img.style.zIndex=String(8+Math.round(growth.spot.y/innerHeight*7));
+    growth.img.style.transformOrigin="center 94%";
 
     if(growth.type === "tree"){
       createRootBurst(growth);
@@ -1495,8 +1563,13 @@ function updateRubbishUI(){
   if(currentLevelLabel) currentLevelLabel.innerText = currentLevel;
 
   if(magicStrengthBox){
-    magicStrengthBox.innerText = magicWeak ? "Weak" : "Strong";
+    magicStrengthBox.innerText = magicWeak ? "Fading" : "Strong";
   }
+  game.dataset.level=String(currentLevel);
+  game.classList.toggle("woodland-sick",currentLevel===2&&magicWeak&&!levelTwoComplete);
+  game.classList.toggle("woodland-restoring",currentLevel===2&&!magicWeak&&!levelTwoComplete);
+  game.style.setProperty("--restoration",Math.min(1,levelTwoRecycled/9));
+  game.style.setProperty("--sickness",currentLevel===2&&!levelTwoComplete?Math.max(0,1-levelTwoRecycled/9):0);
 
   if(heldItemIcon && heldItemName){
     if(heldRubbish){
@@ -1527,7 +1600,7 @@ function checkCurrentLevelComplete(){
 function checkLevelOneComplete(){
   if(levelOneComplete) return;
 
-  const growthDone = plantedGrowth.length >= levelOneTarget;
+  const growthDone = plantedGrowth.length >= levelOneTarget && plantedGrowth.every(g=>g.stage>=getStagesForType(g.type).length-1);
   const nestsDone = nestCount >= nestTarget;
 
   if(growthDone && nestsDone){
@@ -1552,9 +1625,10 @@ function startGrowthTimer(growth){
       }
 
       celebrateGrowthWithBird(growth);
+      checkLevelOneComplete();
 
       if(growth.stage === stages.length - 1){
-        playSoftBloomSound();
+        releaseWoodlandWonder(growth.spot.x,growth.spot.y-28);playSoftBloomSound();
       }else{
         playSoftGrowSound();
       }
@@ -1577,11 +1651,11 @@ function isRubbishBlockingSpot(spot){
   });
 }
 
-function growPlant(preferredSpot=null){
+function growPlant(preferredSpot=null,chosenType=null){
   const spot = preferredSpot || getNearestPlantingSpot();
 
   if(!spot){
-    message.innerText = "Move closer to a glowing planting ledge, then sing again...";
+    message.innerText = "Choose a patch of soil to plant and water first.";
     flashPlantingSpots();
     return;
   }
@@ -1600,13 +1674,13 @@ function growPlant(preferredSpot=null){
     return;
   }
 
-  const type = chooseGrowthType();
+  const type = chosenType||chooseGrowthType();
   const img = document.createElement("img");
 
   const growth = {
     spot:spot,
     type:type,
-    stage:0,
+    stage:1,
     img:img,
     timer:null
   };
@@ -1628,11 +1702,11 @@ function growPlant(preferredSpot=null){
   playSoftGrowSound();
 
   if(type === "plant"){
-    message.innerText = "A tiny seedling has been planted...";
+    message.innerText = "Your watered daffodil responds to the song. Watch its leaves and golden flowers grow.";
   }else if(type === "fern"){
-    message.innerText = "A curled fern begins to wake...";
+    message.innerText = "The fern’s fiddleheads unfurl as your song gently awakens them.";
   }else{
-    message.innerText = "A tiny tree sapling takes root...";
+    message.innerText = "The oak sapling takes root. Soon the birds will find shelter.";
   }
 }
 
@@ -1793,8 +1867,7 @@ function hatchEgg(egg,nest,spot){
 async function createCleanImageElement(file, className){
   const img = document.createElement("img");
   img.className = className;
-  const cleaned = await cleanWhiteBackground(file);
-  img.src = cleaned;
+  img.src = file.endsWith(".webp")?file:await cleanWhiteBackground(file);
   return img;
 }
 
@@ -1812,13 +1885,13 @@ function updateMagicWeakness(){
   if(tooMuchRubbish && !magicWeak){
     magicWeak = true;
     fairy.classList.add("weakMagic");
-    message.innerText = "The rubbish is weakening your magic...";
+    message.innerText = "The forest is sick with human pollution. Your magic is fading…";
   }
 
   if(!tooMuchRubbish && magicWeak){
     magicWeak = false;
     fairy.classList.remove("weakMagic");
-    message.innerText = "Your magic feels stronger again...";
+    message.innerText = "The woodland breathes more easily. Your magic is returning…";
   }
 
   updateRubbishUI();
@@ -1828,11 +1901,16 @@ async function spawnRubbish(){
   if(currentLevel!==2 || !levelTwoStarted || levelTwoComplete) return;
   if(rubbishItems.length >= 7) return;
 
-  const data = rubbishTypes[Math.floor(Math.random() * rubbishTypes.length)];
+  const data = rubbishTypes[(rubbishTypeCursor++) % rubbishTypes.length];
   const img = await createCleanImageElement(data.file, "rubbishItem");
 
-  const rx = window.innerWidth * (.12 + Math.random()*.75);
-  const ry = window.innerHeight * (.42 + Math.random()*.32);
+  if(currentLevel!==2||levelTwoComplete||rubbishItems.length>=7)return;
+  const narrow=innerWidth<=900,sz=narrow?Math.min(52,innerHeight*.095):Math.min(115,innerHeight*.13);
+  img.style.width=sz+"px";img.style.height=sz+"px";
+  const slots=Array.from({length:8},(_,i)=>({x:innerWidth*(.16+(i%4)*.225)-sz/2,y:innerHeight*(i<4?(narrow?.46:.405):(narrow?.585:.565))-sz/2}));
+  const free=slots.filter(s=>!rubbishItems.some(r=>Math.abs(r.x-s.x)<sz+4&&Math.abs(r.y-s.y)<sz+4));
+  if(!free.length)return;
+  const {x:rx,y:ry}=free[Math.floor(Math.random()*free.length)];
 
   img.style.left = rx + "px";
   img.style.top = ry + "px";
@@ -1859,8 +1937,16 @@ async function createRecycleStations(){
   recycleStations = [];
 
   for(const data of recycleStationsData){
-    const img = await createCleanImageElement(data.file, "recycleStation");
-    const sx=window.innerWidth*(.06+recycleStations.length*.31), sy=window.innerHeight*.65;
+    const img = document.createElement("div");
+    img.className="recycleStation naturalPassage";
+    img.dataset.type=data.type;
+    img.setAttribute("role","img");
+    img.setAttribute("aria-label",data.label+" — "+data.match);
+    const art=document.createElement("img");art.src=data.file;art.alt="";
+    const label=document.createElement("span");label.textContent=data.label;
+    const match=document.createElement("small");match.textContent=data.match;
+    img.append(art,label,match);
+    const sx=window.innerWidth*(.035+recycleStations.length*.32), sy=window.innerHeight*(window.innerWidth<=900?.68:.62);
     img.style.left = sx + "px";
     img.style.top = sy + "px";
     game.appendChild(img);
@@ -1893,7 +1979,7 @@ function pickUpNearbyRubbish(){
   });
 
   if(!nearest || nearestDistance > 190){
-    message.innerText = "Move closer to rubbish, then press C to pick it up.";
+    message.innerText = "Move to the litter, then select Cleanse (C).";
     return;
   }
 
@@ -1905,7 +1991,7 @@ function pickUpNearbyRubbish(){
     nearest.el.remove();
   }
 
-  message.innerText = "You picked up " + nearest.label + ". Take it to the right shrine.";
+  message.innerText = "You gathered " + nearest.label + ". Find its matching woodland passage.";
   updateMagicWeakness();
   updateRubbishUI();
 }
@@ -1925,7 +2011,7 @@ function tryRecycleHeldRubbish(){
   });
 
   if(!nearest || nearestDistance > 390){
-    message.innerText = "Carry it to the correct recycling shrine, then press C.";
+    message.innerText = "Carry it to the matching magical passage, then select Cleanse.";
     return;
   }
 
@@ -1942,11 +2028,12 @@ function tryRecycleHeldRubbish(){
     updateRubbishUI();
     updateGoalCounters();
 
-    message.innerText = "Correct! The " + nearest.label + " transforms the rubbish into clean magic ✨";
+    message.innerText = "The " + nearest.label + " opens. The pollution vanishes safely beyond the woodland ✨";
 
-    sparkleAt(nearest.x + 75, nearest.y + 60);
-    sparkleAt(nearest.x + 45, nearest.y + 90);
-    sparkleAt(nearest.x + 105, nearest.y + 90);
+    const px=nearest.x+nearest.el.offsetWidth/2,py=nearest.y+nearest.el.offsetHeight*.42;
+    sparkleAt(px,py);sparkleAt(px-20,py+12);sparkleAt(px+18,py+16);
+    releaseWoodlandWonder(px,py);
+    setTimeout(()=>nearest.el.classList.remove("correctGlow"),1300);
 
     playSoftBloomSound();
 
@@ -1957,7 +2044,7 @@ function tryRecycleHeldRubbish(){
   }else{
     score = Math.max(0, score - 5);
     scoreBox.innerText = score;
-    message.innerText = "Wrong shrine. Try matching the rubbish to its correct place.";
+    message.innerText = "The passage is quiet. Match the litter to the words beneath each natural passage.";
     playSoftMagicSound();
   }
 }
@@ -2013,6 +2100,7 @@ function clearRubbishObjects(){
 
 function startLevelTwo(){
   if(levelTwoStarted) return;
+  pendingSeed=null;selectedPlantSpot=null;renderPendingSeed();
 
   currentLevel = 2;
   levelTwoStarted = true;
@@ -2035,7 +2123,7 @@ function startLevelTwo(){
   y = window.innerHeight * 0.62;
   update();
 
-  message.innerText = "Level 2 begins — recycle the rubbish. No more planting in this level.";
+  message.innerText = "Human litter is making the forest sick. Gather it and open the matching magical passages to send it away.";
 
   let mist = document.getElementById("level2Mist");
   if(!mist){
@@ -2101,7 +2189,7 @@ function checkLevelTwoComplete(){
 
     if(currentLevelLabel) currentLevelLabel.innerText = "2 Complete";
 
-    message.innerText = "Level 2 complete — life, nests, and balance have returned!";
+    message.innerText = "The woodland is breathing again. Watch the forest come alive!";
 
     for(let i=0;i<40;i++){
       setTimeout(sparkle, i*45);
@@ -2121,9 +2209,6 @@ function checkLevelTwoComplete(){
         overlay.style.display = "flex";gardenCelebration();
       }, 1000);
     }
-  }else if(currentLevel === 2){
-    const leftRecycle = Math.max(0, goals.recycle - levelTwoRecycled);
-    message.innerText = "Level 2 goal — Recycle: " + leftRecycle + " more.";
   }
 }
 
@@ -2163,6 +2248,15 @@ function sparkle(){
   setTimeout(()=>s.remove(),1000);
 }
 
+function releaseWoodlandWonder(px,py){
+  // Butterflies appear as the woodland heals; they never cover the interactive objects.
+  for(let i=0;i<3;i++){
+    const b=document.createElement("span");b.className="woodlandWonder"+(i===1?" violet":"");
+    b.style.cssText="left:"+px+"px;top:"+py+"px;--dx:"+((i-1)*95+22)+"px;--rise:"+(-100-i*36)+"px;animation-delay:"+i*.16+"s";
+    b.innerHTML='<svg aria-hidden="true" viewBox="0 0 46 34"><g class="wonderWings"><path d="M22 18C4-8-7 11 10 23c-5 13 7 14 12-1M24 18C42-8 53 11 36 23c5 13-7 14-12-1" fill="currentColor" stroke="#ffecc4" stroke-width=".8"/><path d="M8 9l13 10M38 9L24 19M11 26l11-7M35 26L24 19" stroke="#f9edcb" stroke-width=".7" fill="none"/></g><path d="M23 11v15" stroke="#704731" stroke-width="2" stroke-linecap="round"/></svg>';
+    game.append(b);setTimeout(()=>b.remove(),4400);
+  }
+}
 function sparkleAt(px,py){
   const s = document.createElement("div");
   s.className = "sparkle";
@@ -2202,7 +2296,11 @@ function magicSurround(){
 
 async function sing(preferredSpot=null){
   if(singing) return;
-
+  if(currentLevel===1&&(!pendingSeed||!pendingSeed.watered)){
+    message.innerText="Your song is powerful. Plant a bulb, spores or acorn and water it first.";
+    return;
+  }
+  if(currentLevel===1&&pendingSeed)selectSoil(pendingSeed.spot);
   singing = true;
   fairy.classList.add("singing");
 
@@ -2217,7 +2315,7 @@ async function sing(preferredSpot=null){
   scoreBox.innerText = score;
 
   if(magicWeak){
-    message.innerText = "Your magic is weak. Recycle rubbish to restore your strength.";
+    message.innerText = "Pollution has weakened your magic. Cleanse the forest to restore your strength.";
   }
 
   for(let i=0;i<3;i++){
@@ -2230,9 +2328,12 @@ async function sing(preferredSpot=null){
 
   setTimeout(()=>{
     if(currentLevel === 2){
-      message.innerText = "Level 2 is recycling only. Press C near rubbish, then C again at the matching shrine.";
+      message.innerText = "Gather litter with Cleanse (C), then take it to its matching natural passage.";
     }else{
-      growPlant(preferredSpot);
+      if(pendingSeed?.watered){
+        const planting=pendingSeed;pendingSeed=null;selectedPlantSpot=null;renderPendingSeed();
+        growPlant(planting.spot,planting.type);updateGardenAction();
+      }
     }
     playSoftMagicSound();
   },350);
@@ -2283,10 +2384,9 @@ document.addEventListener("keydown",e=>{
   }
 
 
-  if(e.key.toLowerCase() === "c" && currentLevel===2){
+  if(e.key.toLowerCase() === "c"){
     e.preventDefault();
-    pickUpNearbyRubbish();
-    checkLevelTwoComplete();
+    if(currentLevel===2)pickUpNearbyRubbish();else plantWaterAction();
   }
 
   if(e.key.toLowerCase() === "s"){
@@ -2376,6 +2476,7 @@ function getGameSaveData(){
     nestCount,
     magicWeak,
     plantingSpots,
+    pendingSeed:pendingSeed?{spot:pendingSeed.spot,type:pendingSeed.type,watered:pendingSeed.watered}:null,
     plantedGrowth: plantedGrowth.map(g=>({
       spot:g.spot,
       type:g.type,
@@ -2400,6 +2501,7 @@ function saveGame(){
 }
 
 function clearDynamicObjectsForLoad(){
+  pendingSeed=null;selectedPlantSpot=null;renderPendingSeed();
   plantedGrowth.forEach(g=>{
     if(g.timer) clearInterval(g.timer);
     if(g.img && g.img.parentNode) g.img.remove();
@@ -2412,7 +2514,7 @@ function clearDynamicObjectsForLoad(){
   });
   eggs = [];
 
-  document.querySelectorAll(".nestSprite,.eggSprite,.rubbishItem,.recycleStation").forEach(el=>el.remove());
+  document.querySelectorAll(".nestSprite,.eggSprite,.rubbishItem,.recycleStation,.level2Mist,.woodlandWonder").forEach(el=>el.remove());
 
   rubbishItems = [];
   recycleStations = [];
@@ -2446,13 +2548,14 @@ async function loadGame(){
   nestCount = data.nestCount || 0;
   magicWeak = !!data.magicWeak;
   const vw=data.viewport?.width||innerWidth,vh=data.viewport?.height||innerHeight;const scale=(p)=>({x:p.x*innerWidth/vw,y:p.y*innerHeight/vh});
-  if(vw!==innerWidth||vh!==innerHeight){x*=innerWidth/vw;y*=innerHeight/vh;data.plantingSpots=data.plantingSpots?.map(scale);data.plantedGrowth?.forEach(g=>g.spot=scale(g.spot));data.rubbishItems?.forEach(g=>Object.assign(g,scale(g)))}
+  if(vw!==innerWidth||vh!==innerHeight){x*=innerWidth/vw;y*=innerHeight/vh;data.plantingSpots=data.plantingSpots?.map(scale);data.plantedGrowth?.forEach(g=>g.spot=scale(g.spot));if(data.pendingSeed?.spot)data.pendingSeed.spot=scale(data.pendingSeed.spot);data.rubbishItems?.forEach(g=>Object.assign(g,scale(g)))}
   plantingSpots = data.plantingSpots?.length>=12 ? data.plantingSpots : defaultPlantingSpots.slice();
+  pendingSeed=currentLevel===1&&data.pendingSeed?.spot?data.pendingSeed:null;selectedPlantSpot=pendingSeed?.spot||null;renderPendingSeed();updateGardenAction();
 
   if(currentLevel === 2 || levelOneComplete){
     game.style.backgroundImage = 'url("level1-forest-full.png")';
   }else{
-    game.style.backgroundImage = 'url("level1-whispering-meadow.png")';
+    game.style.backgroundImage = 'url("natural-planting-grove.webp")';
   }
 
   if(magicWeak){
@@ -2479,11 +2582,14 @@ async function loadGame(){
       if(growth.type === "tree" && growth.stage>=2){
         const matureBefore=plantedGrowth.filter(g=>g.type==="tree"&&g.stage>=2).length;
         if(matureBefore<=nestCount){growth.nestCreated=true;const nest=document.createElement("img");nest.src="fae-nest.png";nest.className="nestSprite";nest.style.left=(growth.spot.x-60)+"px";nest.style.top=(growth.spot.y-52)+"px";game.append(nest)}else maybeCreateNest(growth);
+        if(growth.stage<getStagesForType(growth.type).length-1)startGrowthTimer(growth);
       }else startGrowthTimer(growth);
     }
   }
 
   for(const item of (data.rubbishItems || [])){
+    const itemData=rubbishTypes.find(r=>r.type===item.type);
+    if(itemData){item.file=itemData.file;item.label=itemData.label;}
     const img = await createCleanImageElement(item.file, "rubbishItem");
     img.style.left = item.x + "px";
     img.style.top = item.y + "px";
@@ -2493,6 +2599,8 @@ async function loadGame(){
 
   if(currentLevel === 2 && !levelTwoComplete){
     createRecycleStations();
+    if(!document.getElementById("level2Mist")){const mist=document.createElement("div");mist.className="level2Mist";mist.id="level2Mist";game.append(mist);}
+    updateMagicWeakness();
     if(rubbishSpawnTimer) clearInterval(rubbishSpawnTimer);
     rubbishSpawnTimer = setInterval(spawnRubbish, 7500);
   }
@@ -2564,6 +2672,8 @@ function stopLevelTimers(){
 }
 
 function clearPlantsNestsAndRubbish(){
+  pendingSeed=null;selectedPlantSpot=null;renderPendingSeed();
+  game.classList.remove("woodland-sick","woodland-restoring");
   stopLevelTimers();
 
   plantedGrowth.forEach(g=>{
@@ -2578,7 +2688,7 @@ function clearPlantsNestsAndRubbish(){
   });
   eggs = [];
 
-  document.querySelectorAll(".nestSprite,.eggSprite,.rubbishItem,.recycleStation,.level2Mist").forEach(el=>el.remove());
+  document.querySelectorAll(".nestSprite,.eggSprite,.rubbishItem,.recycleStation,.level2Mist,.woodlandWonder").forEach(el=>el.remove());
   rubbishItems = [];
   recycleStations = [];
   heldRubbish = null;
@@ -2598,7 +2708,7 @@ function goToLevelOne(){
   magicWeak = false;
   fairy.classList.remove("weakMagic");
 
-  game.style.backgroundImage = 'url("level1-whispering-meadow.png")';
+  game.style.backgroundImage = 'url("natural-planting-grove.webp")';
   x = window.innerWidth * 0.45;
   y = window.innerHeight * 0.55;
 
@@ -2610,7 +2720,7 @@ function goToLevelOne(){
   update();
   updateGoalCounters();
   updateRubbishUI();
-  message.innerText = "Level 1 — grow life and help the fae birds make nests.";
+  message.innerText = "Level 1 — choose a soil patch. Plant, water, then sing to grow life and help the birds.";
 }
 
 function goToLevelTwo(){
@@ -2646,7 +2756,7 @@ function showHomeScreen(){
   magicWeak = false;
   fairy.classList.remove("weakMagic");
 
-  game.style.backgroundImage = 'url("level1-whispering-meadow.png")';
+  game.style.backgroundImage = 'url("natural-planting-grove.webp")';
   x = window.innerWidth * 0.45;
   y = window.innerHeight * 0.55;
 
@@ -2715,11 +2825,12 @@ let toastTimer;
 function gardenToast(msg){const t=document.getElementById("magicToast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),1800)}
 function gardenCelebration(){for(let i=0;i<45;i++){const p=document.createElement("span");p.className="celebratePetal";p.textContent=["✦","❀","✧","✿"][i%4];p.style.left=Math.random()*100+"%";p.style.top="-35px";p.style.color=["#ffe6a8","#eac1ff","#9fe7dc","#ffc9d4"][i%4];p.style.setProperty("--drift",Math.random()*180-90+"px");p.style.animationDelay=Math.random()*1.3+"s";game.appendChild(p);setTimeout(()=>p.remove(),4000)}}
 const cleanBtn=document.getElementById("cleanBtn");
-cleanBtn.onclick=()=>{pickUpNearbyRubbish();checkLevelTwoComplete()};
-game.addEventListener("click",e=>{if(startScreen.style.display!=="none"||ledgeEditMode||e.target.closest("button,#ui,#levelHint,#message,#navButtons,#levelCompleteOverlay,#levelTwoCompleteOverlay,#oracleModal"))return;const p=e.target.closest(".plantSpot"), station=e.target.closest(".recycleStation"), rubbish=e.target.closest(".rubbishItem");const target=p?plantingSpots[Number(p.dataset.index)]:station?{x:station.offsetLeft+station.offsetWidth/2,y:station.offsetTop+station.offsetHeight/2}:rubbish?{x:rubbish.offsetLeft,y:rubbish.offsetTop}:{x:e.clientX,y:e.clientY};x=target.x-fairy.offsetWidth*.5;y=target.y-fairy.offsetHeight*(currentLevel===2?.55:.75);update();if(p&&currentLevel===1)sing(target)});
+cleanBtn.onclick=()=>{if(currentLevel===2)pickUpNearbyRubbish();else plantWaterAction()};
+game.addEventListener("click",e=>{if(startScreen.style.display!=="none"||ledgeEditMode||e.target.closest("button,#ui,#levelHint,#message,#navButtons,#levelCompleteOverlay,#levelTwoCompleteOverlay,#oracleModal"))return;const p=e.target.closest(".plantSpot"), station=e.target.closest(".recycleStation"), rubbish=e.target.closest(".rubbishItem");const target=p?plantingSpots[Number(p.dataset.index)]:station?{x:station.offsetLeft+station.offsetWidth/2,y:station.offsetTop+station.offsetHeight/2}:rubbish?{x:rubbish.offsetLeft,y:rubbish.offsetTop}:{x:e.clientX,y:e.clientY};x=target.x-fairy.offsetWidth*.5;y=target.y-fairy.offsetHeight*(currentLevel===2?.55:.75);update();if(p&&currentLevel===1)selectSoil(target)});
 const resume=document.getElementById("resumeGarden");resume.hidden=!localStorage.getItem("fairyGardenSave");resume.onclick=()=>{let character=localStorage.getItem("fairyGardenCharacter")||"fairy";try{character=JSON.parse(localStorage.getItem("fairyGardenSave")).currentCharacter||character}catch(e){}startGame(character);loadGame()};
 for(let i=0;i<18;i++){const f=document.createElement("div");f.className="firefly";f.style.left=Math.random()*100+"%";f.style.top="100%";f.style.animationDuration=8+Math.random()*9+"s";f.style.animationDelay=-Math.random()*15+"s";game.appendChild(f)}
-setInterval(()=>{cleanBtn.hidden=currentLevel!==2;const progress=currentLevel===1?(Math.min(plantedGrowth.length,12)+Math.min(nestCount,5))/17:Math.min(levelTwoRecycled,9)/9;document.getElementById("progressFill").style.width=progress*100+"%";document.getElementById("gardenRank").textContent=progress>=1?"✦ Forest protector":progress>=.65?"✦ Woodland guardian":progress>=.3?"✦ Blossom keeper":"✦ Apprentice guardian";if(currentLevel===1&&!ledgeEditMode)document.querySelectorAll(".plantSpot").forEach(p=>p.classList.toggle("hidden",!!findPlantedAtSpot(plantingSpots[Number(p.dataset.index)])));},500);
+setInterval(()=>{if(startScreen.style.display==="none"&&((currentLevel===1&&plantedGrowth.length>=3)||(currentLevel===2&&levelTwoRecycled>=2))&&!magicWeak){releaseWoodlandWonder(innerWidth*(.22+Math.random()*.56),innerHeight*(.52+Math.random()*.25));}},11000);
+setInterval(()=>{updateGardenAction();const progress=currentLevel===1?(Math.min(plantedGrowth.length,12)+Math.min(nestCount,5))/17:Math.min(levelTwoRecycled,9)/9;document.getElementById("progressFill").style.width=progress*100+"%";document.getElementById("gardenRank").textContent=progress>=1?"✦ Forest protector":progress>=.65?"✦ Woodland guardian":progress>=.3?"✦ Blossom keeper":"✦ Apprentice guardian";if(currentLevel===1&&!ledgeEditMode)document.querySelectorAll(".plantSpot").forEach(p=>p.classList.toggle("hidden",!!findPlantedAtSpot(plantingSpots[Number(p.dataset.index)])));},500);
 const oracleCards=[
 {title:"Moonlight Trail",file:"moonlight trail.jpg",message:"A quiet path is opening before you. Trust the gentle pull toward what feels true, even if the way ahead is not fully lit.",power:"Moonlight blessing · +25 magic points",level:1,goal:1,x:.83,y:.39},
 {title:"Forest Instinct",file:"forest insitinct.jpg",message:"Trust what your deeper nature already knows.",power:"Forest blessing · +35 magic points",level:1,goal:4,x:.43,y:.35},
@@ -2737,7 +2848,7 @@ document.getElementById("oracleClose").onclick=closeOracle;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!oracleModal.hidden)closeOracle()});
 function updateOracleBook(){oracleBook.textContent="🦊 Oracle cards · "+new Set(collectedOracle).size+"/6"}
 function showOracleCard(i,fresh=false){const c=oracleCards[i];oracleHeading.textContent=fresh?"✨ A woodland treasure discovered!":c.title;oracleContent.replaceChildren();const img=document.createElement("img");img.id="oracleArt";img.src=c.file;img.alt=c.title+" oracle card";const h=document.createElement("h3");h.textContent=c.title;const p=document.createElement("p");p.textContent=c.message;const reward=document.createElement("p");reward.textContent=fresh?c.power:"Collected · "+c.power;oracleContent.append(img,h,p,reward);if(collectedOracle.length===6){const all=document.createElement("p");all.textContent="🏆 Oracle Master — all six woodland treasures found!";oracleContent.append(all)}const b=document.createElement("button");b.textContent="View my collection";b.onclick=showOracleBook;oracleContent.append(b);openOracle()}
-function showOracleBook(){oracleHeading.textContent="Your woodland oracle collection";oracleContent.replaceChildren();const p=document.createElement("p");p.textContent="Restore the forest to reveal hidden cards. Level 1 hides three; recycling in Level 2 reveals three more.";const grid=document.createElement("div");grid.id="oracleGrid";oracleCards.forEach((c,i)=>{const b=document.createElement("button"),found=collectedOracle.includes(i);const img=document.createElement("img");img.src=found?c.file:"card back.jpg";img.alt=found?c.title:"Undiscovered oracle card";b.append(img,document.createTextNode(found?c.title:"🔒 Level "+c.level+" · "+c.goal+(c.level===1?" plants":" recycled")));if(found)b.onclick=()=>showOracleCard(i);else{b.disabled=true;b.className="locked"}grid.append(b)});oracleContent.append(p,grid);openOracle()}
+function showOracleBook(){oracleHeading.textContent="Your woodland oracle collection";oracleContent.replaceChildren();const p=document.createElement("p");p.textContent="Restore the forest to reveal hidden cards. Level 1 hides three; healing the woodland in Level 2 reveals three more.";const grid=document.createElement("div");grid.id="oracleGrid";oracleCards.forEach((c,i)=>{const b=document.createElement("button"),found=collectedOracle.includes(i);const img=document.createElement("img");img.src=found?c.file:"card back.jpg";img.alt=found?c.title:"Undiscovered oracle card";b.append(img,document.createTextNode(found?c.title:"🔒 Level "+c.level+" · "+c.goal+(c.level===1?" plants":" cleansed")));if(found)b.onclick=()=>showOracleCard(i);else{b.disabled=true;b.className="locked"}grid.append(b)});oracleContent.append(p,grid);openOracle()}
 oracleBook.onclick=showOracleBook;
 function collectOracle(i){if(collectedOracle.includes(i))return;collectedOracle.push(i);try{localStorage.setItem("fairyOracleCollection",JSON.stringify(collectedOracle))}catch(e){}score+=[25,35,50,25,35,50][i];scoreBox.innerText=score;updateOracleBook();document.querySelector('.oracleTreasure[data-card="'+i+'"]')?.remove();playSound(sounds.bloom);gardenCelebration();showOracleCard(i,true)}
 function renderOracleTreasures(){oracleCards.forEach((c,i)=>{const existing=document.querySelector('.oracleTreasure[data-card="'+i+'"]');const eligible=startScreen.style.display==="none"&&currentLevel===c.level&&!collectedOracle.includes(i)&&(c.level===1?plantedGrowth.length:levelTwoRecycled)>=c.goal;if(!eligible){existing?.remove();return}if(existing)return;const b=document.createElement("button");b.className="oracleTreasure";b.dataset.card=i;b.style.left=(c.x*100)+"%";b.style.top=(c.y*100)+"%";b.title="Discover a hidden Fox Wisdom card";b.setAttribute("aria-label",b.title);b.onclick=()=>collectOracle(i);game.append(b);gardenToast("✨ A hidden oracle card is glowing somewhere in the forest!")})}
