@@ -1,0 +1,79 @@
+/* Fourth chapter · retain the dimensions and gentle magic of the existing adventure. */
+.reuse #land1{background-image:url('reuse-art/sick-creek.webp')}
+.reuse #world{bottom:186px}
+.reuse #story{min-height:145px}
+.reuse #near img{max-width:23vw;opacity:.85}
+.reuse .journey{font-size:clamp(13px,2.6vw,21px)}
+.reuse .creature.platypus{width:min(53vw,290px);transform:translate(-50%,-65%);filter:drop-shadow(0 0 11px #9dd8d861);z-index:8;transition:left 1.6s ease-in-out,top 1.6s ease-in-out}
+.reuse .creature.platypus img{animation:platypusLife 3.1s ease-in-out infinite alternate}
+.reuse .creature.possum{width:min(43vw,230px);transform:translate(-50%,-80%);z-index:8;filter:drop-shadow(0 4px 7px #0d2c258d)}
+.reuse .creature.possum img{animation:possumLife 2.8s ease-in-out infinite alternate}
+.reuse .creature.bee{width:min(28vw,160px);transform:translate(-50%,-50%);z-index:12;filter:drop-shadow(0 0 10px #c7f6dcaa);transition:left 2.1s ease-in-out,top 2.1s ease-in-out}
+.reuse .creature.bee img{animation:beeLife .26s ease-in-out infinite alternate}
+.reuse .creature.wombat{width:min(44vw,250px);transform:translate(-50%,-75%);z-index:8;filter:drop-shadow(0 5px 7px #1732229e)}
+.reuse .creature.wombat img{animation:alive 3.4s ease-in-out infinite alternate}
+@keyframes platypusLife{from{transform:translateY(-2px) rotate(-1deg)}to{transform:translateY(4px) rotate(1.5deg)}}
+@keyframes possumLife{from{transform:scale(1,.987) rotate(-1deg)}to{transform:scale(.99,1.018) rotate(1deg)}}
+@keyframes beeLife{from{transform:scaleX(.86) translateY(-2px)}to{transform:scaleX(1) translateY(2px)}}
+.reuse .target.cleanup{width:clamp(53px,12vw,94px);height:clamp(53px,12vw,94px);border:1px dashed #f4dfa64f;background:radial-gradient(ellipse,#e8d09724,transparent 74%);box-shadow:none;border-radius:45%;padding:4px;animation:targetPulse 2.4s ease-in-out infinite alternate}
+.reuse .target.cleanup img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 4px #172b2acc)}
+.reuse .target.cleanup.line{border-color:#e5e8cfb9}
+#removeVeil{position:absolute;inset:0;background:#24392042;pointer-events:none;z-index:1;opacity:0;transition:opacity 1.5s}
+.reuse[data-stage="0"] #removeVeil{opacity:var(--sick,.6)}
+.scrapFlight{position:absolute;z-index:16;width:clamp(45px,10vw,85px);transform:translate(-50%,-50%);pointer-events:none;animation:carryAway 1s ease-in both;filter:drop-shadow(0 0 15px #ffe7a3)}
+@keyframes carryAway{0%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(calc(-50% + 35px),calc(-50% - 85px)) scale(.15) rotate(13deg)}}
+#craftBoard,#repairBoard{position:absolute;z-index:17;top:10%;left:50%;transform:translateX(-50%);width:min(88vw,700px);max-height:87%;height:auto;padding:12px;display:grid;gap:12px;align-content:center}
+#craftBoard{grid-template-rows:auto auto;background:linear-gradient(145deg,#19332bdf,#101f18df);border:1px solid #d3ae76b5;border-radius:18px;box-shadow:0 5px 29px #0d1a13aa,inset 0 0 0 3px #f2d3a019}
+.workScene{height:clamp(130px,27vh,245px);position:relative;display:flex;align-items:center;justify-content:center;gap:9px;overflow:hidden}
+.workScene img{display:block;width:min(40%,230px);height:96%;object-fit:contain;filter:drop-shadow(0 4px 9px #030e0b) drop-shadow(0 0 14px #f4db9470)}
+.workScene .craftArrow{font-size:clamp(20px,6vw,45px);color:#f8d992;text-shadow:0 0 12px #f7cd76}
+.workScene .workLabel{position:absolute;bottom:0;text-align:center;font-weight:bold;color:#ffe9b6;text-shadow:0 2px 4px #0d2117;font-size:clamp(13px,3vw,19px);background:#10281fc9;padding:3px 9px;border-radius:9px}
+.workScene .result{animation:craftBloom .9s cubic-bezier(.2,.65,.28,1) both}
+@keyframes craftBloom{from{opacity:0;transform:scale(.25) rotate(-8deg);filter:drop-shadow(0 0 30px #fff2b8)}to{opacity:1;transform:scale(1) rotate(0);filter:drop-shadow(0 4px 9px #030e0b) drop-shadow(0 0 14px #f4db9470)}}
+.craftOptions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.craftChoice{display:flex;flex-direction:column;align-items:center;align-self:stretch;justify-content:space-between;gap:5px;border:1px solid #d5ba8290;border-radius:13px;padding:7px;background:linear-gradient(#426045bb,#172c26e8);color:#fff1d0;font-size:clamp(12px,2vw,16px);text-align:center;min-height:92px;cursor:pointer}
+.craftChoice img{width:100%;height:clamp(56px,10vh,103px);object-fit:contain;filter:drop-shadow(0 3px 5px #16291b)}
+.craftChoice span{line-height:1.13}
+.craftChoice.correct{border-color:#f9ecbd;box-shadow:0 0 22px #ffdf96;background:linear-gradient(#5a754a,#273c2c)}
+.reuseSummary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.reuseSummary article{border:1px solid #b89e73a0;border-radius:12px;text-align:center;padding:5px;background:#223c2e99;font-size:13px;color:#ffe9bc}
+.reuseSummary article img{width:100%;height:clamp(65px,12vh,125px);object-fit:contain}
+.reuse .target.habitat{display:grid;place-items:center;width:clamp(47px,11vw,70px);height:clamp(47px,11vw,70px);border:1px dashed #fff1b1a0;border-radius:50%;color:#ffedb7;font-size:28px;background:radial-gradient(ellipse,#ecd68b66,transparent 83%);box-shadow:0 0 18px #ffdb7980}
+.habitatChoiceBox{width:min(88vw,550px);margin:auto;border:1px solid #d2c08e99;border-radius:15px;background:#1b382fe8;padding:12px;display:grid;gap:9px}
+.habitatChoiceBox p{margin:0;color:#ffe6ae;text-align:center;font-size:clamp(15px,3vw,20px);font-weight:bold}
+.habitatChoiceBox button{min-height:47px;border:1px solid #a9c28d;border-radius:10px;background:linear-gradient(#45634d,#203b2e);padding:9px;color:#f3f9e6;line-height:1.18;font-size:clamp(13px,2.9vw,17px)}
+.habitatSprite{position:absolute;width:clamp(65px,16vw,157px);height:auto;max-height:170px;object-fit:contain;transform:translate(-50%,-85%);animation:grow .85s ease both;transform-origin:50% 95%;filter:drop-shadow(0 5px 5px #24322088);pointer-events:none}
+#repairBoard{top:8%;height:87%;grid-template-rows:minmax(0,1fr) auto;max-width:680px;background:linear-gradient(145deg,#142c2468,#162d25a0);border:1px solid #bb9b6c8c;border-radius:18px}
+.repairScene{position:relative;min-height:120px;height:100%;display:grid;place-items:center;overflow:hidden}
+.repairScene img{width:min(85%,330px);height:100%;object-fit:contain;filter:drop-shadow(0 8px 10px #0c1c15a8)}
+.bagWrap{position:relative;width:min(92%,330px);aspect-ratio:1.28;display:grid;place-items:center}
+.bagWrap img{width:100%!important;height:100%!important;object-fit:contain!important}
+.repairSocket{position:absolute;top:29%;width:clamp(40px,9vw,62px);height:clamp(40px,9vw,62px);transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:9px;border:2px dashed #ffe6a1;background:#142b2db3;color:#ffe8ac;font-size:clamp(22px,5vw,35px);cursor:pointer;z-index:2;box-shadow:0 0 12px #ffd78b6b;touch-action:none}
+.repairSocket.filled{border:2px dashed #f7d5a2;background:#906e53;color:#ffe9a9;box-shadow:0 0 13px #ffc77b7a}
+.repairSocket.filled[data-shape="diamond"]{background:#446850}
+.repairSocket.filled[data-shape="heart"]{background:#a46a70}
+.patchTray{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;width:min(100%,420px);margin:auto}
+.patchPiece{display:grid;place-items:center;color:#fff2d0;border:2px dashed #f1cea5;border-radius:12px;font-size:clamp(24px,6vw,42px);height:clamp(54px,10vh,88px);background:#94724b;box-shadow:0 3px 8px #0f1f14;touch-action:none}
+.patchPiece[data-shape="diamond"]{background:#446850}
+.patchPiece[data-shape="heart"]{background:#a46a70}
+.patchPiece.selected{outline:3px solid #ffeeb7;box-shadow:0 0 20px #f6de9f}
+.patchPiece.used{opacity:.30;cursor:default}
+.patchPiece.dragging{opacity:.6}
+.reuse .target.stitch{width:clamp(42px,9vw,56px);height:clamp(42px,9vw,56px);background:radial-gradient(ellipse,#e4be703b,transparent 72%);border:1px dashed #ffe9af;color:#f8e1a3;font-size:26px}
+.reuse .target.stitch.done{color:#deface;box-shadow:none;border-style:solid;opacity:.72;pointer-events:none}
+.reuse[data-stage="1"] #player,.reuse[data-stage="3"] #player{opacity:0}
+.reuse[data-stage="2"] #player{opacity:.9}
+.reuse[data-stage="4"] .creature{pointer-events:auto;cursor:pointer}
+.reuse[data-stage="4"] .creature.platypus{width:min(43vw,240px)}
+.reuse[data-stage="4"] .creature.possum{width:min(32vw,175px)}
+.reuse[data-stage="4"] .creature.bee{width:min(23vw,130px)}
+.reuse[data-stage="4"] .creature.wombat{width:min(36vw,205px)}
+.reuse #journalGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.reuse #journalGrid article img{height:85px}
+@media(max-width:600px){
+.reuse #world{bottom:187px}.reuse #story{min-height:154px}.reuse #storyText{min-height:81px}.reuse #title{font-size:20px}.reuse #hint{font-size:13px}
+#craftBoard{top:9%;width:95vw;padding:8px;gap:7px}.workScene{height:clamp(105px,24vh,200px)}.craftOptions{gap:4px}.craftChoice{font-size:11px;padding:5px;min-height:87px}.craftChoice img{height:clamp(45px,9vh,78px)}
+#repairBoard{width:93vw;top:5%;height:89%;padding:6px}.repairScene img{width:min(88%,330px)}.reuse #journalGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.reuse #journalGrid article img{height:73px}
+.reuse .creature.possum{width:min(35vw,210px)}.reuse #near img{max-width:25vw}
+}
+@media(max-height:560px) and (orientation:landscape){.reuse #world{bottom:110px}.reuse #story{min-height:87px}.reuse #storyText{min-height:0}.reuse #title{font-size:18px}.reuse #hint{font-size:12px}#craftBoard{top:4%;width:70vw;grid-template-columns:1fr 2fr;grid-template-rows:1fr}.workScene{height:140px}.craftChoice img{height:45px}#repairBoard{top:0;height:100%;width:58vw;grid-template-columns:2fr 1fr;grid-template-rows:1fr}.patchTray{grid-template-columns:1fr;gap:3px}.patchPiece{height:43px}}
