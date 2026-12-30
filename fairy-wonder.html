@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102c2b">
+<title>The Waking Woods · Dolphintouch</title>
+<link rel="stylesheet" href="fairy-wonder.css?v=1">
+<script src="visitor-count.js" defer></script>
+<script src="fairy-wonder.js?v=1" defer></script>
+</head>
+<body>
+<main id="game" data-stage="0">
+ <div id="scene" aria-hidden="true"><div class="landscape" id="land1"></div><div class="landscape" id="land2"></div><div id="light"></div><div id="vignette"></div></div>
+ <div id="doorway" aria-hidden="true"><span></span><span></span><i></i></div>
+ <header>
+  <a class="brand" href="collection.html#adventures" aria-label="Return to all adventures">❧ Dolphintouch</a>
+  <div class="journey"><strong>The Waking Woods</strong><div id="stars" aria-label="Adventure progress"></div></div>
+  <button id="menuBtn" class="round" aria-label="Adventure menu" aria-expanded="false">☰</button>
+ </header>
+ <div id="menu" hidden>
+  <h2>Woodland paths</h2>
+  <button id="sound" aria-pressed="false">♪ Forest sound: Off</button>
+  <button id="chooseGuardian">Change guardian</button>
+  <a href="fairy-garden.html">🌱 Original Fairy Garden &amp; saved garden</a>
+  <a href="fairy-realms.html">✨ Four Enchanted Realms</a>
+  <a href="collection.html#adventures">All adventures</a>
+  <button id="restart">Begin this story again</button>
+ </div>
+ <div id="world" aria-label="The living woodland, tap to wander" tabindex="0">
+  <div class="creature fox" id="fox" hidden><div class="aura"></div><img src="wonder-art/fox.webp" alt=""></div>
+  <div class="creature moth" id="moth" hidden><div class="aura"></div><img src="wonder-art/moth.webp" alt=""></div>
+  <button class="creature tree" id="tree" hidden aria-label="Listen to the ancient tree"><div class="aura"></div><img src="wonder-art/tree.webp" alt=""></button>
+  <div class="creature water" id="water" hidden><div class="aura"></div><img src="wonder-art/water.webp" alt=""></div>
+  <div id="rootGarden" aria-hidden="true"></div>
+  <div id="player" aria-hidden="true"><i></i><img id="playerArt" src="wonder-art/fairy-idle.webp" alt=""></div>
+  <svg id="river" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="riverGlow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><polyline id="flow" points="" /></svg>
+  <div id="targets"></div><canvas id="fx" aria-hidden="true"></canvas>
+ </div>
+ <div id="near" aria-hidden="true"><img src="natural-foreground-left.webp" alt=""><img src="natural-foreground-right.webp" alt=""></div>
+ <div id="chapter" aria-hidden="true"></div>
+ <section id="story" aria-live="polite" aria-atomic="true">
+  <div id="storyText"><p id="eyebrow">The secret path</p><h1 id="title">The fox knows a secret</h1><p id="hint">Follow its enchanted pawprints into the woods.</p></div>
+  <div id="actions"><button id="action" hidden>Continue</button><button id="smallHint">❔ Hint</button></div>
+ </section>
+ <div id="toast" role="status" aria-live="polite"></div>
+ <div id="choose" class="dialog" role="dialog" aria-modal="true" aria-labelledby="chooseTitle" hidden>
+  <div class="dialogBox"><h2 id="chooseTitle">Choose your woodland guardian</h2><p>Both guardians can discover every secret.</p><div class="guardianChoices"><button data-guardian="fairy"><img src="wonder-art/fairy-idle.webp" alt="">Fairy</button><button data-guardian="elf"><img src="wonder-art/elf-idle.webp" alt="">Elf</button></div><button id="closeChoose">Return to the woods</button></div>
+ </div>
+</main>
+</body>
+</html>
