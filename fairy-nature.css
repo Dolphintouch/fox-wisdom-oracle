@@ -14,3 +14,29 @@
 .paintTools button{min-height:44px;font-size:.82rem;padding:5px 8px;background:#f9eed4;color:#3e4e36;border-color:#ad9165}
 .paintTools button:hover{background:#fff5dc}
 @media(prefers-reduced-motion:reduce){.paintArt .drawingTool{display:none!important}}
+
+/* Habitat-specific wildlife placement. */
+#guardian{z-index:1;pointer-events:none}
+.fieldFind{min-width:44px;filter:none}
+.fieldFind .creatureVisual{display:block;position:relative;width:100%;pointer-events:none}
+.fieldFind .creatureVisual img{filter:drop-shadow(0 2px 2px #14271969)}
+.fieldFind.ground img{animation:breathe 7s ease-in-out infinite}
+.fieldFind.perch img,.fieldFind.shore img{animation:none}
+.fieldFind:not(.inspect) .glint{width:10px;height:10px;left:93%;top:22%;opacity:.7}
+.fieldFind.inspect .glint{width:22px;height:22px;border:1px solid #f2dfa1;box-shadow:0 0 5px #1c3a26,0 0 13px #f3df8499}
+.fieldFind.surface .creatureVisual,.fieldFind.whaleSurface .creatureVisual{overflow:hidden;isolation:isolate;clip-path:inset(0 0 24% 0 round 0 0 30% 30%)}
+.fieldFind.whaleSurface .creatureVisual img{animation:none;filter:drop-shadow(0 1px 1px #fff5c97a)}
+.fieldFind.surface .creatureVisual img{animation:none;filter:drop-shadow(0 1px 1px #182c2077)}
+.fieldFind.surface:after,.fieldFind.whaleSurface:after{pointer-events:none;content:"";position:absolute;left:3%;right:3%;top:65%;height:17%;border-radius:50%;border-top:2px solid #e0f3e9c7;border-bottom:1px solid #dbf7d4ac;background:radial-gradient(ellipse,#1d575b22,transparent);box-shadow:0 2px 2px #d6f7e855;transform:rotate(-4deg)}
+.fieldFind.whaleSurface:after{left:2%;right:1%;top:63%;height:12%;border-top-width:1px}
+.fieldFind.underwater{height:auto;aspect-ratio:1;border-radius:50%;border:2px solid #e3f1d9;box-shadow:0 1px 9px #072a37b8,0 0 0 2px #31686b90!important;background:linear-gradient(145deg,#81e9d02b,#053e6870),url("tide-star-art/reef.webp") 49% 85%/250% auto!important;isolation:isolate}
+.fieldFind.underwater .creatureVisual{display:grid;place-items:center;width:100%;height:100%;overflow:hidden;border-radius:50%;padding:10%}
+.fieldFind.underwater img{width:95%;max-height:95%;object-fit:contain;animation:underwaterDrift 6s ease-in-out infinite;filter:drop-shadow(1px 3px 3px #0b2b35ac) saturate(.89)}
+.fieldFind.underwater .creatureVisual:after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(145deg,#b8ece533,transparent 43%,#06476238);box-shadow:inset 0 0 12px #0c436cb3;pointer-events:none}
+.fieldFind.underwater .glint{left:84%;top:14%;opacity:.9}
+.fieldFind .waterLabel{position:absolute;left:50%;top:97%;transform:translateX(-50%);white-space:nowrap;padding:2px 5px;border-radius:5px;border:1px solid #cbe9d4;background:#163e438f;color:#fffbe9;font-size:clamp(9px,1.1vw,12px);line-height:1.1;text-shadow:0 1px 2px #0b2430;pointer-events:none}
+.fieldFind.underwater .number{top:-6px;right:-7px}
+@keyframes underwaterDrift{0%,100%{transform:translate(-1px,1px) rotate(-2deg)}50%{transform:translate(2px,-2px) rotate(2deg)}}
+/* Keep number tags beside, rather than over, small animal heads. */
+.fieldFind:not(.inspect):not(.underwater) .number{right:-22px;top:-13px}
+.fieldFind:not(.inspect):not(.underwater) .glint{left:105%;top:3%}

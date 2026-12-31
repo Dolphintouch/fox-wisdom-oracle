@@ -27,27 +27,28 @@ function sceneCounts(){
 function renderMap(){const map=$("map");map.replaceChildren();scenes.forEach((s,i)=>{const b=el("button");b.type="button";b.dataset.scene=i;b.setAttribute("aria-current",String(i===state.scene));b.append(img(s.art,""));const lab=el("span");lab.append(el("strong","",s.name));const set=list.filter(d=>d.scene===i);lab.append(el("small","",set.filter(found).length+" / "+set.length+" observed"));b.append(lab);b.onclick=()=>drawScene(i);map.append(b)})}
 function renderIndex(){const index=$("indexList");index.replaceChildren();for(const d of locationItems()){const b=el("button","",d.number+". "+d.name+(found(d)?"  ✓":""));b.type="button";b.onclick=()=>guideTo(d);index.append(b)}}
 function drawScene(i,first=false){
- state.scene=i;save();const s=scenes[i];
+ state.scene=i;save();const s=scenes[i];pan.dataset.habitat=s.id;
  $("placeName").textContent=s.name;$("placeNote").textContent=s.note;
  $("worldArt").style.backgroundImage='url("'+s.art+'")';
  $("fieldHint").textContent=s.hint+" Tap the detail to open an observation.";
  things.replaceChildren();$("ambient").replaceChildren();
  for(const d of locationItems()){
-  const b=el("button","fieldFind "+d.mode);b.type="button";b.id="find-"+d.id;b.dataset.find=d.id;b.style.left=d.x+"%";b.style.top=d.y+"%";b.style.width=d.size+"%";if(d.mode!=="inspect")b.append(img(d.art,""));
+  const b=el("button","fieldFind "+d.mode);b.type="button";b.id="find-"+d.id;b.dataset.find=d.id;b.style.left=d.x+"%";b.style.top=d.y+"%";b.style.width=d.size+"%";if(d.mode!=="inspect"){const visual=el("span","creatureVisual");visual.append(img(d.art,""));b.append(visual);if(d.mode==="underwater")b.append(el("span","waterLabel",d.windowLabel));}
   b.append(el("span","glint"),el("span","number",d.number));if(d.mode==="inspect")b.setAttribute("title","Look closer");
-  b.onclick=e=>{e.stopPropagation();if(Date.now()<suppressClick)return;guardian(d.x,d.y+14);openObservation(d)};things.append(b)
+  b.onclick=e=>{e.stopPropagation();if(Date.now()<suppressClick)return;guardian(guardianNear(d),88);openObservation(d)};things.append(b)
  }
  // fireflies and glints are atmosphere, never required collectible markers.
  for(let n=0;n<21;n++){const dot=el("i","spark");dot.style.left=((n*59+17+i*31)%100)+"%";dot.style.top=((n*31+8)%83)+"%";dot.style.setProperty("--dur",(4+n%7)+"s");dot.style.animationDelay=(-n*.47)+"s";$("ambient").append(dot)}
- guardian(first?35:18,88);vp.scrollLeft=0;pan.classList.toggle("showNumbers",state.numbers);$("numberToggle").checked=state.numbers;
+ guardian(i===3?75:i===1?15:i===0?48:first?35:57,88);vp.scrollLeft=0;pan.classList.toggle("showNumbers",state.numbers);$("numberToggle").checked=state.numbers;
  sceneCounts();updatePosition();
 }
+function guardianNear(d){return d.scene===3?75:d.scene===1?20:d.scene===0?52:Math.min(91,d.x+18)}
 function maxScroll(){return Math.max(0,vp.scrollWidth-vp.clientWidth)}
 function updatePosition(){const total=vp.scrollWidth||1,span=$("viewPosition");span.style.left=(vp.scrollLeft/total*100)+"%";span.style.width=(Math.min(1,vp.clientWidth/total)*100)+"%"}
 function walk(dir){const m=maxScroll();if(m>3){vp.scrollBy({left:vp.clientWidth*.68*dir,behavior:reduce?"instant":"smooth"});guardian(Math.max(6,Math.min(94,walkingX+dir*22)),88)}else guardian(Math.max(6,Math.min(94,walkingX+dir*23)),88);updatePosition()}
 function guideTo(d){if(state.scene!==d.scene)drawScene(d.scene);const b=$("find-"+d.id);if(!b)return;
  const center=pan.offsetWidth*d.x/100-vp.clientWidth*.5;
- vp.scrollTo({left:Math.max(0,Math.min(maxScroll(),center)),behavior:reduce?"instant":"smooth"});guardian(d.x,d.y+14);
+ vp.scrollTo({left:Math.max(0,Math.min(maxScroll(),center)),behavior:reduce?"instant":"smooth"});guardian(guardianNear(d),88);
  for(const x of things.querySelectorAll(".highlight"))x.classList.remove("highlight");b.classList.add("highlight");setTimeout(()=>b.classList.remove("highlight"),3300);
  $("fieldHint").textContent="Field clue "+d.number+": "+d.hint+". Touch the highlighted detail to observe it.";
  b.focus({preventScroll:true})
