@@ -1,0 +1,105 @@
+/* The final woodland chapters use the established guardian and layered game shell.
+   Interactive boards sit within the scene; the world adapts to the story's actual height. */
+.deepgame #scene #land1{background-image:url("tide-star-art/estuary.webp")}
+.deepgame[data-chapter="6"] #scene #land1{background-image:url("tide-star-art/wetland.webp")}
+.deepgame #world{top:67px;bottom:190px}
+.deepgame #story{min-height:145px;width:min(94%,1000px)}
+.deepgame #storyText{max-width:660px}
+.deepgame #actions{max-width:38%;gap:7px}
+.deepgame #actions a,.deepgame #journalShortcut{border:1px solid #a9cda0;border-radius:10px;padding:8px 11px;min-height:42px;background:linear-gradient(#34594b,#173a32);font-size:13px;color:#fff0c4;text-decoration:none;text-align:center}
+.deepgame #menu{max-height:calc(100dvh - 76px);overflow:auto}
+.deepgame #near{display:none}
+.deepgame .journey{white-space:normal;font-size:clamp(13px,2.4vw,21px)}
+.deepgame #puzzleStatus{max-width:92%;white-space:normal;text-align:center;line-height:1.2;top:5px}
+.deepgame #chapter{top:15%;font-size:clamp(20px,4vw,37px)}
+.deepgame #puzzleBoard{position:absolute;z-index:19;left:50%;top:46px;max-height:calc(100% - 52px);transform:translateX(-50%);width:min(94%,520px);display:grid;align-content:start;gap:7px;padding:12px;background:linear-gradient(145deg,rgba(13,49,45,.92),rgba(9,34,40,.96));border:1px solid #e7cd999c;border-radius:18px;box-shadow:0 10px 28px #031b24aa,inset 0 0 0 3px #efd3a11d;overflow:auto;touch-action:pan-y;overscroll-behavior:contain}
+.deepgame #puzzleBoard h2{font-size:clamp(15px,3.1vw,22px);margin:0;text-align:center;color:#ffeab6}
+.deepgame #puzzleBoard p{font-size:clamp(12px,2.5vw,15px);margin:0;line-height:1.25;text-align:center;color:#d6eeeb}
+.deepgame #puzzleBoard .boardLegend{display:flex;justify-content:center;flex-wrap:wrap;gap:5px 9px;font-size:12px;color:#f0e1b7}
+.deepgame #puzzleBoard .boardControls{display:flex;justify-content:center;flex-wrap:wrap;gap:6px}
+.deepgame #puzzleBoard button{min-width:44px;min-height:44px;border-radius:10px;background:linear-gradient(#234b46,#102f34);border:1px solid #b6c9b685;color:#f7eccd;touch-action:manipulation}
+.deepgame #puzzleBoard .boardControls button{padding:8px 13px;font-size:14px}
+.deepgame #puzzleBoard .boardControls button:disabled{opacity:.48}
+.deepgame #puzzleBoard .boardControls .gold{background:linear-gradient(#f1d8a0,#b68a4c);color:#18352f;font-weight:bold}
+.deepgame .tilegrid{display:grid;width:min(100%,320px);grid-template-columns:repeat(var(--n),minmax(44px,1fr));gap:5px;margin:auto}
+.deepgame .tilegrid button{aspect-ratio:1;min-height:44px;padding:2px;position:relative;display:grid;place-content:center;text-align:center;gap:0;font:700 clamp(20px,5vw,30px)/.98 Georgia;color:#d4eff9;box-shadow:inset 0 0 9px #061d28;transition:background .17s,border-color .2s}
+.deepgame .tilegrid button small{font:700 9px/1 Georgia;color:#fff2bf;display:block;margin-top:3px}
+.deepgame .tilegrid .stone{background:radial-gradient(ellipse at 35% 25%,#626e6a,#283b39 60%);border:1px solid #69897e;opacity:.68;box-shadow:none}
+.deepgame .tilegrid .source{border:2px solid #e2cc84;color:#ffdf7f}
+.deepgame .tilegrid .exit{color:#bdf6fa;border:2px solid #8fe5ed;background:linear-gradient(#356372,#163b4c)}
+.deepgame .tilegrid .flowing{background:radial-gradient(#bcebf2,#477c80 60%,#163b4c);color:#0c3544;box-shadow:0 0 13px #b6f0f4}
+.deepgame .tilegrid .chosen{background:radial-gradient(#d5dfb1,#357b65 65%,#18443e);border-color:#eff4bd;color:#fff5b0;box-shadow:0 0 9px #bff3bc}
+.deepgame .tilegrid .shelter{border:2px dashed #a5d7a6;color:#d4f5bf}
+.deepgame .tilegrid .lit{color:#ffebaa;background:radial-gradient(#fff6ac,#78a56b 46%,#215b52 85%);box-shadow:0 0 17px #ffed9dbb;border-color:#fff4b2}
+.deepgame .tilegrid .dim{color:#648a8f;background:radial-gradient(#28464c,#102b32 70%);}
+.deepgame .tilegrid .suggest{outline:3px dashed #fffad4;outline-offset:1px}
+.deepgame .tilegrid .weaveCell{background:radial-gradient(#314d45,#172f30);}
+.deepgame .tilegrid .weaveCell[data-owner="0"]{background:linear-gradient(#927b3c,#573f27);border-color:#f5d98e;color:#fff0a5}
+.deepgame .tilegrid .weaveCell[data-owner="1"]{background:linear-gradient(#2f7282,#1e394e);border-color:#87dce9;color:#b3f3fc}
+.deepgame .tilegrid .weaveCell[data-owner="2"]{background:linear-gradient(#49794b,#264b38);border-color:#b4e4a2;color:#d0f4be}
+.deepgame .tilegrid .weaveCell[data-owner="3"]{background:linear-gradient(#7c5988,#493650);border-color:#dbb1ef;color:#ecd3f3}
+.deepgame .tilegrid .weaveCell.endpoint{box-shadow:inset 0 0 0 2px #fff3b2}
+.deepgame .tilegrid .weaveCell.active{box-shadow:0 0 10px 2px #fff5bb}
+.deepgame .puzzleItem{display:grid;grid-template-columns:90px 1fr;align-items:center;gap:8px;background:#1641367a;border:1px solid #bcd2b553;border-radius:10px;padding:5px}
+.deepgame .puzzleItem img{height:83px;width:100%;object-fit:contain;filter:drop-shadow(0 2px 8px #071b22)}
+.deepgame .puzzleItem p{font-size:15px;text-align:left;font-weight:bold;color:#fff3cb;}
+.deepgame .choiceList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.deepgame .choiceList button{padding:8px 9px;text-align:center;font-size:clamp(12px,2.7vw,16px);line-height:1.15;min-height:50px}
+.deepgame .choiceList button:hover,.deepgame .choiceList button:focus-visible{background:linear-gradient(#426c5b,#17393e)}
+.deepgame .choiceList button.correct{background:linear-gradient(#77984d,#315e42);border-color:#e4f3ba}
+.deepgame .target.cleanup{width:clamp(48px,13vw,102px);height:clamp(48px,13vw,102px);border:1px dashed #fce5b850;background:radial-gradient(ellipse,#e9d78b22,transparent 75%);box-shadow:none;border-radius:42%;padding:3px;animation:none}
+.deepgame .target.cleanup img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 5px #112c32c9)}
+.deepgame .target.cleanup:focus-visible,.deepgame .target.cleanup:hover{border-color:#fff2b8;box-shadow:0 0 15px #dbeaba}
+.deepgame .target.cleanup.natural{border-color:#b1e3be4d}
+.deepgame .spiritLabel{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);font-size:13px;background:#16352ed9;padding:3px 8px;border-radius:9px}
+.deepgame .newSpirit{filter:drop-shadow(0 0 13px #c0fff34a);width:min(42vw,255px);transform:translate(-50%,-55%);z-index:9;transition:left 2.4s ease-in-out,top 2.4s ease-in-out}
+.deepgame .newSpirit img{animation:seaSwim 3.8s ease-in-out infinite alternate}
+.deepgame .newSpirit.whale{width:min(69vw,450px)}
+.deepgame .newSpirit.ray{width:min(52vw,310px)}
+.deepgame .newSpirit.seadragon{width:min(37vw,190px)}
+.deepgame .newSpirit.oystercatcher{width:min(40vw,210px)}
+.deepgame .newSpirit.glider img,.deepgame .newSpirit.butterfly img{animation:wingFlit .65s ease-in-out infinite alternate}
+.deepgame .newSpirit.butterfly{width:min(30vw,160px);transform:translate(-50%,-50%)}
+.deepgame .newSpirit.frog,.deepgame .newSpirit.echidna{width:min(42vw,240px)}
+.deepgame[data-stage="1"] #player,.deepgame[data-stage="2"] #player,.deepgame[data-stage="3"] #player{opacity:.52}
+.deepgame[data-stage="4"] .newSpirit{pointer-events:auto;cursor:pointer}
+.deepgame[data-stage="4"] .newSpirit.whale{width:min(54vw,315px)}
+.deepgame[data-stage="4"] .newSpirit.ray{width:min(38vw,230px)}
+.deepgame[data-stage="4"] .newSpirit.seadragon{width:min(27vw,145px)}
+.deepgame[data-stage="4"] .newSpirit.oystercatcher,.deepgame[data-stage="4"] .newSpirit.frog,.deepgame[data-stage="4"] .newSpirit.echidna,.deepgame[data-stage="4"] .newSpirit.glider{width:min(33vw,190px)}
+.deepgame[data-chapter="5"][data-stage="1"] #light,.deepgame[data-chapter="5"][data-stage="2"] #light,.deepgame[data-chapter="5"][data-stage="3"] #light{background:radial-gradient(ellipse at 48% 10%,#c7f4ff68,transparent 50%),linear-gradient(130deg,#5fbacf32,transparent 70%)}
+@keyframes seaSwim{from{transform:translateY(-5px) rotate(-2deg) scale(1,.99)}to{transform:translateY(8px) rotate(2deg) scale(1,1.02)}}
+@keyframes wingFlit{from{transform:translateY(1px) scaleX(.83) rotate(-5deg)}to{transform:translateY(-6px) scaleX(1) rotate(3deg)}}
+@media(max-width:600px){
+ .deepgame #world{top:62px;bottom:195px}
+ .deepgame #story{min-height:0;padding:9px 11px}
+ .deepgame #storyText{min-height:0}
+ .deepgame #title{font-size:19px}
+ .deepgame #hint{font-size:13px}
+ .deepgame #actions{max-width:none}
+ .deepgame #actions button,.deepgame #actions a{font-size:12px;min-height:42px;padding:5px 8px}
+ .deepgame #puzzleBoard{top:40px;max-height:calc(100% - 44px);padding:8px;gap:6px}
+ .deepgame #puzzleBoard .boardControls button{font-size:12px;padding:5px 9px;min-height:40px}
+ .deepgame .tilegrid{max-width:270px;gap:4px}
+ .deepgame .puzzleItem{grid-template-columns:70px 1fr}
+ .deepgame .puzzleItem img{height:68px}
+ .deepgame .puzzleItem p{font-size:13px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ .deepgame #world{top:52px;bottom:115px}
+ .deepgame #story{padding:7px 12px;min-height:84px}
+ .deepgame #storyText{min-height:0}
+ .deepgame #title{font-size:18px}
+ .deepgame #hint{font-size:12px}
+ .deepgame #puzzleBoard{top:32px;max-height:calc(100% - 35px);width:min(86%,660px);padding:6px;gap:5px}
+ .deepgame .tilegrid{max-width:min(260px,60vh)}
+ .deepgame .tilegrid button{aspect-ratio:1;min-height:41px;min-width:44px}
+ .deepgame .puzzleItem img{height:55px}
+}
+@media(prefers-reduced-motion:reduce){.deepgame .newSpirit img{animation:none!important}}
+
+.deepgame:has(#puzzleBoard:not([hidden])) #chapter{display:none}
+
+.deepgame #world{touch-action:auto}
+.deepgame[data-stage="4"][data-chapter="5"] .newSpirit.oystercatcher .aura{inset:-9%;background:radial-gradient(ellipse,#f4eb9f95,#bde6f141 50%,transparent 74%);filter:blur(9px)}
+@media(max-width:600px){.deepgame[data-stage="4"] .newSpirit.whale{width:51vw}.deepgame[data-stage="4"] .newSpirit.ray{width:34vw}}
